@@ -7,6 +7,9 @@ COPY app ./app
 COPY migrations ./migrations
 COPY alembic.ini ./
 COPY tests ./tests
+COPY scripts ./scripts
+COPY docs ./docs
 RUN useradd --create-home appuser
+RUN chown -R appuser:appuser /app/docs
 USER appuser
 CMD ["python", "-m", "app.run"]

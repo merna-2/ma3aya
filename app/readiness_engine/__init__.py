@@ -6,6 +6,7 @@ from .errors import InvalidDataError, ReadinessError
 from .models import (
     AssessmentAttempt,
     AssessmentItem,
+    CvSource,
     DemandTable,
     ReadinessInput,
     ReadinessResult,
@@ -22,6 +23,7 @@ __all__ = [
     "ReadinessError",
     "AssessmentAttempt",
     "AssessmentItem",
+    "CvSource",
     "DemandTable",
     "ReadinessInput",
     "ReadinessResult",

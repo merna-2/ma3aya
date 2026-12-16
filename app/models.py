@@ -1,6 +1,6 @@
 from datetime import date, datetime, timezone
 
-from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, String, Text, UniqueConstraint, false, true
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -35,6 +35,8 @@ class Career(Base):
 
     id: Mapped[str] = mapped_column(String(50), primary_key=True)
     name: Mapped[str] = mapped_column(String(100))
+    description: Mapped[str | None] = mapped_column(Text, deferred=True)
+    is_active: Mapped[bool] = mapped_column(server_default=true(), deferred=True)
 
 
 class StudentProfile(Base):
@@ -58,6 +60,11 @@ class Skill(Base):
     id: Mapped[str] = mapped_column(String(50), primary_key=True)
     name: Mapped[str] = mapped_column(String(100))
     estimated_hours: Mapped[int] = mapped_column(default=4)
+    category: Mapped[str | None] = mapped_column(String(100), deferred=True)
+    description: Mapped[str | None] = mapped_column(Text, deferred=True)
+    difficulty_level: Mapped[int | None] = mapped_column(deferred=True)
+    is_core: Mapped[bool] = mapped_column(server_default=false(), deferred=True)
+    is_current: Mapped[bool] = mapped_column(server_default=false(), deferred=True)
     __table_args__ = (CheckConstraint("estimated_hours > 0", name="ck_skills_estimated_hours"),)
 
 
@@ -73,6 +80,8 @@ class SkillPrerequisite(Base):
 
     skill_id: Mapped[str] = mapped_column(ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)
     prerequisite_id: Mapped[str] = mapped_column(ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)
+    legacy_catalog: Mapped[bool] = mapped_column(server_default=true(), deferred=True)
+    current_catalog: Mapped[bool] = mapped_column(server_default=false(), deferred=True)
     __table_args__ = (CheckConstraint("skill_id <> prerequisite_id", name="ck_skill_prerequisites_self"),)
 
 
@@ -82,11 +91,24 @@ class CareerRequiredSkill(Base):
     career_id: Mapped[str] = mapped_column(ForeignKey("careers.id", ondelete="CASCADE"), primary_key=True)
     skill_id: Mapped[str] = mapped_column(ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)
     required_level: Mapped[int]
-    market_demand: Mapped[float]
+    market_demand: Mapped[float | None]
+    requirement_type: Mapped[str | None] = mapped_column(String(16), deferred=True)
+    alternative_group: Mapped[str | None] = mapped_column(String(64), deferred=True)
+    catalog_position: Mapped[int | None] = mapped_column(deferred=True)
     __table_args__ = (
         CheckConstraint("required_level BETWEEN 1 AND 3", name="ck_career_required_skills_level"),
         CheckConstraint("market_demand BETWEEN 0 AND 1", name="ck_career_required_skills_demand"),
     )
+
+
+class CareerSkillDemand(Base):
+    __tablename__ = "career_skill_demand"
+
+    career_id: Mapped[str] = mapped_column(ForeignKey("careers.id", ondelete="CASCADE"), primary_key=True)
+    skill_id: Mapped[str] = mapped_column(ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)
+    demand_score: Mapped[float | None]
+    source: Mapped[str] = mapped_column(String(100))
+    __table_args__ = (CheckConstraint("demand_score BETWEEN 0 AND 1", name="ck_career_skill_demand_score"),)
 
 
 class StudentSkill(Base):
@@ -113,6 +135,10 @@ class Question(Base):
     prompt: Mapped[str] = mapped_column(Text)
     options: Mapped[list[str]] = mapped_column(JSON)
     correct_index: Mapped[int]
+    career_id: Mapped[str | None] = mapped_column(ForeignKey("careers.id"), deferred=True)
+    difficulty: Mapped[str | None] = mapped_column(String(10), deferred=True)
+    catalog_position: Mapped[int | None] = mapped_column(deferred=True)
+    explanation: Mapped[str | None] = mapped_column(Text, deferred=True)
 
 
 class Assessment(Base):
@@ -143,6 +169,7 @@ class Roadmap(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     student_id: Mapped[int] = mapped_column(ForeignKey("students.id", ondelete="CASCADE"), index=True)
     career_id: Mapped[str | None] = mapped_column(ForeignKey("careers.id"))
+    uses_legacy_taxonomy: Mapped[bool] = mapped_column(server_default=true())
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     __table_args__ = (UniqueConstraint("student_id", name="uq_roadmaps_student_id"),)
 

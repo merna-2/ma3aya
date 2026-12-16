@@ -19,7 +19,7 @@ class RoadmapGenerator:
         graph = PrerequisiteGraph(data.skills, data.edges)
         graph.topological_sort()  # Validate the complete taxonomy before using a subset.
         needed = {
-            skill: level for skill, (level, _demand) in data.demands.items()
+            skill: level for skill, (level, _demand) in data.requirements_for_student().items()
             if data.levels.get(skill, 0) < level
         }
 
