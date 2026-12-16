@@ -1,0 +1,6 @@
+career_code,name,description,is_active
+backend,Backend Development,"Designing and building server-side systems, APIs, databases and authentication.",1
+frontend,Frontend Development,"Building responsive, accessible and interactive user interfaces for the web.",1
+data_ai,Data / AI,"Analyzing data and building machine learning models, from data cleaning to evaluation.",1
+mobile,Mobile Development,Building Android/iOS apps natively or with cross-platform frameworks like Flutter and React Native.,1
+devops_cloud,DevOps / Cloud,"Automating delivery and operating reliable infrastructure with containers, CI/CD and cloud platforms.",1

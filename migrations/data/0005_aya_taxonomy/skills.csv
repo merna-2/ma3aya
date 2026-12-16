@@ -1,0 +1,57 @@
+skill_code,name,category,description,difficulty_level,is_core
+python,Python,Programming,"Core Python syntax, data types, functions, modules and virtual environments.",1,1
+git,Git & GitHub,Tools,"Version control: commits, branches, pull requests and merge conflict resolution.",1,1
+sql,SQL,Databases,"Querying relational databases: SELECT, JOIN, GROUP BY, subqueries and basic indexing.",1,1
+rest_api,REST APIs,Web,"Designing and consuming RESTful APIs: resources, methods, status codes and JSON.",2,1
+linux_cli,Linux & Command Line,Tools,"Working in a Linux shell: files, permissions, processes and basic scripting.",1,1
+dsa,Data Structures & Algorithms,Computer Science,"Arrays, hash maps, trees, graphs, sorting/searching and Big-O analysis.",2,1
+oop,Object-Oriented Programming,Computer Science,"Classes, inheritance, polymorphism, encapsulation and basic design principles.",1,1
+http_web,HTTP & Web Fundamentals,Web,"How the web works: HTTP, headers, cookies, DNS, client-server model.",1,1
+unit_testing,Unit Testing,Testing,"Writing automated unit tests with pytest/unittest/JUnit, mocks and test structure.",2,1
+web_security_basics,Web Security Basics,Security,"OWASP basics: injection, XSS, CSRF, password hashing and secrets management.",2,1
+fastapi,FastAPI / Python Web Frameworks,Backend,"Building APIs with FastAPI (or Flask/Django): routing, validation, dependency injection.",2,0
+nodejs_express,Node.js & Express,Backend,"Server-side JavaScript with Node.js and Express: routing, middleware, async handling.",2,0
+db_design,Database Design,Backend,"Schema design, normalization, keys, relationships, transactions and ACID.",2,0
+orm,ORM (SQLAlchemy / Prisma),Backend,"Mapping models to tables, migrations, relationships and avoiding N+1 queries.",2,0
+auth_jwt,Authentication & JWT,Backend,"Password-based login, JWT access/refresh tokens, sessions and OAuth basics.",2,0
+docker,Docker & Containers,DevOps,"Images, containers, Dockerfiles and Docker Compose for local development.",2,0
+redis_caching,Caching & Redis,Backend,"Caching strategies, TTL, invalidation and Redis as a cache/store.",3,0
+ci_cd,CI/CD Pipelines,DevOps,"Automated build, test and deploy pipelines with GitHub Actions or similar.",3,0
+system_design_basics,System Design Basics,Backend,"Scalability, load balancing, caching layers, queues and trade-offs at a basic level.",3,0
+mongodb_nosql,NoSQL & MongoDB,Databases,"Document databases, when to use NoSQL vs SQL, basic queries and modeling.",2,0
+html_css,HTML & CSS,Frontend,"Semantic HTML, the box model, Flexbox, Grid and CSS fundamentals.",1,0
+javascript,JavaScript,Frontend,"Modern JavaScript (ES6+): scope, closures, promises/async-await, DOM and the event loop.",2,0
+typescript,TypeScript,Frontend,"Static typing for JavaScript: types, interfaces, generics and type narrowing.",2,0
+react,React,Frontend,"Components, props, state, hooks (useState/useEffect), routing and rendering model.",2,0
+state_management,State Management & Data Fetching,Frontend,"Context, Redux/Zustand and server-state libraries such as React Query.",3,0
+responsive_design,Responsive Design,Frontend,"Mobile-first layouts, media queries, fluid units and cross-device testing.",1,0
+css_frameworks,CSS Frameworks (Tailwind / Bootstrap),Frontend,Utility-first and component CSS frameworks and design-token usage.,1,0
+frontend_testing,Frontend Testing,Testing,"Component and end-to-end testing with Jest/Vitest, Testing Library and Playwright/Cypress.",3,0
+web_performance,Web Performance,Frontend,"Bundle size, lazy loading, memoization, Core Web Vitals and rendering optimization.",3,0
+statistics,Statistics & Probability,Data,"Descriptive statistics, distributions, hypothesis testing and correlation.",2,0
+pandas_numpy,Pandas & NumPy,Data,"DataFrames, vectorized operations, grouping, merging and array computing.",1,0
+data_cleaning,Data Cleaning & Preprocessing,Data,"Missing values, outliers, duplicates, type fixes and data validation.",2,0
+data_viz,Data Visualization,Data,Charts with Matplotlib/Seaborn/Plotly and choosing the right chart for the question.,1,0
+dashboards_bi,Dashboards & BI Tools,Data,Power BI/Tableau/Streamlit dashboards and communicating insights.,2,0
+feature_engineering,Feature Engineering,Machine Learning,"Encoding, scaling, feature creation and selection for ML models.",2,0
+ml_fundamentals,Machine Learning Fundamentals,Machine Learning,"Supervised vs unsupervised learning, bias/variance, overfitting and the ML workflow.",2,0
+scikit_learn,Scikit-learn,Machine Learning,"Training classical models, pipelines, cross-validation and hyperparameter tuning.",2,0
+model_evaluation,Model Evaluation,Machine Learning,"Metrics (accuracy, precision, recall, F1, ROC-AUC), validation and imbalanced data.",2,0
+deep_learning,Deep Learning,Machine Learning,"Neural networks, backpropagation and frameworks like PyTorch/TensorFlow.",3,0
+nlp_basics,NLP Basics,Machine Learning,"Tokenization, embeddings, text classification and transformer-based models.",3,0
+mobile_fundamentals,Mobile Development Fundamentals,Mobile,"App lifecycle, UI threads, permissions, native vs cross-platform and platform basics.",2,0
+android_kotlin,Android & Kotlin,Mobile,"Native Android development with Kotlin: activities, Jetpack Compose, coroutines.",2,0
+flutter_dart,Flutter & Dart,Mobile,"Cross-platform apps with Flutter: widgets, Dart language and the build/render cycle.",2,0
+react_native,React Native,Mobile,Cross-platform mobile apps with React Native/Expo using React components and native modules.,2,0
+mobile_ui_guidelines,Mobile UI Guidelines,Mobile,"Material Design / Human Interface Guidelines, touch targets, adaptive layouts.",1,0
+mobile_state_nav,Mobile State & Navigation,Mobile,State handling (Provider/Bloc/ViewModel/hooks) and screen navigation patterns.,2,0
+local_storage_offline,Local Storage & Offline Support,Mobile,"Secure storage, local databases, caching and offline-first synchronization.",3,0
+push_notifications,Push Notifications,Mobile,"Firebase Cloud Messaging/APNs, device tokens and notification handling.",2,0
+app_release,App Signing & Store Release,Mobile,"Build variants, app signing, Google Play / App Store publishing and versioning.",3,0
+networking_basics,Networking Basics,DevOps,"TCP/IP, DNS, ports, subnets, load balancers and firewalls.",2,0
+cloud_basics,Cloud Fundamentals (AWS/Azure/GCP),DevOps,"IaaS/PaaS/SaaS, compute, storage, virtual networks and core cloud services.",2,0
+kubernetes,Kubernetes,DevOps,"Pods, Deployments, Services, scaling and self-healing in Kubernetes.",3,0
+iac_terraform,Infrastructure as Code (Terraform),DevOps,"Declarative infrastructure with Terraform: providers, plan/apply, state management.",3,0
+monitoring_logging,Monitoring & Logging,DevOps,"Metrics, logs, alerts and dashboards with Prometheus/Grafana/ELK.",2,0
+scripting_automation,Scripting & Automation,DevOps,"Automating tasks with Bash/Python scripts, cron and simple tooling.",2,0
+cloud_security_iam,Cloud Security & IAM,Security,"Identity and access management, least privilege, secrets and cloud hardening.",3,0

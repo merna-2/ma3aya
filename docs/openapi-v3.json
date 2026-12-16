@@ -1,0 +1,4342 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ma3aya Backend",
+    "description": "Student career guidance API. Sign in and paste the access token into Authorize.",
+    "version": "3.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "حالة السيرفر وقاعدة البيانات",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "integer"
+                      }
+                    ]
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "status": "ok",
+                      "database": "ok",
+                      "release": 3
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "مفيش body أو token. الرد فيه رقم نسخة التسليم وحالة الاتصال بقاعدة البيانات."
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "إنشاء حساب طالب",
+        "operationId": "register_api_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterInput"
+              },
+              "examples": {
+                "Example": {
+                  "value": {
+                    "name": "Test Student",
+                    "email": "student@example.com",
+                    "password": "DemoPass123!"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": 1,
+                      "name": "Test Student",
+                      "email": "student@example.com"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Email already registered": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "email_taken",
+                        "message": "An account already uses this email.",
+                        "details": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "ابعت name وemail وباسورد من 8 إلى 128 حرف. خُد بيانات الحساب، وبعدها اعمل Login."
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "تسجيل دخول",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginInput"
+              },
+              "examples": {
+                "Example": {
+                  "value": {
+                    "email": "student@example.com",
+                    "password": "DemoPass123!"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPair"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "token_type": "bearer",
+                      "access_token": "<access_token>",
+                      "refresh_token": "<refresh_token>",
+                      "expires_in": 1800
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Wrong credentials": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "unauthorized",
+                        "message": "Invalid email or password.",
+                        "details": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "ابعت email وpassword. خُد access_token واضغط Authorize في Swagger والصق قيمته. احتفظ بقيمة refresh_token لطلب التجديد."
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "تجديد الـ JWT",
+        "operationId": "refresh_api_v1_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshInput"
+              },
+              "examples": {
+                "Example": {
+                  "value": {
+                    "refresh_token": "<refresh_token>"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPair"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "token_type": "bearer",
+                      "access_token": "<access_token>",
+                      "refresh_token": "<refresh_token>",
+                      "expires_in": 1800
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "description": "ابعت refresh_token من Login أو آخر Refresh. استبدل التوكنين اللي معاك بالتوكنين الجديدين."
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "إلغاء جلسة تسجيل الدخول",
+        "operationId": "logout_api_v1_auth_logout_post",
+        "responses": {
+          "204": {
+            "description": "تم إنهاء الجلسة. الاستجابة من غير JSON."
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "استخدم access token الحالي. مفيش body. نجاح العملية بيرجع 204 من غير JSON."
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "بيانات حسابي",
+        "operationId": "me_api_v1_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": 1,
+                      "name": "Test Student",
+                      "email": "student@example.com"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "حط access token في Authorization. مفيش body. بيرجع id وname وemail لنفس الحساب."
+      }
+    },
+    "/api/v1/careers": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "المسارات المتاحة",
+        "operationId": "list_careers_api_v1_careers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CareersOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "items": [
+                        {
+                          "id": "backend",
+                          "name": "Backend Development"
+                        },
+                        {
+                          "id": "cybersecurity",
+                          "name": "Cybersecurity"
+                        },
+                        {
+                          "id": "data-science",
+                          "name": "Data Science / Analytics"
+                        },
+                        {
+                          "id": "devops",
+                          "name": "DevOps / Cloud"
+                        },
+                        {
+                          "id": "embedded-iot",
+                          "name": "Embedded / IoT"
+                        },
+                        {
+                          "id": "frontend",
+                          "name": "Frontend Development"
+                        },
+                        {
+                          "id": "full-stack",
+                          "name": "Full-Stack Development"
+                        },
+                        {
+                          "id": "game-development",
+                          "name": "Game Development"
+                        },
+                        {
+                          "id": "ml-ai",
+                          "name": "Machine Learning / AI"
+                        },
+                        {
+                          "id": "mobile",
+                          "name": "Mobile Development"
+                        },
+                        {
+                          "id": "qa-testing",
+                          "name": "QA / Testing"
+                        },
+                        {
+                          "id": "ui-ux",
+                          "name": "UI / UX Engineering"
+                        }
+                      ],
+                      "exploration_available": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "مفيش body. خُد id للمسار المطلوب وحطّه في career_id في الـ Onboarding."
+      }
+    },
+    "/api/v1/skills": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "قائمة المهارات",
+        "operationId": "list_skills_api_v1_skills_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SkillOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Skills Api V1 Skills Get"
+                },
+                "examples": {
+                  "Success": {
+                    "value": [
+                      {
+                        "id": "api-testing",
+                        "name": "API Testing"
+                      },
+                      {
+                        "id": "ci-cd",
+                        "name": "CI/CD"
+                      },
+                      {
+                        "id": "containers",
+                        "name": "Containers and Docker"
+                      },
+                      {
+                        "id": "data-analysis",
+                        "name": "Data Analysis"
+                      },
+                      {
+                        "id": "deployment",
+                        "name": "Deployment"
+                      },
+                      {
+                        "id": "electronics",
+                        "name": "Digital Electronics"
+                      },
+                      {
+                        "id": "embedded-c",
+                        "name": "Embedded C"
+                      },
+                      {
+                        "id": "fastapi",
+                        "name": "FastAPI"
+                      },
+                      {
+                        "id": "game-loop",
+                        "name": "Game Loop Design"
+                      },
+                      {
+                        "id": "git",
+                        "name": "Git"
+                      },
+                      {
+                        "id": "html-css",
+                        "name": "HTML and CSS"
+                      },
+                      {
+                        "id": "http",
+                        "name": "HTTP and REST"
+                      },
+                      {
+                        "id": "javascript",
+                        "name": "JavaScript"
+                      },
+                      {
+                        "id": "linux",
+                        "name": "Linux Fundamentals"
+                      },
+                      {
+                        "id": "machine-learning",
+                        "name": "Machine Learning"
+                      },
+                      {
+                        "id": "mobile-ui",
+                        "name": "Mobile UI Development"
+                      },
+                      {
+                        "id": "networking",
+                        "name": "Networking"
+                      },
+                      {
+                        "id": "oop",
+                        "name": "Object-Oriented Programming"
+                      },
+                      {
+                        "id": "problem-solving",
+                        "name": "Problem Solving"
+                      },
+                      {
+                        "id": "programming",
+                        "name": "Programming Basics"
+                      },
+                      {
+                        "id": "python",
+                        "name": "Python"
+                      },
+                      {
+                        "id": "react",
+                        "name": "React"
+                      },
+                      {
+                        "id": "sql",
+                        "name": "SQL"
+                      },
+                      {
+                        "id": "secure-design",
+                        "name": "Secure Design"
+                      },
+                      {
+                        "id": "testing",
+                        "name": "Software Testing"
+                      },
+                      {
+                        "id": "statistics",
+                        "name": "Statistics"
+                      },
+                      {
+                        "id": "ux-design",
+                        "name": "UX Design"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "مفيش body. كل مهارة ليها id ثابت تقدر تستخدمه في العرض والربط بالنتائج."
+      }
+    },
+    "/api/v1/skills/resolve": {
+      "get": {
+        "tags": [
+          "Catalog"
+        ],
+        "summary": "تحويل اسم بديل إلى Skill ID",
+        "operationId": "resolve_skill_api_v1_skills_resolve_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            },
+            "example": "React.js"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": "react",
+                      "name": "React"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Unknown skill": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "skill_not_found",
+                        "message": "No canonical skill matches this name.",
+                        "details": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "description": "حط اسم المهارة أو اسمها البديل في query parameter اسمه name، زي React.js. مفيش body."
+      }
+    },
+    "/api/v1/onboarding": {
+      "get": {
+        "tags": [
+          "Onboarding"
+        ],
+        "summary": "قراءة اختيارات الطالب",
+        "operationId": "read_onboarding_api_v1_onboarding_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnboardingOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "career_id": "backend",
+                      "academic_year": "first",
+                      "background": "beginner",
+                      "goal": "Build my first API",
+                      "market": "local",
+                      "mentor_tone": "friendly",
+                      "has_cv": false,
+                      "hours_per_week": 5,
+                      "language": "ar",
+                      "next_action": "diagnostic_assessment"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "مفيش body. بيرجع آخر ملف محفوظ، مع next_action يحدد الخطوة التالية في الواجهة."
+      },
+      "put": {
+        "tags": [
+          "Onboarding"
+        ],
+        "summary": "حفظ اختيارات الطالب",
+        "operationId": "update_onboarding_api_v1_onboarding_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardingInput"
+              },
+              "examples": {
+                "Example": {
+                  "value": {
+                    "career_id": "backend",
+                    "academic_year": "first",
+                    "background": "beginner",
+                    "goal": "Build my first API",
+                    "market": "local",
+                    "mentor_tone": "friendly",
+                    "has_cv": false,
+                    "hours_per_week": 5,
+                    "language": "ar"
+                  }
+                },
+                "Not sure yet": {
+                  "value": {
+                    "career_id": null,
+                    "academic_year": "first",
+                    "background": "beginner",
+                    "goal": "Build my first API",
+                    "market": "local",
+                    "mentor_tone": "friendly",
+                    "has_cv": false,
+                    "hours_per_week": 5,
+                    "language": "ar"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OnboardingOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "career_id": "backend",
+                      "academic_year": "first",
+                      "background": "beginner",
+                      "goal": "Build my first API",
+                      "market": "local",
+                      "mentor_tone": "friendly",
+                      "has_cv": false,
+                      "hours_per_week": 5,
+                      "language": "ar",
+                      "next_action": "diagnostic_assessment"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "ابعت الحقول المبينة في المثال. career_id ييجي من Careers، أو null لو الطالب عايز يستكشف. hours_per_week من 1 لحد 60، وhas_cv اختياري وبيتحدد بـ true أو false."
+      }
+    },
+    "/api/v1/assessments": {
+      "post": {
+        "tags": [
+          "Assessment"
+        ],
+        "summary": "بدء تقييم تشخيصي",
+        "operationId": "start_assessment_api_v1_assessments_post",
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": 1,
+                      "career_id": "backend",
+                      "questions": [
+                        {
+                          "id": "deployment-1",
+                          "skill_id": "deployment",
+                          "prompt": "What checks if a newly deployed app can serve traffic?",
+                          "options": [
+                            "A CSS change",
+                            "A database reset",
+                            "A readiness check"
+                          ]
+                        },
+                        {
+                          "id": "fastapi-1",
+                          "skill_id": "fastapi",
+                          "prompt": "What validates request fields in a FastAPI endpoint?",
+                          "options": [
+                            "A CSS rule",
+                            "A Pydantic model",
+                            "A Docker volume"
+                          ]
+                        },
+                        {
+                          "id": "fastapi-2",
+                          "skill_id": "fastapi",
+                          "prompt": "How can a request-scoped database session be provided?",
+                          "options": [
+                            "A module-global Session",
+                            "A dependency with yield",
+                            "A static template"
+                          ]
+                        },
+                        {
+                          "id": "git-1",
+                          "skill_id": "git",
+                          "prompt": "What does a Git commit capture?",
+                          "options": [
+                            "A running server",
+                            "An API response",
+                            "A snapshot of staged changes"
+                          ]
+                        },
+                        {
+                          "id": "http-1",
+                          "skill_id": "http",
+                          "prompt": "Which HTTP method reads a resource?",
+                          "options": [
+                            "GET",
+                            "POST",
+                            "PATCH"
+                          ]
+                        },
+                        {
+                          "id": "http-2",
+                          "skill_id": "http",
+                          "prompt": "Which property allows identical PUT requests to have the same intended effect?",
+                          "options": [
+                            "Idempotence",
+                            "Compression",
+                            "Caching"
+                          ]
+                        },
+                        {
+                          "id": "oop-1",
+                          "skill_id": "oop",
+                          "prompt": "Which concept hides object state behind a public interface?",
+                          "options": [
+                            "Sorting",
+                            "Encapsulation",
+                            "Recursion"
+                          ]
+                        },
+                        {
+                          "id": "problem-solving-1",
+                          "skill_id": "problem-solving",
+                          "prompt": "How do you start when a problem feels too large?",
+                          "options": [
+                            "Skip the inputs",
+                            "Break it into smaller cases",
+                            "Optimize the final result"
+                          ]
+                        },
+                        {
+                          "id": "programming-1",
+                          "skill_id": "programming",
+                          "prompt": "Which structure repeats work for each item?",
+                          "options": [
+                            "A loop",
+                            "A comment",
+                            "A filename"
+                          ]
+                        },
+                        {
+                          "id": "python-1",
+                          "skill_id": "python",
+                          "prompt": "Which type maps keys to values?",
+                          "options": [
+                            "Dictionary",
+                            "List",
+                            "Set"
+                          ]
+                        },
+                        {
+                          "id": "python-2",
+                          "skill_id": "python",
+                          "prompt": "What does a context manager handle on exit?",
+                          "options": [
+                            "A Git clone",
+                            "Resource cleanup",
+                            "Syntax highlighting"
+                          ]
+                        },
+                        {
+                          "id": "sql-1",
+                          "skill_id": "sql",
+                          "prompt": "Which clause filters rows before grouping?",
+                          "options": [
+                            "GROUP BY",
+                            "ORDER BY",
+                            "WHERE"
+                          ]
+                        },
+                        {
+                          "id": "sql-2",
+                          "skill_id": "sql",
+                          "prompt": "Which join keeps all left rows even without a right match?",
+                          "options": [
+                            "INNER JOIN",
+                            "CROSS JOIN",
+                            "LEFT JOIN"
+                          ]
+                        },
+                        {
+                          "id": "testing-1",
+                          "skill_id": "testing",
+                          "prompt": "What should a unit test target?",
+                          "options": [
+                            "One behavior with an expected result",
+                            "Every system in one test",
+                            "Only the production database"
+                          ]
+                        },
+                        {
+                          "id": "testing-2",
+                          "skill_id": "testing",
+                          "prompt": "What makes a time-dependent test deterministic?",
+                          "options": [
+                            "Sleep a random time",
+                            "Inject a clock",
+                            "Use the local timezone"
+                          ]
+                        }
+                      ],
+                      "submitted_at": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "مفيش body. لازم يكون الـ Onboarding محفوظ. خُد id للمحاولة واعرض questions بنفس ترتيب الخيارات."
+      }
+    },
+    "/api/v1/assessments/{assessment_id}": {
+      "get": {
+        "tags": [
+          "Assessment"
+        ],
+        "summary": "عرض أسئلة محاولة موجودة",
+        "operationId": "read_assessment_api_v1_assessments__assessment_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assessment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Assessment Id"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": 1,
+                      "career_id": "backend",
+                      "questions": [
+                        {
+                          "id": "deployment-1",
+                          "skill_id": "deployment",
+                          "prompt": "What checks if a newly deployed app can serve traffic?",
+                          "options": [
+                            "A CSS change",
+                            "A database reset",
+                            "A readiness check"
+                          ]
+                        },
+                        {
+                          "id": "fastapi-1",
+                          "skill_id": "fastapi",
+                          "prompt": "What validates request fields in a FastAPI endpoint?",
+                          "options": [
+                            "A CSS rule",
+                            "A Pydantic model",
+                            "A Docker volume"
+                          ]
+                        },
+                        {
+                          "id": "fastapi-2",
+                          "skill_id": "fastapi",
+                          "prompt": "How can a request-scoped database session be provided?",
+                          "options": [
+                            "A module-global Session",
+                            "A dependency with yield",
+                            "A static template"
+                          ]
+                        },
+                        {
+                          "id": "git-1",
+                          "skill_id": "git",
+                          "prompt": "What does a Git commit capture?",
+                          "options": [
+                            "A running server",
+                            "An API response",
+                            "A snapshot of staged changes"
+                          ]
+                        },
+                        {
+                          "id": "http-1",
+                          "skill_id": "http",
+                          "prompt": "Which HTTP method reads a resource?",
+                          "options": [
+                            "GET",
+                            "POST",
+                            "PATCH"
+                          ]
+                        },
+                        {
+                          "id": "http-2",
+                          "skill_id": "http",
+                          "prompt": "Which property allows identical PUT requests to have the same intended effect?",
+                          "options": [
+                            "Idempotence",
+                            "Compression",
+                            "Caching"
+                          ]
+                        },
+                        {
+                          "id": "oop-1",
+                          "skill_id": "oop",
+                          "prompt": "Which concept hides object state behind a public interface?",
+                          "options": [
+                            "Sorting",
+                            "Encapsulation",
+                            "Recursion"
+                          ]
+                        },
+                        {
+                          "id": "problem-solving-1",
+                          "skill_id": "problem-solving",
+                          "prompt": "How do you start when a problem feels too large?",
+                          "options": [
+                            "Skip the inputs",
+                            "Break it into smaller cases",
+                            "Optimize the final result"
+                          ]
+                        },
+                        {
+                          "id": "programming-1",
+                          "skill_id": "programming",
+                          "prompt": "Which structure repeats work for each item?",
+                          "options": [
+                            "A loop",
+                            "A comment",
+                            "A filename"
+                          ]
+                        },
+                        {
+                          "id": "python-1",
+                          "skill_id": "python",
+                          "prompt": "Which type maps keys to values?",
+                          "options": [
+                            "Dictionary",
+                            "List",
+                            "Set"
+                          ]
+                        },
+                        {
+                          "id": "python-2",
+                          "skill_id": "python",
+                          "prompt": "What does a context manager handle on exit?",
+                          "options": [
+                            "A Git clone",
+                            "Resource cleanup",
+                            "Syntax highlighting"
+                          ]
+                        },
+                        {
+                          "id": "sql-1",
+                          "skill_id": "sql",
+                          "prompt": "Which clause filters rows before grouping?",
+                          "options": [
+                            "GROUP BY",
+                            "ORDER BY",
+                            "WHERE"
+                          ]
+                        },
+                        {
+                          "id": "sql-2",
+                          "skill_id": "sql",
+                          "prompt": "Which join keeps all left rows even without a right match?",
+                          "options": [
+                            "INNER JOIN",
+                            "CROSS JOIN",
+                            "LEFT JOIN"
+                          ]
+                        },
+                        {
+                          "id": "testing-1",
+                          "skill_id": "testing",
+                          "prompt": "What should a unit test target?",
+                          "options": [
+                            "One behavior with an expected result",
+                            "Every system in one test",
+                            "Only the production database"
+                          ]
+                        },
+                        {
+                          "id": "testing-2",
+                          "skill_id": "testing",
+                          "prompt": "What makes a time-dependent test deterministic?",
+                          "options": [
+                            "Sleep a random time",
+                            "Inject a clock",
+                            "Use the local timezone"
+                          ]
+                        }
+                      ],
+                      "submitted_at": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "description": "حط id اللي رجع من إنشاء الـ Assessment في الـ URL. مفيش body. الخيارات بتظهر من غير مفاتيح الإجابات."
+      }
+    },
+    "/api/v1/assessments/{assessment_id}/submit": {
+      "post": {
+        "tags": [
+          "Assessment"
+        ],
+        "summary": "تسليم إجابات التقييم",
+        "operationId": "submit_assessment_api_v1_assessments__assessment_id__submit_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assessment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Assessment Id"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submission"
+              },
+              "examples": {
+                "Example": {
+                  "value": {
+                    "answers": [
+                      {
+                        "question_id": "deployment-1",
+                        "option_index": 0
+                      },
+                      {
+                        "question_id": "fastapi-1",
+                        "option_index": 2
+                      },
+                      {
+                        "question_id": "fastapi-2",
+                        "option_index": 2
+                      },
+                      {
+                        "question_id": "git-1",
+                        "option_index": 0
+                      },
+                      {
+                        "question_id": "http-1",
+                        "option_index": 1
+                      },
+                      {
+                        "question_id": "http-2",
+                        "option_index": 1
+                      },
+                      {
+                        "question_id": "oop-1",
+                        "option_index": 2
+                      },
+                      {
+                        "question_id": "problem-solving-1",
+                        "option_index": 2
+                      },
+                      {
+                        "question_id": "programming-1",
+                        "option_index": 1
+                      },
+                      {
+                        "question_id": "python-1",
+                        "option_index": 1
+                      },
+                      {
+                        "question_id": "python-2",
+                        "option_index": 2
+                      },
+                      {
+                        "question_id": "sql-1",
+                        "option_index": 0
+                      },
+                      {
+                        "question_id": "sql-2",
+                        "option_index": 0
+                      },
+                      {
+                        "question_id": "testing-1",
+                        "option_index": 1
+                      },
+                      {
+                        "question_id": "testing-2",
+                        "option_index": 2
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentResult"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": 1,
+                      "career_id": "backend",
+                      "submitted_at": "2026-12-12T11:19:58.182649Z",
+                      "skill_levels": {
+                        "deployment": 0,
+                        "fastapi": 0,
+                        "git": 0,
+                        "http": 0,
+                        "oop": 0,
+                        "problem-solving": 0,
+                        "programming": 0,
+                        "python": 0,
+                        "sql": 0,
+                        "testing": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "Already submitted": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "assessment_submitted",
+                        "message": "This assessment is already submitted.",
+                        "details": null
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "description": "حط assessment_id في الـ URL. ابعت إجابة واحدة لكل سؤال رجع في محاولتك. option_index يبدأ من 0. مثال Swagger مبني على مسار Backend وبنك البداية."
+      }
+    },
+    "/api/v1/assessments/{assessment_id}/result": {
+      "get": {
+        "tags": [
+          "Assessment"
+        ],
+        "summary": "قراءة نتيجة التقييم",
+        "operationId": "read_result_api_v1_assessments__assessment_id__result_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assessment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Assessment Id"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssessmentResult"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": 1,
+                      "career_id": "backend",
+                      "submitted_at": "2026-12-12T11:19:58.182649Z",
+                      "skill_levels": {
+                        "deployment": 0,
+                        "fastapi": 0,
+                        "git": 0,
+                        "http": 0,
+                        "oop": 0,
+                        "problem-solving": 0,
+                        "programming": 0,
+                        "python": 0,
+                        "sql": 0,
+                        "testing": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "description": "حط assessment_id في الـ URL. مفيش body. skill_levels بتربط كل skill ID بمستواه. لازم التقييم يتسلّم قبل الطلب ده."
+      }
+    },
+    "/api/v1/skill-gap": {
+      "get": {
+        "tags": [
+          "Skill Gap"
+        ],
+        "summary": "عرض المهارات الناقصة",
+        "operationId": "skill_gap_api_v1_skill_gap_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillGapOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "career_id": "backend",
+                      "mode": "career",
+                      "demand_source": "academic_demo_seed",
+                      "items": [
+                        {
+                          "skill_id": "programming",
+                          "name": "Programming Basics",
+                          "current_level": 0,
+                          "required_level": 1,
+                          "gap": 1.0,
+                          "market_demand": 0.55,
+                          "dependency_importance": 1.0,
+                          "priority": 0.8425,
+                          "status": "missing"
+                        },
+                        {
+                          "skill_id": "oop",
+                          "name": "Object-Oriented Programming",
+                          "current_level": 0,
+                          "required_level": 1,
+                          "gap": 1.0,
+                          "market_demand": 0.85,
+                          "dependency_importance": 0.375,
+                          "priority": 0.8225,
+                          "status": "missing"
+                        },
+                        {
+                          "skill_id": "python",
+                          "name": "Python",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": 0.9,
+                          "dependency_importance": 0.25,
+                          "priority": 0.815,
+                          "status": "missing"
+                        },
+                        {
+                          "skill_id": "http",
+                          "name": "HTTP and REST",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": 0.75,
+                          "dependency_importance": 0.375,
+                          "priority": 0.7875,
+                          "status": "missing"
+                        },
+                        {
+                          "skill_id": "sql",
+                          "name": "SQL",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": 0.8,
+                          "dependency_importance": 0.25,
+                          "priority": 0.78,
+                          "status": "missing"
+                        },
+                        {
+                          "skill_id": "testing",
+                          "name": "Software Testing",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": 0.65,
+                          "dependency_importance": 0.125,
+                          "priority": 0.7025,
+                          "status": "missing"
+                        },
+                        {
+                          "skill_id": "fastapi",
+                          "name": "FastAPI",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": 0.7,
+                          "dependency_importance": 0.0,
+                          "priority": 0.695,
+                          "status": "missing"
+                        },
+                        {
+                          "skill_id": "git",
+                          "name": "Git",
+                          "current_level": 0,
+                          "required_level": 1,
+                          "gap": 1.0,
+                          "market_demand": 0.5,
+                          "dependency_importance": 0.25,
+                          "priority": 0.675,
+                          "status": "missing"
+                        },
+                        {
+                          "skill_id": "deployment",
+                          "name": "Deployment",
+                          "current_level": 0,
+                          "required_level": 1,
+                          "gap": 1.0,
+                          "market_demand": 0.6,
+                          "dependency_importance": 0.0,
+                          "priority": 0.66,
+                          "status": "missing"
+                        },
+                        {
+                          "skill_id": "problem-solving",
+                          "name": "Problem Solving",
+                          "current_level": 0,
+                          "required_level": 1,
+                          "gap": 1.0,
+                          "market_demand": 0.45,
+                          "dependency_importance": 0.125,
+                          "priority": 0.6325,
+                          "status": "missing"
+                        }
+                      ],
+                      "next_action": "Start with a roadmap step toward Programming Basics."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "مفيش body. الـ API تستخدم المسار المحفوظ ومستويات الطالب. بص على missing وpartial وmet، والنتيجة مرتبة حسب priority."
+      }
+    },
+    "/api/v1/roadmaps": {
+      "post": {
+        "tags": [
+          "Roadmap"
+        ],
+        "summary": "إنشاء خطة للطالب",
+        "description": "مفيش body. الـ API تقرأ المسار والمهارات والوقت المتاح من البيانات المحفوظة. كرر الطلب لو عايز تشوف نفس الخطة للمسار الحالي.",
+        "operationId": "create_roadmap_api_v1_roadmaps_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadmapOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": 1,
+                      "career_id": "backend",
+                      "total_steps": 12,
+                      "completed_steps": 0,
+                      "progress_percent": 0,
+                      "focus_step": {
+                        "id": 1,
+                        "skill_id": "programming",
+                        "name": "Programming Basics",
+                        "position": 1,
+                        "status": "not_started",
+                        "priority": 0.8425,
+                        "required_level": 1,
+                        "target_date": "2026-12-18",
+                        "prerequisite_ids": [],
+                        "blocked_by": [],
+                        "delay_reason": null
+                      },
+                      "replan_available": false,
+                      "steps": [
+                        {
+                          "id": 1,
+                          "skill_id": "programming",
+                          "name": "Programming Basics",
+                          "position": 1,
+                          "status": "not_started",
+                          "priority": 0.8425,
+                          "required_level": 1,
+                          "target_date": "2026-12-18",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 2,
+                          "skill_id": "oop",
+                          "name": "Object-Oriented Programming",
+                          "position": 2,
+                          "status": "not_started",
+                          "priority": 0.8225,
+                          "required_level": 1,
+                          "target_date": "2026-12-24",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 3,
+                          "skill_id": "python",
+                          "name": "Python",
+                          "position": 3,
+                          "status": "not_started",
+                          "priority": 0.815,
+                          "required_level": 2,
+                          "target_date": "2027-01-04",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 4,
+                          "skill_id": "http",
+                          "name": "HTTP and REST",
+                          "position": 4,
+                          "status": "not_started",
+                          "priority": 0.7875,
+                          "required_level": 2,
+                          "target_date": "2027-01-12",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 5,
+                          "skill_id": "sql",
+                          "name": "SQL",
+                          "position": 5,
+                          "status": "not_started",
+                          "priority": 0.78,
+                          "required_level": 2,
+                          "target_date": "2027-01-23",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 6,
+                          "skill_id": "fastapi",
+                          "name": "FastAPI",
+                          "position": 6,
+                          "status": "not_started",
+                          "priority": 0.695,
+                          "required_level": 2,
+                          "target_date": "2027-02-06",
+                          "prerequisite_ids": [
+                            "http",
+                            "oop",
+                            "python",
+                            "sql"
+                          ],
+                          "blocked_by": [
+                            "http",
+                            "oop",
+                            "python",
+                            "sql"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 7,
+                          "skill_id": "git",
+                          "name": "Git",
+                          "position": 7,
+                          "status": "not_started",
+                          "priority": 0.675,
+                          "required_level": 1,
+                          "target_date": "2027-02-11",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 8,
+                          "skill_id": "problem-solving",
+                          "name": "Problem Solving",
+                          "position": 8,
+                          "status": "not_started",
+                          "priority": 0.6325,
+                          "required_level": 1,
+                          "target_date": "2027-02-15",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 9,
+                          "skill_id": "testing",
+                          "name": "Software Testing",
+                          "position": 9,
+                          "status": "not_started",
+                          "priority": 0.7025,
+                          "required_level": 2,
+                          "target_date": "2027-02-26",
+                          "prerequisite_ids": [
+                            "problem-solving",
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "problem-solving",
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 10,
+                          "skill_id": "linux",
+                          "name": "Linux Fundamentals",
+                          "position": 10,
+                          "status": "not_started",
+                          "priority": 0.475,
+                          "required_level": 1,
+                          "target_date": "2027-03-02",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 11,
+                          "skill_id": "containers",
+                          "name": "Containers and Docker",
+                          "position": 11,
+                          "status": "not_started",
+                          "priority": 0.5,
+                          "required_level": 1,
+                          "target_date": "2027-03-08",
+                          "prerequisite_ids": [
+                            "linux"
+                          ],
+                          "blocked_by": [
+                            "linux"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 12,
+                          "skill_id": "deployment",
+                          "name": "Deployment",
+                          "position": 12,
+                          "status": "not_started",
+                          "priority": 0.66,
+                          "required_level": 1,
+                          "target_date": "2027-03-15",
+                          "prerequisite_ids": [
+                            "containers",
+                            "git"
+                          ],
+                          "blocked_by": [
+                            "containers",
+                            "git"
+                          ],
+                          "delay_reason": null
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/roadmaps/current": {
+      "get": {
+        "tags": [
+          "Roadmap"
+        ],
+        "summary": "عرض الخطة والتقدم",
+        "operationId": "read_roadmap_api_v1_roadmaps_current_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadmapOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": 1,
+                      "career_id": "backend",
+                      "total_steps": 12,
+                      "completed_steps": 0,
+                      "progress_percent": 0,
+                      "focus_step": {
+                        "id": 1,
+                        "skill_id": "programming",
+                        "name": "Programming Basics",
+                        "position": 1,
+                        "status": "not_started",
+                        "priority": 0.8425,
+                        "required_level": 1,
+                        "target_date": "2026-12-18",
+                        "prerequisite_ids": [],
+                        "blocked_by": [],
+                        "delay_reason": null
+                      },
+                      "replan_available": false,
+                      "steps": [
+                        {
+                          "id": 1,
+                          "skill_id": "programming",
+                          "name": "Programming Basics",
+                          "position": 1,
+                          "status": "not_started",
+                          "priority": 0.8425,
+                          "required_level": 1,
+                          "target_date": "2026-12-18",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 2,
+                          "skill_id": "oop",
+                          "name": "Object-Oriented Programming",
+                          "position": 2,
+                          "status": "not_started",
+                          "priority": 0.8225,
+                          "required_level": 1,
+                          "target_date": "2026-12-24",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 3,
+                          "skill_id": "python",
+                          "name": "Python",
+                          "position": 3,
+                          "status": "not_started",
+                          "priority": 0.815,
+                          "required_level": 2,
+                          "target_date": "2027-01-04",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 4,
+                          "skill_id": "http",
+                          "name": "HTTP and REST",
+                          "position": 4,
+                          "status": "not_started",
+                          "priority": 0.7875,
+                          "required_level": 2,
+                          "target_date": "2027-01-12",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 5,
+                          "skill_id": "sql",
+                          "name": "SQL",
+                          "position": 5,
+                          "status": "not_started",
+                          "priority": 0.78,
+                          "required_level": 2,
+                          "target_date": "2027-01-23",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 6,
+                          "skill_id": "fastapi",
+                          "name": "FastAPI",
+                          "position": 6,
+                          "status": "not_started",
+                          "priority": 0.695,
+                          "required_level": 2,
+                          "target_date": "2027-02-06",
+                          "prerequisite_ids": [
+                            "http",
+                            "oop",
+                            "python",
+                            "sql"
+                          ],
+                          "blocked_by": [
+                            "http",
+                            "oop",
+                            "python",
+                            "sql"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 7,
+                          "skill_id": "git",
+                          "name": "Git",
+                          "position": 7,
+                          "status": "not_started",
+                          "priority": 0.675,
+                          "required_level": 1,
+                          "target_date": "2027-02-11",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 8,
+                          "skill_id": "problem-solving",
+                          "name": "Problem Solving",
+                          "position": 8,
+                          "status": "not_started",
+                          "priority": 0.6325,
+                          "required_level": 1,
+                          "target_date": "2027-02-15",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 9,
+                          "skill_id": "testing",
+                          "name": "Software Testing",
+                          "position": 9,
+                          "status": "not_started",
+                          "priority": 0.7025,
+                          "required_level": 2,
+                          "target_date": "2027-02-26",
+                          "prerequisite_ids": [
+                            "problem-solving",
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "problem-solving",
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 10,
+                          "skill_id": "linux",
+                          "name": "Linux Fundamentals",
+                          "position": 10,
+                          "status": "not_started",
+                          "priority": 0.475,
+                          "required_level": 1,
+                          "target_date": "2027-03-02",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 11,
+                          "skill_id": "containers",
+                          "name": "Containers and Docker",
+                          "position": 11,
+                          "status": "not_started",
+                          "priority": 0.5,
+                          "required_level": 1,
+                          "target_date": "2027-03-08",
+                          "prerequisite_ids": [
+                            "linux"
+                          ],
+                          "blocked_by": [
+                            "linux"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 12,
+                          "skill_id": "deployment",
+                          "name": "Deployment",
+                          "position": 12,
+                          "status": "not_started",
+                          "priority": 0.66,
+                          "required_level": 1,
+                          "target_date": "2027-03-15",
+                          "prerequisite_ids": [
+                            "containers",
+                            "git"
+                          ],
+                          "blocked_by": [
+                            "containers",
+                            "git"
+                          ],
+                          "delay_reason": null
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "مفيش body. focus_step هي الخطوة المقترحة، وblocked_by بيحدد المهارات اللي لازم تخلص الأول."
+      }
+    },
+    "/api/v1/roadmaps/current/steps/{step_id}": {
+      "patch": {
+        "tags": [
+          "Roadmap"
+        ],
+        "summary": "تغيير حالة خطوة",
+        "operationId": "update_step_api_v1_roadmaps_current_steps__step_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "step_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Step Id"
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProgressInput"
+              },
+              "examples": {
+                "Example": {
+                  "value": {
+                    "status": "delayed",
+                    "delay_reason": "time"
+                  }
+                },
+                "Start": {
+                  "value": {
+                    "status": "in_progress"
+                  }
+                },
+                "Complete": {
+                  "value": {
+                    "status": "completed"
+                  }
+                },
+                "Pause": {
+                  "value": {
+                    "status": "not_started"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadmapOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": 1,
+                      "career_id": "backend",
+                      "total_steps": 12,
+                      "completed_steps": 0,
+                      "progress_percent": 0,
+                      "focus_step": {
+                        "id": 1,
+                        "skill_id": "programming",
+                        "name": "Programming Basics",
+                        "position": 1,
+                        "status": "delayed",
+                        "priority": 0.8425,
+                        "required_level": 1,
+                        "target_date": "2026-12-18",
+                        "prerequisite_ids": [],
+                        "blocked_by": [],
+                        "delay_reason": "time"
+                      },
+                      "replan_available": true,
+                      "steps": [
+                        {
+                          "id": 1,
+                          "skill_id": "programming",
+                          "name": "Programming Basics",
+                          "position": 1,
+                          "status": "delayed",
+                          "priority": 0.8425,
+                          "required_level": 1,
+                          "target_date": "2026-12-18",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": "time"
+                        },
+                        {
+                          "id": 2,
+                          "skill_id": "oop",
+                          "name": "Object-Oriented Programming",
+                          "position": 2,
+                          "status": "not_started",
+                          "priority": 0.8225,
+                          "required_level": 1,
+                          "target_date": "2026-12-24",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 3,
+                          "skill_id": "python",
+                          "name": "Python",
+                          "position": 3,
+                          "status": "not_started",
+                          "priority": 0.815,
+                          "required_level": 2,
+                          "target_date": "2027-01-04",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 4,
+                          "skill_id": "http",
+                          "name": "HTTP and REST",
+                          "position": 4,
+                          "status": "not_started",
+                          "priority": 0.7875,
+                          "required_level": 2,
+                          "target_date": "2027-01-12",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 5,
+                          "skill_id": "sql",
+                          "name": "SQL",
+                          "position": 5,
+                          "status": "not_started",
+                          "priority": 0.78,
+                          "required_level": 2,
+                          "target_date": "2027-01-23",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 6,
+                          "skill_id": "fastapi",
+                          "name": "FastAPI",
+                          "position": 6,
+                          "status": "not_started",
+                          "priority": 0.695,
+                          "required_level": 2,
+                          "target_date": "2027-02-06",
+                          "prerequisite_ids": [
+                            "http",
+                            "oop",
+                            "python",
+                            "sql"
+                          ],
+                          "blocked_by": [
+                            "http",
+                            "oop",
+                            "python",
+                            "sql"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 7,
+                          "skill_id": "git",
+                          "name": "Git",
+                          "position": 7,
+                          "status": "not_started",
+                          "priority": 0.675,
+                          "required_level": 1,
+                          "target_date": "2027-02-11",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 8,
+                          "skill_id": "problem-solving",
+                          "name": "Problem Solving",
+                          "position": 8,
+                          "status": "not_started",
+                          "priority": 0.6325,
+                          "required_level": 1,
+                          "target_date": "2027-02-15",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 9,
+                          "skill_id": "testing",
+                          "name": "Software Testing",
+                          "position": 9,
+                          "status": "not_started",
+                          "priority": 0.7025,
+                          "required_level": 2,
+                          "target_date": "2027-02-26",
+                          "prerequisite_ids": [
+                            "problem-solving",
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "problem-solving",
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 10,
+                          "skill_id": "linux",
+                          "name": "Linux Fundamentals",
+                          "position": 10,
+                          "status": "not_started",
+                          "priority": 0.475,
+                          "required_level": 1,
+                          "target_date": "2027-03-02",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 11,
+                          "skill_id": "containers",
+                          "name": "Containers and Docker",
+                          "position": 11,
+                          "status": "not_started",
+                          "priority": 0.5,
+                          "required_level": 1,
+                          "target_date": "2027-03-08",
+                          "prerequisite_ids": [
+                            "linux"
+                          ],
+                          "blocked_by": [
+                            "linux"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 12,
+                          "skill_id": "deployment",
+                          "name": "Deployment",
+                          "position": 12,
+                          "status": "not_started",
+                          "priority": 0.66,
+                          "required_level": 1,
+                          "target_date": "2027-03-15",
+                          "prerequisite_ids": [
+                            "containers",
+                            "git"
+                          ],
+                          "blocked_by": [
+                            "containers",
+                            "git"
+                          ],
+                          "delay_reason": null
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "description": "حط id من steps أو focus_step في الـ URL. ابعت status. delay_reason تستخدم مع delayed. إكمال الخطوة بيحدّث مستوى المهارة والـ Skill Gap."
+      }
+    },
+    "/api/v1/roadmaps/current/replan/preview": {
+      "post": {
+        "tags": [
+          "Roadmap"
+        ],
+        "summary": "معاينة إعادة التخطيط",
+        "operationId": "preview_api_v1_roadmaps_current_replan_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplanInput"
+              },
+              "examples": {
+                "Example": {
+                  "value": {
+                    "delay_reason": "time",
+                    "hours_per_week": 7,
+                    "deadline": "2027-01-11"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplanPreview"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "preview_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "steps": [
+                        {
+                          "skill_id": "programming",
+                          "required_level": 1,
+                          "priority": 0.8425,
+                          "target_date": "2026-12-16"
+                        },
+                        {
+                          "skill_id": "oop",
+                          "required_level": 1,
+                          "priority": 0.8225,
+                          "target_date": "2026-12-20"
+                        },
+                        {
+                          "skill_id": "python",
+                          "required_level": 2,
+                          "priority": 0.815,
+                          "target_date": "2026-12-28"
+                        },
+                        {
+                          "skill_id": "http",
+                          "required_level": 2,
+                          "priority": 0.7875,
+                          "target_date": "2027-01-03"
+                        },
+                        {
+                          "skill_id": "sql",
+                          "required_level": 2,
+                          "priority": 0.78,
+                          "target_date": "2027-01-11"
+                        },
+                        {
+                          "skill_id": "git",
+                          "required_level": 1,
+                          "priority": 0.675,
+                          "target_date": "2027-01-14"
+                        },
+                        {
+                          "skill_id": "problem-solving",
+                          "required_level": 1,
+                          "priority": 0.6325,
+                          "target_date": "2027-01-17"
+                        },
+                        {
+                          "skill_id": "testing",
+                          "required_level": 2,
+                          "priority": 0.7025,
+                          "target_date": "2027-01-25"
+                        },
+                        {
+                          "skill_id": "linux",
+                          "required_level": 1,
+                          "priority": 0.475,
+                          "target_date": "2027-01-28"
+                        },
+                        {
+                          "skill_id": "containers",
+                          "required_level": 1,
+                          "priority": 0.5,
+                          "target_date": "2027-02-01"
+                        },
+                        {
+                          "skill_id": "deployment",
+                          "required_level": 1,
+                          "priority": 0.66,
+                          "target_date": "2027-02-06"
+                        },
+                        {
+                          "skill_id": "fastapi",
+                          "required_level": 2,
+                          "priority": 0.695,
+                          "target_date": "2027-02-16"
+                        }
+                      ],
+                      "steps_after_deadline": 7
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "بعد تأخير خطوة، ابعت السبب والوقت الأسبوعي الجديد وdeadline مستقبلي بصيغة YYYY-MM-DD. خُد preview_id واعرض المقترح للطالب قبل الحفظ."
+      }
+    },
+    "/api/v1/roadmaps/current/replan/apply": {
+      "post": {
+        "tags": [
+          "Roadmap"
+        ],
+        "summary": "اعتماد إعادة التخطيط",
+        "operationId": "apply_api_v1_roadmaps_current_replan_apply_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplanApply"
+              },
+              "examples": {
+                "Example": {
+                  "value": {
+                    "delay_reason": "time",
+                    "hours_per_week": 7,
+                    "deadline": "2027-01-11",
+                    "preview_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoadmapOut"
+                },
+                "examples": {
+                  "Success": {
+                    "value": {
+                      "id": 1,
+                      "career_id": "backend",
+                      "total_steps": 12,
+                      "completed_steps": 0,
+                      "progress_percent": 0,
+                      "focus_step": {
+                        "id": 1,
+                        "skill_id": "programming",
+                        "name": "Programming Basics",
+                        "position": 1,
+                        "status": "not_started",
+                        "priority": 0.8425,
+                        "required_level": 1,
+                        "target_date": "2026-12-16",
+                        "prerequisite_ids": [],
+                        "blocked_by": [],
+                        "delay_reason": "time"
+                      },
+                      "replan_available": false,
+                      "steps": [
+                        {
+                          "id": 1,
+                          "skill_id": "programming",
+                          "name": "Programming Basics",
+                          "position": 1,
+                          "status": "not_started",
+                          "priority": 0.8425,
+                          "required_level": 1,
+                          "target_date": "2026-12-16",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": "time"
+                        },
+                        {
+                          "id": 2,
+                          "skill_id": "oop",
+                          "name": "Object-Oriented Programming",
+                          "position": 2,
+                          "status": "not_started",
+                          "priority": 0.8225,
+                          "required_level": 1,
+                          "target_date": "2026-12-20",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 3,
+                          "skill_id": "python",
+                          "name": "Python",
+                          "position": 3,
+                          "status": "not_started",
+                          "priority": 0.815,
+                          "required_level": 2,
+                          "target_date": "2026-12-28",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 4,
+                          "skill_id": "http",
+                          "name": "HTTP and REST",
+                          "position": 4,
+                          "status": "not_started",
+                          "priority": 0.7875,
+                          "required_level": 2,
+                          "target_date": "2027-01-03",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 5,
+                          "skill_id": "sql",
+                          "name": "SQL",
+                          "position": 5,
+                          "status": "not_started",
+                          "priority": 0.78,
+                          "required_level": 2,
+                          "target_date": "2027-01-11",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 7,
+                          "skill_id": "git",
+                          "name": "Git",
+                          "position": 6,
+                          "status": "not_started",
+                          "priority": 0.675,
+                          "required_level": 1,
+                          "target_date": "2027-01-14",
+                          "prerequisite_ids": [
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 8,
+                          "skill_id": "problem-solving",
+                          "name": "Problem Solving",
+                          "position": 7,
+                          "status": "not_started",
+                          "priority": 0.6325,
+                          "required_level": 1,
+                          "target_date": "2027-01-17",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 9,
+                          "skill_id": "testing",
+                          "name": "Software Testing",
+                          "position": 8,
+                          "status": "not_started",
+                          "priority": 0.7025,
+                          "required_level": 2,
+                          "target_date": "2027-01-25",
+                          "prerequisite_ids": [
+                            "problem-solving",
+                            "programming"
+                          ],
+                          "blocked_by": [
+                            "problem-solving",
+                            "programming"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 10,
+                          "skill_id": "linux",
+                          "name": "Linux Fundamentals",
+                          "position": 9,
+                          "status": "not_started",
+                          "priority": 0.475,
+                          "required_level": 1,
+                          "target_date": "2027-01-28",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 11,
+                          "skill_id": "containers",
+                          "name": "Containers and Docker",
+                          "position": 10,
+                          "status": "not_started",
+                          "priority": 0.5,
+                          "required_level": 1,
+                          "target_date": "2027-02-01",
+                          "prerequisite_ids": [
+                            "linux"
+                          ],
+                          "blocked_by": [
+                            "linux"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 12,
+                          "skill_id": "deployment",
+                          "name": "Deployment",
+                          "position": 11,
+                          "status": "not_started",
+                          "priority": 0.66,
+                          "required_level": 1,
+                          "target_date": "2027-02-06",
+                          "prerequisite_ids": [
+                            "containers",
+                            "git"
+                          ],
+                          "blocked_by": [
+                            "containers",
+                            "git"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 6,
+                          "skill_id": "fastapi",
+                          "name": "FastAPI",
+                          "position": 12,
+                          "status": "not_started",
+                          "priority": 0.695,
+                          "required_level": 2,
+                          "target_date": "2027-02-16",
+                          "prerequisite_ids": [
+                            "http",
+                            "oop",
+                            "python",
+                            "sql"
+                          ],
+                          "blocked_by": [
+                            "http",
+                            "oop",
+                            "python",
+                            "sql"
+                          ],
+                          "delay_reason": null
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "description": "بعد الموافقة، ابعت نفس delay_reason وhours_per_week وdeadline اللي بعتّها في Preview. ضيف preview_id اللي رجع لك. لو التاريخ في المثال عدى، اختار تاريخ جديد واعمل Preview تاني."
+      }
+    },
+    "/api/v1/readiness": {
+      "get": {
+        "tags": [
+          "Readiness"
+        ],
+        "summary": "Check readiness for the selected career",
+        "description": "Requires the student's access token. Omit trackId to use the onboarding career. The live endpoint checks persisted track and assessment evidence. A readiness score requires the CV analysis integration and readiness engine.",
+        "operationId": "readiness_api_v1_readiness_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "trackId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Trackid"
+            }
+          }
+        ],
+        "responses": {
+          "503": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "unavailable": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "READINESS_UNAVAILABLE",
+                        "message": "Readiness calculation is temporarily unavailable."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "choose_track": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "READINESS_PREREQUISITES_MISSING",
+                        "message": "Choose or explore a career track first.",
+                        "details": {
+                          "next_step": "choose_or_explore_track",
+                          "missing_prerequisites": [
+                            "choose_or_explore_track"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "complete_assessment": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "READINESS_PREREQUISITES_MISSING",
+                        "message": "Complete an assessment for this track.",
+                        "details": {
+                          "next_step": "start_assessment",
+                          "missing_prerequisites": [
+                            "start_assessment"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Answer": {
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "maxLength": 70,
+            "title": "Question Id"
+          },
+          "option_index": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Option Index"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question_id",
+          "option_index"
+        ],
+        "title": "Answer"
+      },
+      "AssessmentOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "career_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Career Id"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionOut"
+            },
+            "type": "array",
+            "title": "Questions"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "career_id",
+          "questions",
+          "submitted_at"
+        ],
+        "title": "AssessmentOut"
+      },
+      "AssessmentResult": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "career_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Career Id"
+          },
+          "submitted_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Submitted At"
+          },
+          "skill_levels": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Skill Levels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "career_id",
+          "submitted_at",
+          "skill_levels"
+        ],
+        "title": "AssessmentResult"
+      },
+      "CareerOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "CareerOut"
+      },
+      "CareersOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CareerOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "exploration_available": {
+            "type": "boolean",
+            "title": "Exploration Available",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "CareersOut"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "details": {
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": false
+          },
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "GapItem": {
+        "properties": {
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "current_level": {
+            "type": "integer",
+            "title": "Current Level"
+          },
+          "required_level": {
+            "type": "integer",
+            "title": "Required Level"
+          },
+          "gap": {
+            "type": "number",
+            "title": "Gap"
+          },
+          "market_demand": {
+            "type": "number",
+            "title": "Market Demand"
+          },
+          "dependency_importance": {
+            "type": "number",
+            "title": "Dependency Importance"
+          },
+          "priority": {
+            "type": "number",
+            "title": "Priority"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "partial",
+              "met"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill_id",
+          "name",
+          "current_level",
+          "required_level",
+          "gap",
+          "market_demand",
+          "dependency_importance",
+          "priority",
+          "status"
+        ],
+        "title": "GapItem"
+      },
+      "LoginInput": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginInput"
+      },
+      "OnboardingInput": {
+        "properties": {
+          "career_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Career Id",
+            "description": "Null means help me explore."
+          },
+          "academic_year": {
+            "type": "string",
+            "enum": [
+              "first",
+              "second",
+              "third",
+              "fourth",
+              "fifth_or_more",
+              "graduate",
+              "other"
+            ],
+            "title": "Academic Year"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "beginner",
+              "coursework",
+              "projects",
+              "work_experience"
+            ],
+            "title": "Background"
+          },
+          "goal": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Goal"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "local",
+              "international",
+              "both",
+              "undecided"
+            ],
+            "title": "Market",
+            "default": "undecided"
+          },
+          "mentor_tone": {
+            "type": "string",
+            "enum": [
+              "friendly",
+              "direct",
+              "motivational"
+            ],
+            "title": "Mentor Tone",
+            "default": "friendly"
+          },
+          "has_cv": {
+            "type": "boolean",
+            "title": "Has Cv",
+            "default": false
+          },
+          "hours_per_week": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Hours Per Week",
+            "default": 5
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "ar",
+              "en"
+            ],
+            "title": "Language",
+            "default": "ar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "academic_year",
+          "background",
+          "goal"
+        ],
+        "title": "OnboardingInput"
+      },
+      "OnboardingOut": {
+        "properties": {
+          "career_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 50
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Career Id",
+            "description": "Null means help me explore."
+          },
+          "academic_year": {
+            "type": "string",
+            "enum": [
+              "first",
+              "second",
+              "third",
+              "fourth",
+              "fifth_or_more",
+              "graduate",
+              "other"
+            ],
+            "title": "Academic Year"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "beginner",
+              "coursework",
+              "projects",
+              "work_experience"
+            ],
+            "title": "Background"
+          },
+          "goal": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Goal"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "local",
+              "international",
+              "both",
+              "undecided"
+            ],
+            "title": "Market",
+            "default": "undecided"
+          },
+          "mentor_tone": {
+            "type": "string",
+            "enum": [
+              "friendly",
+              "direct",
+              "motivational"
+            ],
+            "title": "Mentor Tone",
+            "default": "friendly"
+          },
+          "has_cv": {
+            "type": "boolean",
+            "title": "Has Cv",
+            "default": false
+          },
+          "hours_per_week": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Hours Per Week",
+            "default": 5
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "ar",
+              "en"
+            ],
+            "title": "Language",
+            "default": "ar"
+          },
+          "next_action": {
+            "type": "string",
+            "enum": [
+              "diagnostic_assessment",
+              "specialization_discovery"
+            ],
+            "title": "Next Action"
+          }
+        },
+        "type": "object",
+        "required": [
+          "academic_year",
+          "background",
+          "goal",
+          "next_action"
+        ],
+        "title": "OnboardingOut"
+      },
+      "ProgressInput": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "completed",
+              "delayed"
+            ],
+            "title": "Status"
+          },
+          "delay_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "time",
+                  "difficulty",
+                  "lost_interest",
+                  "emergency",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delay Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ProgressInput"
+      },
+      "ProposedStep": {
+        "properties": {
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id"
+          },
+          "required_level": {
+            "type": "integer",
+            "title": "Required Level"
+          },
+          "priority": {
+            "type": "number",
+            "title": "Priority"
+          },
+          "target_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Target Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill_id",
+          "required_level",
+          "priority",
+          "target_date"
+        ],
+        "title": "ProposedStep"
+      },
+      "QuestionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Options"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "skill_id",
+          "prompt",
+          "options"
+        ],
+        "title": "QuestionOut"
+      },
+      "RefreshInput": {
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Refresh Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "refresh_token"
+        ],
+        "title": "RefreshInput"
+      },
+      "RegisterInput": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "email",
+          "password"
+        ],
+        "title": "RegisterInput"
+      },
+      "ReplanApply": {
+        "properties": {
+          "delay_reason": {
+            "type": "string",
+            "enum": [
+              "time",
+              "difficulty",
+              "lost_interest",
+              "emergency",
+              "other"
+            ],
+            "title": "Delay Reason"
+          },
+          "hours_per_week": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Hours Per Week"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date",
+            "title": "Deadline"
+          },
+          "preview_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Preview Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "delay_reason",
+          "hours_per_week",
+          "deadline",
+          "preview_id"
+        ],
+        "title": "ReplanApply"
+      },
+      "ReplanInput": {
+        "properties": {
+          "delay_reason": {
+            "type": "string",
+            "enum": [
+              "time",
+              "difficulty",
+              "lost_interest",
+              "emergency",
+              "other"
+            ],
+            "title": "Delay Reason"
+          },
+          "hours_per_week": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Hours Per Week"
+          },
+          "deadline": {
+            "type": "string",
+            "format": "date",
+            "title": "Deadline"
+          }
+        },
+        "type": "object",
+        "required": [
+          "delay_reason",
+          "hours_per_week",
+          "deadline"
+        ],
+        "title": "ReplanInput"
+      },
+      "ReplanPreview": {
+        "properties": {
+          "preview_id": {
+            "type": "string",
+            "title": "Preview Id"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/ProposedStep"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "steps_after_deadline": {
+            "type": "integer",
+            "title": "Steps After Deadline"
+          }
+        },
+        "type": "object",
+        "required": [
+          "preview_id",
+          "steps",
+          "steps_after_deadline"
+        ],
+        "title": "ReplanPreview"
+      },
+      "RoadmapOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "career_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Career Id"
+          },
+          "total_steps": {
+            "type": "integer",
+            "title": "Total Steps"
+          },
+          "completed_steps": {
+            "type": "integer",
+            "title": "Completed Steps"
+          },
+          "progress_percent": {
+            "type": "integer",
+            "title": "Progress Percent"
+          },
+          "focus_step": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StepOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "replan_available": {
+            "type": "boolean",
+            "title": "Replan Available"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/StepOut"
+            },
+            "type": "array",
+            "title": "Steps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "career_id",
+          "total_steps",
+          "completed_steps",
+          "progress_percent",
+          "focus_step",
+          "replan_available",
+          "steps"
+        ],
+        "title": "RoadmapOut"
+      },
+      "SkillGapOut": {
+        "properties": {
+          "career_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Career Id"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "career",
+              "exploration"
+            ],
+            "title": "Mode"
+          },
+          "demand_source": {
+            "type": "string",
+            "const": "academic_demo_seed",
+            "title": "Demand Source",
+            "default": "academic_demo_seed"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/GapItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_action": {
+            "type": "string",
+            "title": "Next Action"
+          }
+        },
+        "type": "object",
+        "required": [
+          "career_id",
+          "mode",
+          "items",
+          "next_action"
+        ],
+        "title": "SkillGapOut"
+      },
+      "SkillOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "SkillOut"
+      },
+      "StepOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "skill_id": {
+            "type": "string",
+            "title": "Skill Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "in_progress",
+              "completed",
+              "delayed"
+            ],
+            "title": "Status"
+          },
+          "priority": {
+            "type": "number",
+            "title": "Priority"
+          },
+          "required_level": {
+            "type": "integer",
+            "title": "Required Level"
+          },
+          "target_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Target Date"
+          },
+          "prerequisite_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Prerequisite Ids"
+          },
+          "blocked_by": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blocked By"
+          },
+          "delay_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "time",
+                  "difficulty",
+                  "lost_interest",
+                  "emergency",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delay Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "skill_id",
+          "name",
+          "position",
+          "status",
+          "priority",
+          "required_level",
+          "target_date",
+          "prerequisite_ids",
+          "blocked_by",
+          "delay_reason"
+        ],
+        "title": "StepOut"
+      },
+      "StudentOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email"
+        ],
+        "title": "StudentOut"
+      },
+      "Submission": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/Answer"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Answers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answers"
+        ],
+        "title": "Submission"
+      },
+      "TokenPair": {
+        "properties": {
+          "token_type": {
+            "type": "string",
+            "const": "bearer",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token"
+          },
+          "expires_in": {
+            "type": "integer",
+            "title": "Expires In",
+            "default": 1800
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "refresh_token"
+        ],
+        "title": "TokenPair"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

@@ -1,0 +1,356 @@
+skill_code,alias
+python,python3
+python,py
+python,python 3
+python,python programming
+git,github
+git,gitlab
+git,git version control
+git,version control
+git,pull requests
+sql,postgresql
+sql,postgres
+sql,mysql
+sql,sqlite
+sql,t-sql
+sql,pl/sql
+sql,relational databases
+sql,rdbms
+rest_api,restful
+rest_api,restful api
+rest_api,restful apis
+rest_api,rest
+rest_api,rest api
+rest_api,api development
+rest_api,web apis
+linux_cli,linux
+linux_cli,bash
+linux_cli,shell scripting
+linux_cli,unix
+linux_cli,command line
+linux_cli,terminal
+linux_cli,ubuntu
+dsa,data structures
+dsa,algorithms
+dsa,data structures and algorithms
+dsa,problem solving
+dsa,competitive programming
+dsa,leetcode
+oop,object oriented programming
+oop,object-oriented
+oop,object oriented design
+oop,oop concepts
+oop,design patterns
+http_web,http
+http_web,https
+http_web,web fundamentals
+http_web,web basics
+unit_testing,pytest
+unit_testing,unittest
+unit_testing,junit
+unit_testing,tdd
+unit_testing,test driven development
+unit_testing,unit tests
+unit_testing,mocking
+web_security_basics,owasp
+web_security_basics,web security
+web_security_basics,application security
+web_security_basics,xss
+web_security_basics,csrf
+web_security_basics,sql injection
+web_security_basics,secure coding
+fastapi,fast api
+fastapi,flask
+fastapi,django
+fastapi,django rest framework
+fastapi,drf
+fastapi,python backend
+nodejs_express,node
+nodejs_express,node.js
+nodejs_express,nodejs
+nodejs_express,express
+nodejs_express,express.js
+nodejs_express,expressjs
+nodejs_express,nestjs
+db_design,database design
+db_design,schema design
+db_design,database modeling
+db_design,normalization
+db_design,erd
+db_design,data modeling
+orm,sqlalchemy
+orm,django orm
+orm,hibernate
+orm,prisma
+orm,sequelize
+orm,typeorm
+orm,alembic
+auth_jwt,jwt
+auth_jwt,json web token
+auth_jwt,authentication
+auth_jwt,authorization
+auth_jwt,oauth
+auth_jwt,oauth2
+auth_jwt,session management
+docker,docker compose
+docker,containers
+docker,containerization
+docker,dockerfile
+redis_caching,redis
+redis_caching,caching
+redis_caching,cache
+redis_caching,memcached
+ci_cd,cicd
+ci_cd,ci/cd
+ci_cd,github actions
+ci_cd,gitlab ci
+ci_cd,jenkins
+ci_cd,continuous integration
+ci_cd,continuous deployment
+ci_cd,devops pipelines
+system_design_basics,system design
+system_design_basics,software architecture
+system_design_basics,scalability
+system_design_basics,microservices
+system_design_basics,distributed systems basics
+mongodb_nosql,mongodb
+mongodb_nosql,mongo
+mongodb_nosql,nosql
+mongodb_nosql,document database
+mongodb_nosql,dynamodb
+mongodb_nosql,firebase firestore
+html_css,html
+html_css,css
+html_css,html5
+html_css,css3
+html_css,html/css
+html_css,sass
+html_css,scss
+html_css,flexbox
+html_css,css grid
+javascript,js
+javascript,es6
+javascript,ecmascript
+javascript,vanilla javascript
+javascript,vanilla js
+javascript,es2015
+javascript,ajax
+typescript,ts
+typescript,typed javascript
+react,reactjs
+react,react.js
+react,react js
+react,react hooks
+react,next.js
+react,nextjs
+react,redux toolkit query
+state_management,redux
+state_management,zustand
+state_management,context api
+state_management,react query
+state_management,tanstack query
+state_management,mobx
+state_management,state management
+responsive_design,responsive web design
+responsive_design,mobile first
+responsive_design,mobile-first
+responsive_design,media queries
+responsive_design,adaptive design
+css_frameworks,tailwind
+css_frameworks,tailwindcss
+css_frameworks,tailwind css
+css_frameworks,bootstrap
+css_frameworks,material ui
+css_frameworks,mui
+css_frameworks,chakra ui
+css_frameworks,shadcn
+frontend_testing,jest
+frontend_testing,vitest
+frontend_testing,react testing library
+frontend_testing,cypress
+frontend_testing,playwright
+frontend_testing,selenium
+frontend_testing,e2e testing
+frontend_testing,end to end testing
+web_performance,frontend performance
+web_performance,core web vitals
+web_performance,lighthouse
+web_performance,lazy loading
+web_performance,code splitting
+web_performance,performance optimization
+statistics,stats
+statistics,probability
+statistics,statistical analysis
+statistics,hypothesis testing
+statistics,probability and statistics
+pandas_numpy,pandas
+pandas_numpy,numpy
+pandas_numpy,dataframes
+pandas_numpy,data manipulation
+pandas_numpy,data wrangling
+pandas_numpy,scipy
+data_cleaning,data preprocessing
+data_cleaning,data preparation
+data_cleaning,preprocessing
+data_cleaning,data cleansing
+data_cleaning,etl
+data_cleaning,data munging
+data_viz,data visualisation
+data_viz,matplotlib
+data_viz,seaborn
+data_viz,plotly
+data_viz,visualization
+data_viz,charts
+dashboards_bi,power bi
+dashboards_bi,powerbi
+dashboards_bi,tableau
+dashboards_bi,streamlit
+dashboards_bi,looker
+dashboards_bi,business intelligence
+dashboards_bi,excel dashboards
+dashboards_bi,data analysis tools
+feature_engineering,feature selection
+feature_engineering,feature extraction
+feature_engineering,one-hot encoding
+feature_engineering,encoding categorical variables
+feature_engineering,feature scaling
+ml_fundamentals,machine learning
+ml_fundamentals,ml
+ml_fundamentals,supervised learning
+ml_fundamentals,unsupervised learning
+ml_fundamentals,classification
+ml_fundamentals,regression
+ml_fundamentals,clustering
+ml_fundamentals,data science
+scikit_learn,sklearn
+scikit_learn,scikit-learn
+scikit_learn,scikit learn
+scikit_learn,random forest
+scikit_learn,xgboost
+scikit_learn,ml pipelines
+model_evaluation,model validation
+model_evaluation,cross validation
+model_evaluation,cross-validation
+model_evaluation,precision and recall
+model_evaluation,f1 score
+model_evaluation,roc auc
+model_evaluation,confusion matrix
+model_evaluation,hyperparameter tuning
+deep_learning,dl
+deep_learning,neural networks
+deep_learning,pytorch
+deep_learning,tensorflow
+deep_learning,keras
+deep_learning,cnn
+deep_learning,rnn
+deep_learning,lstm
+deep_learning,computer vision
+deep_learning,deep neural networks
+nlp_basics,nlp
+nlp_basics,natural language processing
+nlp_basics,spacy
+nlp_basics,nltk
+nlp_basics,text mining
+nlp_basics,word embeddings
+nlp_basics,transformers
+nlp_basics,hugging face
+nlp_basics,llm
+nlp_basics,sentence transformers
+mobile_fundamentals,mobile development
+mobile_fundamentals,mobile app development
+mobile_fundamentals,mobile apps
+mobile_fundamentals,app development
+mobile_fundamentals,ios development
+mobile_fundamentals,swift
+mobile_fundamentals,swiftui
+mobile_fundamentals,android development basics
+android_kotlin,android
+android_kotlin,kotlin
+android_kotlin,jetpack compose
+android_kotlin,android studio
+android_kotlin,java android
+flutter_dart,flutter
+flutter_dart,dart
+flutter_dart,flutter widgets
+react_native,react native
+react_native,react-native
+react_native,expo
+react_native,expo go
+mobile_ui_guidelines,material design
+mobile_ui_guidelines,human interface guidelines
+mobile_ui_guidelines,hig
+mobile_ui_guidelines,mobile ui
+mobile_ui_guidelines,mobile ux
+mobile_state_nav,provider
+mobile_state_nav,bloc
+mobile_state_nav,riverpod
+mobile_state_nav,getx
+mobile_state_nav,viewmodel
+mobile_state_nav,mvvm
+mobile_state_nav,navigation
+mobile_state_nav,app navigation
+local_storage_offline,shared preferences
+local_storage_offline,async storage
+local_storage_offline,hive
+local_storage_offline,room database
+local_storage_offline,core data
+local_storage_offline,offline first
+local_storage_offline,local storage
+local_storage_offline,secure storage
+push_notifications,firebase cloud messaging
+push_notifications,fcm
+push_notifications,apns
+push_notifications,notifications
+push_notifications,firebase messaging
+app_release,google play
+app_release,play store
+app_release,app store
+app_release,app publishing
+app_release,testflight
+app_release,apk
+app_release,aab
+app_release,app signing
+networking_basics,tcp/ip
+networking_basics,tcp ip
+networking_basics,dns
+networking_basics,networking
+networking_basics,subnetting
+networking_basics,firewalls
+networking_basics,load balancing
+cloud_basics,aws
+cloud_basics,amazon web services
+cloud_basics,azure
+cloud_basics,gcp
+cloud_basics,google cloud
+cloud_basics,cloud computing
+cloud_basics,ec2
+cloud_basics,s3
+kubernetes,k8s
+kubernetes,kubectl
+kubernetes,helm
+kubernetes,container orchestration
+iac_terraform,terraform
+iac_terraform,infrastructure as code
+iac_terraform,iac
+iac_terraform,ansible
+iac_terraform,cloudformation
+iac_terraform,pulumi
+monitoring_logging,prometheus
+monitoring_logging,grafana
+monitoring_logging,logging
+monitoring_logging,monitoring
+monitoring_logging,observability
+monitoring_logging,elk
+monitoring_logging,elk stack
+monitoring_logging,datadog
+scripting_automation,automation scripts
+scripting_automation,python scripting
+scripting_automation,powershell
+scripting_automation,task automation
+scripting_automation,cron jobs
+scripting_automation,automation
+cloud_security_iam,iam
+cloud_security_iam,cloud security
+cloud_security_iam,devsecops
+cloud_security_iam,secrets management
+cloud_security_iam,identity and access management

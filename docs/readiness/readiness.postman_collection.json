@@ -1,0 +1,1219 @@
+{
+  "info": {
+    "name": "Ma3aya Readiness — frontend mock",
+    "description": "Import and run against mock.mjs. The scenario header and demo token are for fixture testing.",
+    "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8010"
+    },
+    {
+      "key": "track_id",
+      "value": "backend"
+    },
+    {
+      "key": "demo_token",
+      "value": "readiness-demo-token"
+    }
+  ],
+  "item": [
+    {
+      "name": "Fresh readiness score",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "fresh"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Score and freshness\", () => { const d = pm.response.json().data; pm.expect(d.is_stale).to.equal(false); pm.expect(d.employability_score.display_text).to.equal(\"Employability Score: 68/100\"); pm.expect(d.bias_fairness_statement.text).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Fresh readiness score",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "fresh"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": []
+            }
+          },
+          "code": 200,
+          "status": "Fresh or saved result",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": true,\n  \"data\": {\n    \"track_id\": \"backend\",\n    \"employability_score\": {\n      \"display_text\": \"Employability Score: 68/100\"\n    },\n    \"bias_fairness_statement\": {\n      \"text\": \"This demo illustrates a current readiness profile. The score can change with the available evidence and does not predict hiring outcomes.\"\n    },\n    \"is_stale\": false,\n    \"generated_at\": \"2026-12-12T10:30:00Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Saved readiness score",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "stale"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Score and freshness\", () => { const d = pm.response.json().data; pm.expect(d.is_stale).to.equal(true); pm.expect(d.employability_score.display_text).to.equal(\"Employability Score: 68/100\"); pm.expect(d.bias_fairness_statement.text).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Saved readiness score",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "stale"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 200,
+          "status": "Fresh or saved result",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": true,\n  \"data\": {\n    \"track_id\": \"backend\",\n    \"employability_score\": {\n      \"display_text\": \"Employability Score: 68/100\"\n    },\n    \"bias_fairness_statement\": {\n      \"text\": \"This demo illustrates a current readiness profile. The score can change with the available evidence and does not predict hiring outcomes.\"\n    },\n    \"is_stale\": true,\n    \"generated_at\": \"2026-11-20T10:30:00Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Start assessment, including a student with a CV",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "assessment"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Guidance\", () => { const d = pm.response.json().error.details; pm.expect(d.next_step).to.equal(\"start_assessment\"); pm.expect(d.missing_prerequisites).to.eql([\"start_assessment\"]); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Start assessment, including a student with a CV",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "assessment"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 409,
+          "status": "Show guidance",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"READINESS_PREREQUISITES_MISSING\",\n    \"message\": \"Complete an assessment for this track.\",\n    \"details\": {\n      \"next_step\": \"start_assessment\",\n      \"missing_prerequisites\": [\n        \"start_assessment\"\n      ]\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Upload CV",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "cv"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Guidance\", () => { const d = pm.response.json().error.details; pm.expect(d.next_step).to.equal(\"upload_cv\"); pm.expect(d.missing_prerequisites).to.eql([\"upload_cv\"]); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Upload CV",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "cv"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 409,
+          "status": "Show guidance",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"READINESS_PREREQUISITES_MISSING\",\n    \"message\": \"Upload a CV to continue.\",\n    \"details\": {\n      \"next_step\": \"upload_cv\",\n      \"missing_prerequisites\": [\n        \"upload_cv\"\n      ]\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Choose or explore a track",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "track"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Guidance\", () => { const d = pm.response.json().error.details; pm.expect(d.next_step).to.equal(\"choose_or_explore_track\"); pm.expect(d.missing_prerequisites).to.eql([\"choose_or_explore_track\"]); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Choose or explore a track",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "track"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 409,
+          "status": "Show guidance",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"READINESS_PREREQUISITES_MISSING\",\n    \"message\": \"Choose a career track or explore the catalog.\",\n    \"details\": {\n      \"next_step\": \"choose_or_explore_track\",\n      \"missing_prerequisites\": [\n        \"choose_or_explore_track\"\n      ]\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Processing",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "processing"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Guidance\", () => { const d = pm.response.json().error.details; pm.expect(d.next_step).to.equal(\"retry_later\"); pm.expect(d.missing_prerequisites).to.eql([]); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Processing",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "processing"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 409,
+          "status": "Show guidance",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"READINESS_PROCESSING\",\n    \"message\": \"Your readiness inputs are still processing.\",\n    \"details\": {\n      \"next_step\": \"retry_later\",\n      \"missing_prerequisites\": []\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Assessment and CV both missing",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "multiple"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Guidance\", () => { const d = pm.response.json().error.details; pm.expect(d.next_step).to.equal(\"start_assessment\"); pm.expect(d.missing_prerequisites).to.eql([\"start_assessment\",\"upload_cv\"]); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Assessment and CV both missing",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "multiple"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 409,
+          "status": "Show guidance",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"READINESS_PREREQUISITES_MISSING\",\n    \"message\": \"Complete the assessment and upload a CV.\",\n    \"details\": {\n      \"next_step\": \"start_assessment\",\n      \"missing_prerequisites\": [\n        \"start_assessment\",\n        \"upload_cv\"\n      ]\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "No skill data",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "no_skill_data"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Guidance\", () => { const d = pm.response.json().error.details; pm.expect(d.next_step).to.equal(\"start_assessment\"); pm.expect(d.missing_prerequisites).to.eql([\"start_assessment\"]); });"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "No skill data",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "no_skill_data"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 409,
+          "status": "Show guidance",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"NO_SKILL_DATA\",\n    \"message\": \"Complete the assessment to add skill evidence.\",\n    \"details\": {\n      \"next_step\": \"start_assessment\",\n      \"missing_prerequisites\": [\n        \"start_assessment\"\n      ]\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Sign in",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "unauthorized"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Sign in",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "unauthorized"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 401,
+          "status": "Sign in",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Sign in to view your readiness profile.\",\n    \"details\": null\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Access denied",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "forbidden"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Access denied",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "forbidden"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 403,
+          "status": "Access denied",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"forbidden\",\n    \"message\": \"This account cannot access readiness.\",\n    \"details\": null\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Temporarily unavailable",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "unavailable"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 503\", () => pm.response.to.have.status(503));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Temporarily unavailable",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "unavailable"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 503,
+          "status": "Temporarily unavailable",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"READINESS_UNAVAILABLE\",\n    \"message\": \"Readiness is temporarily unavailable. Try again later.\",\n    \"details\": null\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Unexpected error",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{demo_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "X-Readiness-Mock-Scenario",
+            "value": "unexpected"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "readiness"
+          ],
+          "query": [
+            {
+              "key": "trackId",
+              "value": "{{track_id}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", () => pm.response.to.have.status(500));"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Unexpected error",
+          "originalRequest": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{demo_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "X-Readiness-Mock-Scenario",
+                "value": "unexpected"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/readiness?trackId={{track_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "readiness"
+              ],
+              "query": [
+                {
+                  "key": "trackId",
+                  "value": "{{track_id}}"
+                }
+              ]
+            }
+          },
+          "code": 500,
+          "status": "Unexpected error",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"INTERNAL_ERROR\",\n    \"message\": \"Something went wrong.\",\n    \"details\": null\n  }\n}"
+        }
+      ]
+    }
+  ]
+}

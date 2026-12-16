@@ -1,0 +1,447 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ma3aya Readiness — frontend draft",
+    "version": "0.1.0",
+    "description": "Mock fixtures for frontend integration. Query type, error codes and JSON envelope await owner confirmation."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8010",
+      "description": "Local mock only"
+    }
+  ],
+  "paths": {
+    "/api/v1/readiness": {
+      "get": {
+        "operationId": "getReadiness",
+        "summary": "Read the current student's readiness",
+        "description": "No request body. Omit trackId to use the onboarding track. For this local mock use the demo bearer token documented in the README.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "trackId",
+            "in": "query",
+            "required": false,
+            "description": "Proposed optional career code.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "example": "backend"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Fresh or saved result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                },
+                "examples": {
+                  "fresh": {
+                    "summary": "Fresh readiness score",
+                    "value": {
+                      "success": true,
+                      "data": {
+                        "track_id": "backend",
+                        "employability_score": {
+                          "display_text": "Employability Score: 68/100"
+                        },
+                        "bias_fairness_statement": {
+                          "text": "This demo illustrates a current readiness profile. The score can change with the available evidence and does not predict hiring outcomes."
+                        },
+                        "is_stale": false,
+                        "generated_at": "2026-12-12T10:30:00Z"
+                      }
+                    }
+                  },
+                  "stale": {
+                    "summary": "Saved readiness score",
+                    "value": {
+                      "success": true,
+                      "data": {
+                        "track_id": "backend",
+                        "employability_score": {
+                          "display_text": "Employability Score: 68/100"
+                        },
+                        "bias_fairness_statement": {
+                          "text": "This demo illustrates a current readiness profile. The score can change with the available evidence and does not predict hiring outcomes."
+                        },
+                        "is_stale": true,
+                        "generated_at": "2026-11-20T10:30:00Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "unauthorized": {
+                    "summary": "Sign in",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "unauthorized",
+                        "message": "Sign in to view your readiness profile.",
+                        "details": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "forbidden": {
+                    "summary": "Access denied",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "forbidden",
+                        "message": "This account cannot access readiness.",
+                        "details": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Show guidance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuidanceResponse"
+                },
+                "examples": {
+                  "assessment": {
+                    "summary": "Start assessment, including a student with a CV",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "READINESS_PREREQUISITES_MISSING",
+                        "message": "Complete an assessment for this track.",
+                        "details": {
+                          "next_step": "start_assessment",
+                          "missing_prerequisites": [
+                            "start_assessment"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "cv": {
+                    "summary": "Upload CV",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "READINESS_PREREQUISITES_MISSING",
+                        "message": "Upload a CV to continue.",
+                        "details": {
+                          "next_step": "upload_cv",
+                          "missing_prerequisites": [
+                            "upload_cv"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "track": {
+                    "summary": "Choose or explore a track",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "READINESS_PREREQUISITES_MISSING",
+                        "message": "Choose a career track or explore the catalog.",
+                        "details": {
+                          "next_step": "choose_or_explore_track",
+                          "missing_prerequisites": [
+                            "choose_or_explore_track"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "processing": {
+                    "summary": "Processing",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "READINESS_PROCESSING",
+                        "message": "Your readiness inputs are still processing.",
+                        "details": {
+                          "next_step": "retry_later",
+                          "missing_prerequisites": []
+                        }
+                      }
+                    }
+                  },
+                  "multiple": {
+                    "summary": "Assessment and CV both missing",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "READINESS_PREREQUISITES_MISSING",
+                        "message": "Complete the assessment and upload a CV.",
+                        "details": {
+                          "next_step": "start_assessment",
+                          "missing_prerequisites": [
+                            "start_assessment",
+                            "upload_cv"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "no_skill_data": {
+                    "summary": "No skill data",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "NO_SKILL_DATA",
+                        "message": "Complete the assessment to add skill evidence.",
+                        "details": {
+                          "next_step": "start_assessment",
+                          "missing_prerequisites": [
+                            "start_assessment"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "unexpected": {
+                    "summary": "Unexpected error",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "INTERNAL_ERROR",
+                        "message": "Something went wrong.",
+                        "details": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "unavailable": {
+                    "summary": "Temporarily unavailable",
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "READINESS_UNAVAILABLE",
+                        "message": "Readiness is temporarily unavailable. Try again later.",
+                        "details": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ReadinessResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "data"
+        ],
+        "properties": {
+          "success": {
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "employability_score",
+              "bias_fairness_statement",
+              "is_stale",
+              "generated_at"
+            ],
+            "properties": {
+              "track_id": {
+                "type": "string"
+              },
+              "employability_score": {
+                "type": "object",
+                "required": [
+                  "display_text"
+                ],
+                "properties": {
+                  "display_text": {
+                    "type": "string"
+                  }
+                }
+              },
+              "bias_fairness_statement": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  }
+                }
+              },
+              "is_stale": {
+                "type": "boolean"
+              },
+              "generated_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      },
+      "GuidanceResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "details"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "required": [
+                  "next_step",
+                  "missing_prerequisites"
+                ],
+                "properties": {
+                  "next_step": {
+                    "type": "string",
+                    "enum": [
+                      "start_assessment",
+                      "upload_cv",
+                      "choose_or_explore_track",
+                      "retry_later"
+                    ]
+                  },
+                  "missing_prerequisites": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "start_assessment",
+                        "upload_cv",
+                        "choose_or_explore_track",
+                        "retry_later"
+                      ]
+                    },
+                    "description": "Proposed representation as a list of action IDs."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "success",
+          "error"
+        ],
+        "properties": {
+          "success": {
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "details"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": [
+                  "null",
+                  "object",
+                  "array"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

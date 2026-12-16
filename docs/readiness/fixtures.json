@@ -1,0 +1,187 @@
+{
+  "fresh": {
+    "status": 200,
+    "label": "Fresh readiness score",
+    "body": {
+      "success": true,
+      "data": {
+        "track_id": "backend",
+        "employability_score": {
+          "display_text": "Employability Score: 68/100"
+        },
+        "bias_fairness_statement": {
+          "text": "This demo illustrates a current readiness profile. The score can change with the available evidence and does not predict hiring outcomes."
+        },
+        "is_stale": false,
+        "generated_at": "2026-12-12T10:30:00Z"
+      }
+    }
+  },
+  "stale": {
+    "status": 200,
+    "label": "Saved readiness score",
+    "body": {
+      "success": true,
+      "data": {
+        "track_id": "backend",
+        "employability_score": {
+          "display_text": "Employability Score: 68/100"
+        },
+        "bias_fairness_statement": {
+          "text": "This demo illustrates a current readiness profile. The score can change with the available evidence and does not predict hiring outcomes."
+        },
+        "is_stale": true,
+        "generated_at": "2026-11-20T10:30:00Z"
+      }
+    }
+  },
+  "assessment": {
+    "status": 409,
+    "label": "Start assessment, including a student with a CV",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "READINESS_PREREQUISITES_MISSING",
+        "message": "Complete an assessment for this track.",
+        "details": {
+          "next_step": "start_assessment",
+          "missing_prerequisites": [
+            "start_assessment"
+          ]
+        }
+      }
+    }
+  },
+  "cv": {
+    "status": 409,
+    "label": "Upload CV",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "READINESS_PREREQUISITES_MISSING",
+        "message": "Upload a CV to continue.",
+        "details": {
+          "next_step": "upload_cv",
+          "missing_prerequisites": [
+            "upload_cv"
+          ]
+        }
+      }
+    }
+  },
+  "track": {
+    "status": 409,
+    "label": "Choose or explore a track",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "READINESS_PREREQUISITES_MISSING",
+        "message": "Choose a career track or explore the catalog.",
+        "details": {
+          "next_step": "choose_or_explore_track",
+          "missing_prerequisites": [
+            "choose_or_explore_track"
+          ]
+        }
+      }
+    }
+  },
+  "processing": {
+    "status": 409,
+    "label": "Processing",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "READINESS_PROCESSING",
+        "message": "Your readiness inputs are still processing.",
+        "details": {
+          "next_step": "retry_later",
+          "missing_prerequisites": []
+        }
+      }
+    }
+  },
+  "multiple": {
+    "status": 409,
+    "label": "Assessment and CV both missing",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "READINESS_PREREQUISITES_MISSING",
+        "message": "Complete the assessment and upload a CV.",
+        "details": {
+          "next_step": "start_assessment",
+          "missing_prerequisites": [
+            "start_assessment",
+            "upload_cv"
+          ]
+        }
+      }
+    }
+  },
+  "no_skill_data": {
+    "status": 409,
+    "label": "No skill data",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "NO_SKILL_DATA",
+        "message": "Complete the assessment to add skill evidence.",
+        "details": {
+          "next_step": "start_assessment",
+          "missing_prerequisites": [
+            "start_assessment"
+          ]
+        }
+      }
+    }
+  },
+  "unauthorized": {
+    "status": 401,
+    "label": "Sign in",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "unauthorized",
+        "message": "Sign in to view your readiness profile.",
+        "details": null
+      }
+    }
+  },
+  "forbidden": {
+    "status": 403,
+    "label": "Access denied",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "forbidden",
+        "message": "This account cannot access readiness.",
+        "details": null
+      }
+    }
+  },
+  "unavailable": {
+    "status": 503,
+    "label": "Temporarily unavailable",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "READINESS_UNAVAILABLE",
+        "message": "Readiness is temporarily unavailable. Try again later.",
+        "details": null
+      }
+    }
+  },
+  "unexpected": {
+    "status": 500,
+    "label": "Unexpected error",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "INTERNAL_ERROR",
+        "message": "Something went wrong.",
+        "details": null
+      }
+    }
+  }
+}

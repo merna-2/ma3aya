@@ -1,0 +1,1568 @@
+{
+  "info": {
+    "name": "Ma3aya Backend V2 — API walkthrough",
+    "description": "شغّل الإصدار المطابق، ثم Run collection بالترتيب. الـ collection تنشئ حساب ديمو جديد وتربط المعرفات والتوكنات تلقائياً.",
+    "schema": "https://schema.postman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "student@example.com",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "DemoPass123!",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "assessment_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "answers_json",
+      "value": "[]",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /health | حالة السيرفر وقاعدة البيانات",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "مفيش body أو token. الرد فيه رقم نسخة التسليم وحالة الاتصال بقاعدة البيانات.",
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.database).to.eql('ok');",
+              "pm.expect(data.release).to.eql(2);",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "description": "مفيش body أو token. الرد فيه رقم نسخة التسليم وحالة الاتصال بقاعدة البيانات.",
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"status\": \"ok\",\n  \"database\": \"ok\",\n  \"release\": 2\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST /auth/register | إنشاء حساب طالب",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "ابعت name وemail وباسورد من 8 إلى 128 حرف. خُد بيانات الحساب، وبعدها اعمل Login.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/register",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "register"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const suffix = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);",
+              "pm.collectionVariables.set('email', 'student-' + suffix + '@example.com');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "if (pm.response.code === 201) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.email).to.eql(pm.collectionVariables.get('email'));",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "ابعت name وemail وباسورد من 8 إلى 128 حرف. خُد بيانات الحساب، وبعدها اعمل Login.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"student@example.com\",\n  \"password\": \"DemoPass123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"name\": \"Test Student\",\n  \"email\": \"student@example.com\"\n}"
+        },
+        {
+          "name": "Email already registered",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "ابعت name وemail وباسورد من 8 إلى 128 حرف. خُد بيانات الحساب، وبعدها اعمل Login.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"student@example.com\",\n  \"password\": \"DemoPass123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"email_taken\",\n    \"message\": \"An account already uses this email.\",\n    \"details\": null\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST /auth/login | تسجيل دخول",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "ابعت email وpassword. خُد access_token واضغط Authorize في Swagger والصق قيمته. احتفظ بقيمة refresh_token لطلب التجديد.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.access_token).to.be.a('string').and.not.empty;",
+              "pm.expect(data.refresh_token).to.be.a('string').and.not.empty;",
+              "pm.collectionVariables.set('access_token', data.access_token);",
+              "pm.collectionVariables.set('refresh_token', data.refresh_token);",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "ابعت email وpassword. خُد access_token واضغط Authorize في Swagger والصق قيمته. احتفظ بقيمة refresh_token لطلب التجديد.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.com\",\n  \"password\": \"DemoPass123!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"token_type\": \"bearer\",\n  \"access_token\": \"<access_token>\",\n  \"refresh_token\": \"<refresh_token>\",\n  \"expires_in\": 1800\n}"
+        },
+        {
+          "name": "Wrong credentials",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "ابعت email وpassword. خُد access_token واضغط Authorize في Swagger والصق قيمته. احتفظ بقيمة refresh_token لطلب التجديد.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.com\",\n  \"password\": \"wrong-password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Invalid email or password.\",\n    \"details\": null\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST /auth/refresh | تجديد الـ JWT",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "ابعت refresh_token من Login أو آخر Refresh. استبدل التوكنين اللي معاك بالتوكنين الجديدين.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/refresh",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "refresh"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refresh_token\": \"{{refresh_token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.access_token).to.be.a('string').and.not.empty;",
+              "pm.expect(data.refresh_token).to.be.a('string').and.not.empty;",
+              "pm.collectionVariables.set('access_token', data.access_token);",
+              "pm.collectionVariables.set('refresh_token', data.refresh_token);",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "ابعت refresh_token من Login أو آخر Refresh. استبدل التوكنين اللي معاك بالتوكنين الجديدين.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/refresh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh_token\": \"<refresh_token>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"token_type\": \"bearer\",\n  \"access_token\": \"<access_token>\",\n  \"refresh_token\": \"<refresh_token>\",\n  \"expires_in\": 1800\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /auth/me | بيانات حسابي",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "حط access token في Authorization. مفيش body. بيرجع id وname وemail لنفس الحساب.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/me",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.email).to.eql(pm.collectionVariables.get('email'));",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "description": "حط access token في Authorization. مفيش body. بيرجع id وname وemail لنفس الحساب.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"name\": \"Test Student\",\n  \"email\": \"student@example.com\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /careers | المسارات المتاحة",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "مفيش body. خُد id للمسار المطلوب وحطّه في career_id في الـ Onboarding.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/careers",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "careers"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.items.map(item => item.id)).to.include('backend');",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "description": "مفيش body. خُد id للمسار المطلوب وحطّه في career_id في الـ Onboarding.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/careers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "careers"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"items\": [\n    {\n      \"id\": \"backend\",\n      \"name\": \"Backend Development\"\n    },\n    {\n      \"id\": \"cybersecurity\",\n      \"name\": \"Cybersecurity\"\n    },\n    {\n      \"id\": \"data-science\",\n      \"name\": \"Data Science / Analytics\"\n    },\n    {\n      \"id\": \"devops\",\n      \"name\": \"DevOps / Cloud\"\n    },\n    {\n      \"id\": \"embedded-iot\",\n      \"name\": \"Embedded / IoT\"\n    },\n    {\n      \"id\": \"frontend\",\n      \"name\": \"Frontend Development\"\n    },\n    {\n      \"id\": \"full-stack\",\n      \"name\": \"Full-Stack Development\"\n    },\n    {\n      \"id\": \"game-development\",\n      \"name\": \"Game Development\"\n    },\n    {\n      \"id\": \"ml-ai\",\n      \"name\": \"Machine Learning / AI\"\n    },\n    {\n      \"id\": \"mobile\",\n      \"name\": \"Mobile Development\"\n    },\n    {\n      \"id\": \"qa-testing\",\n      \"name\": \"QA / Testing\"\n    },\n    {\n      \"id\": \"ui-ux\",\n      \"name\": \"UI / UX Engineering\"\n    }\n  ],\n  \"exploration_available\": true\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /skills | قائمة المهارات",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "مفيش body. كل مهارة ليها id ثابت تقدر تستخدمه في العرض والربط بالنتائج.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/skills",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "skills"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.map(item => item.id)).to.include('react');",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "description": "مفيش body. كل مهارة ليها id ثابت تقدر تستخدمه في العرض والربط بالنتائج.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/skills",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "skills"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": \"api-testing\",\n    \"name\": \"API Testing\"\n  },\n  {\n    \"id\": \"ci-cd\",\n    \"name\": \"CI/CD\"\n  },\n  {\n    \"id\": \"containers\",\n    \"name\": \"Containers and Docker\"\n  },\n  {\n    \"id\": \"data-analysis\",\n    \"name\": \"Data Analysis\"\n  },\n  {\n    \"id\": \"deployment\",\n    \"name\": \"Deployment\"\n  },\n  {\n    \"id\": \"electronics\",\n    \"name\": \"Digital Electronics\"\n  },\n  {\n    \"id\": \"embedded-c\",\n    \"name\": \"Embedded C\"\n  },\n  {\n    \"id\": \"fastapi\",\n    \"name\": \"FastAPI\"\n  },\n  {\n    \"id\": \"game-loop\",\n    \"name\": \"Game Loop Design\"\n  },\n  {\n    \"id\": \"git\",\n    \"name\": \"Git\"\n  },\n  {\n    \"id\": \"html-css\",\n    \"name\": \"HTML and CSS\"\n  },\n  {\n    \"id\": \"http\",\n    \"name\": \"HTTP and REST\"\n  },\n  {\n    \"id\": \"javascript\",\n    \"name\": \"JavaScript\"\n  },\n  {\n    \"id\": \"linux\",\n    \"name\": \"Linux Fundamentals\"\n  },\n  {\n    \"id\": \"machine-learning\",\n    \"name\": \"Machine Learning\"\n  },\n  {\n    \"id\": \"mobile-ui\",\n    \"name\": \"Mobile UI Development\"\n  },\n  {\n    \"id\": \"networking\",\n    \"name\": \"Networking\"\n  },\n  {\n    \"id\": \"oop\",\n    \"name\": \"Object-Oriented Programming\"\n  },\n  {\n    \"id\": \"problem-solving\",\n    \"name\": \"Problem Solving\"\n  },\n  {\n    \"id\": \"programming\",\n    \"name\": \"Programming Basics\"\n  },\n  {\n    \"id\": \"python\",\n    \"name\": \"Python\"\n  },\n  {\n    \"id\": \"react\",\n    \"name\": \"React\"\n  },\n  {\n    \"id\": \"sql\",\n    \"name\": \"SQL\"\n  },\n  {\n    \"id\": \"secure-design\",\n    \"name\": \"Secure Design\"\n  },\n  {\n    \"id\": \"testing\",\n    \"name\": \"Software Testing\"\n  },\n  {\n    \"id\": \"statistics\",\n    \"name\": \"Statistics\"\n  },\n  {\n    \"id\": \"ux-design\",\n    \"name\": \"UX Design\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "GET /skills/resolve | تحويل اسم بديل إلى Skill ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "حط اسم المهارة أو اسمها البديل في query parameter اسمه name، زي React.js. مفيش body.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/skills/resolve?name=React.js",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "skills",
+            "resolve"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "React.js"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.id).to.eql('react');",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "description": "حط اسم المهارة أو اسمها البديل في query parameter اسمه name، زي React.js. مفيش body.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/skills/resolve?name=React.js",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "skills",
+                "resolve"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "React.js"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": \"react\",\n  \"name\": \"React\"\n}"
+        },
+        {
+          "name": "Unknown skill",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "description": "حط اسم المهارة أو اسمها البديل في query parameter اسمه name، زي React.js. مفيش body.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/skills/resolve?name=unknown",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "skills",
+                "resolve"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "unknown"
+                }
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"skill_not_found\",\n    \"message\": \"No canonical skill matches this name.\",\n    \"details\": null\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "PUT /onboarding | حفظ اختيارات الطالب",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "ابعت الحقول المبينة في المثال. career_id ييجي من Careers، أو null لو الطالب عايز يستكشف. hours_per_week من 1 لحد 60، وhas_cv اختياري وبيتحدد بـ true أو false.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/onboarding",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "onboarding"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"career_id\": \"backend\",\n  \"academic_year\": \"first\",\n  \"background\": \"beginner\",\n  \"goal\": \"Build my first API\",\n  \"market\": \"local\",\n  \"mentor_tone\": \"friendly\",\n  \"has_cv\": false,\n  \"hours_per_week\": 5,\n  \"language\": \"ar\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.career_id).to.eql('backend');",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "ابعت الحقول المبينة في المثال. career_id ييجي من Careers، أو null لو الطالب عايز يستكشف. hours_per_week من 1 لحد 60، وhas_cv اختياري وبيتحدد بـ true أو false.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/onboarding",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "onboarding"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"career_id\": \"backend\",\n  \"academic_year\": \"first\",\n  \"background\": \"beginner\",\n  \"goal\": \"Build my first API\",\n  \"market\": \"local\",\n  \"mentor_tone\": \"friendly\",\n  \"has_cv\": false,\n  \"hours_per_week\": 5,\n  \"language\": \"ar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"career_id\": \"backend\",\n  \"academic_year\": \"first\",\n  \"background\": \"beginner\",\n  \"goal\": \"Build my first API\",\n  \"market\": \"local\",\n  \"mentor_tone\": \"friendly\",\n  \"has_cv\": false,\n  \"hours_per_week\": 5,\n  \"language\": \"ar\",\n  \"next_action\": \"diagnostic_assessment\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /onboarding | قراءة اختيارات الطالب",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "مفيش body. بيرجع آخر ملف محفوظ، مع next_action يحدد الخطوة التالية في الواجهة.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/onboarding",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "onboarding"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.next_action).to.eql('diagnostic_assessment');",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "description": "مفيش body. بيرجع آخر ملف محفوظ، مع next_action يحدد الخطوة التالية في الواجهة.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/onboarding",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "onboarding"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"career_id\": \"backend\",\n  \"academic_year\": \"first\",\n  \"background\": \"beginner\",\n  \"goal\": \"Build my first API\",\n  \"market\": \"local\",\n  \"mentor_tone\": \"friendly\",\n  \"has_cv\": false,\n  \"hours_per_week\": 5,\n  \"language\": \"ar\",\n  \"next_action\": \"diagnostic_assessment\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST /assessments | بدء تقييم تشخيصي",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "description": "مفيش body. لازم يكون الـ Onboarding محفوظ. خُد id للمحاولة واعرض questions بنفس ترتيب الخيارات.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/assessments",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "assessments"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "if (pm.response.code === 201) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.collectionVariables.set('assessment_id', data.id);",
+              "pm.expect(data.questions).to.be.an('array').and.not.empty;",
+              "pm.expect(data.questions[0]).to.not.have.property('correct_index');",
+              "pm.collectionVariables.set('answers_json', JSON.stringify(",
+              "    data.questions.map(question => ({question_id: question.id, option_index: 0}))",
+              "));",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "description": "مفيش body. لازم يكون الـ Onboarding محفوظ. خُد id للمحاولة واعرض questions بنفس ترتيب الخيارات.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/assessments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "assessments"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"career_id\": \"backend\",\n  \"questions\": [\n    {\n      \"id\": \"deployment-1\",\n      \"skill_id\": \"deployment\",\n      \"prompt\": \"What checks if a newly deployed app can serve traffic?\",\n      \"options\": [\n        \"A CSS change\",\n        \"A database reset\",\n        \"A readiness check\"\n      ]\n    },\n    {\n      \"id\": \"fastapi-1\",\n      \"skill_id\": \"fastapi\",\n      \"prompt\": \"What validates request fields in a FastAPI endpoint?\",\n      \"options\": [\n        \"A CSS rule\",\n        \"A Pydantic model\",\n        \"A Docker volume\"\n      ]\n    },\n    {\n      \"id\": \"fastapi-2\",\n      \"skill_id\": \"fastapi\",\n      \"prompt\": \"How can a request-scoped database session be provided?\",\n      \"options\": [\n        \"A module-global Session\",\n        \"A dependency with yield\",\n        \"A static template\"\n      ]\n    },\n    {\n      \"id\": \"git-1\",\n      \"skill_id\": \"git\",\n      \"prompt\": \"What does a Git commit capture?\",\n      \"options\": [\n        \"A running server\",\n        \"An API response\",\n        \"A snapshot of staged changes\"\n      ]\n    },\n    {\n      \"id\": \"http-1\",\n      \"skill_id\": \"http\",\n      \"prompt\": \"Which HTTP method reads a resource?\",\n      \"options\": [\n        \"GET\",\n        \"POST\",\n        \"PATCH\"\n      ]\n    },\n    {\n      \"id\": \"http-2\",\n      \"skill_id\": \"http\",\n      \"prompt\": \"Which property allows identical PUT requests to have the same intended effect?\",\n      \"options\": [\n        \"Idempotence\",\n        \"Compression\",\n        \"Caching\"\n      ]\n    },\n    {\n      \"id\": \"oop-1\",\n      \"skill_id\": \"oop\",\n      \"prompt\": \"Which concept hides object state behind a public interface?\",\n      \"options\": [\n        \"Sorting\",\n        \"Encapsulation\",\n        \"Recursion\"\n      ]\n    },\n    {\n      \"id\": \"problem-solving-1\",\n      \"skill_id\": \"problem-solving\",\n      \"prompt\": \"How do you start when a problem feels too large?\",\n      \"options\": [\n        \"Skip the inputs\",\n        \"Break it into smaller cases\",\n        \"Optimize the final result\"\n      ]\n    },\n    {\n      \"id\": \"programming-1\",\n      \"skill_id\": \"programming\",\n      \"prompt\": \"Which structure repeats work for each item?\",\n      \"options\": [\n        \"A loop\",\n        \"A comment\",\n        \"A filename\"\n      ]\n    },\n    {\n      \"id\": \"python-1\",\n      \"skill_id\": \"python\",\n      \"prompt\": \"Which type maps keys to values?\",\n      \"options\": [\n        \"Dictionary\",\n        \"List\",\n        \"Set\"\n      ]\n    },\n    {\n      \"id\": \"python-2\",\n      \"skill_id\": \"python\",\n      \"prompt\": \"What does a context manager handle on exit?\",\n      \"options\": [\n        \"A Git clone\",\n        \"Resource cleanup\",\n        \"Syntax highlighting\"\n      ]\n    },\n    {\n      \"id\": \"sql-1\",\n      \"skill_id\": \"sql\",\n      \"prompt\": \"Which clause filters rows before grouping?\",\n      \"options\": [\n        \"GROUP BY\",\n        \"ORDER BY\",\n        \"WHERE\"\n      ]\n    },\n    {\n      \"id\": \"sql-2\",\n      \"skill_id\": \"sql\",\n      \"prompt\": \"Which join keeps all left rows even without a right match?\",\n      \"options\": [\n        \"INNER JOIN\",\n        \"CROSS JOIN\",\n        \"LEFT JOIN\"\n      ]\n    },\n    {\n      \"id\": \"testing-1\",\n      \"skill_id\": \"testing\",\n      \"prompt\": \"What should a unit test target?\",\n      \"options\": [\n        \"One behavior with an expected result\",\n        \"Every system in one test\",\n        \"Only the production database\"\n      ]\n    },\n    {\n      \"id\": \"testing-2\",\n      \"skill_id\": \"testing\",\n      \"prompt\": \"What makes a time-dependent test deterministic?\",\n      \"options\": [\n        \"Sleep a random time\",\n        \"Inject a clock\",\n        \"Use the local timezone\"\n      ]\n    }\n  ],\n  \"submitted_at\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /assessments/{assessment_id} | عرض أسئلة محاولة موجودة",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "حط id اللي رجع من إنشاء الـ Assessment في الـ URL. مفيش body. الخيارات بتظهر من غير مفاتيح الإجابات.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/assessments/{{assessment_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "assessments",
+            "{{assessment_id}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(String(data.id)).to.eql(String(pm.collectionVariables.get('assessment_id')));",
+              "pm.expect(data.questions).to.be.an('array').and.not.empty;",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "description": "حط id اللي رجع من إنشاء الـ Assessment في الـ URL. مفيش body. الخيارات بتظهر من غير مفاتيح الإجابات.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/assessments/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "assessments",
+                "1"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"career_id\": \"backend\",\n  \"questions\": [\n    {\n      \"id\": \"deployment-1\",\n      \"skill_id\": \"deployment\",\n      \"prompt\": \"What checks if a newly deployed app can serve traffic?\",\n      \"options\": [\n        \"A CSS change\",\n        \"A database reset\",\n        \"A readiness check\"\n      ]\n    },\n    {\n      \"id\": \"fastapi-1\",\n      \"skill_id\": \"fastapi\",\n      \"prompt\": \"What validates request fields in a FastAPI endpoint?\",\n      \"options\": [\n        \"A CSS rule\",\n        \"A Pydantic model\",\n        \"A Docker volume\"\n      ]\n    },\n    {\n      \"id\": \"fastapi-2\",\n      \"skill_id\": \"fastapi\",\n      \"prompt\": \"How can a request-scoped database session be provided?\",\n      \"options\": [\n        \"A module-global Session\",\n        \"A dependency with yield\",\n        \"A static template\"\n      ]\n    },\n    {\n      \"id\": \"git-1\",\n      \"skill_id\": \"git\",\n      \"prompt\": \"What does a Git commit capture?\",\n      \"options\": [\n        \"A running server\",\n        \"An API response\",\n        \"A snapshot of staged changes\"\n      ]\n    },\n    {\n      \"id\": \"http-1\",\n      \"skill_id\": \"http\",\n      \"prompt\": \"Which HTTP method reads a resource?\",\n      \"options\": [\n        \"GET\",\n        \"POST\",\n        \"PATCH\"\n      ]\n    },\n    {\n      \"id\": \"http-2\",\n      \"skill_id\": \"http\",\n      \"prompt\": \"Which property allows identical PUT requests to have the same intended effect?\",\n      \"options\": [\n        \"Idempotence\",\n        \"Compression\",\n        \"Caching\"\n      ]\n    },\n    {\n      \"id\": \"oop-1\",\n      \"skill_id\": \"oop\",\n      \"prompt\": \"Which concept hides object state behind a public interface?\",\n      \"options\": [\n        \"Sorting\",\n        \"Encapsulation\",\n        \"Recursion\"\n      ]\n    },\n    {\n      \"id\": \"problem-solving-1\",\n      \"skill_id\": \"problem-solving\",\n      \"prompt\": \"How do you start when a problem feels too large?\",\n      \"options\": [\n        \"Skip the inputs\",\n        \"Break it into smaller cases\",\n        \"Optimize the final result\"\n      ]\n    },\n    {\n      \"id\": \"programming-1\",\n      \"skill_id\": \"programming\",\n      \"prompt\": \"Which structure repeats work for each item?\",\n      \"options\": [\n        \"A loop\",\n        \"A comment\",\n        \"A filename\"\n      ]\n    },\n    {\n      \"id\": \"python-1\",\n      \"skill_id\": \"python\",\n      \"prompt\": \"Which type maps keys to values?\",\n      \"options\": [\n        \"Dictionary\",\n        \"List\",\n        \"Set\"\n      ]\n    },\n    {\n      \"id\": \"python-2\",\n      \"skill_id\": \"python\",\n      \"prompt\": \"What does a context manager handle on exit?\",\n      \"options\": [\n        \"A Git clone\",\n        \"Resource cleanup\",\n        \"Syntax highlighting\"\n      ]\n    },\n    {\n      \"id\": \"sql-1\",\n      \"skill_id\": \"sql\",\n      \"prompt\": \"Which clause filters rows before grouping?\",\n      \"options\": [\n        \"GROUP BY\",\n        \"ORDER BY\",\n        \"WHERE\"\n      ]\n    },\n    {\n      \"id\": \"sql-2\",\n      \"skill_id\": \"sql\",\n      \"prompt\": \"Which join keeps all left rows even without a right match?\",\n      \"options\": [\n        \"INNER JOIN\",\n        \"CROSS JOIN\",\n        \"LEFT JOIN\"\n      ]\n    },\n    {\n      \"id\": \"testing-1\",\n      \"skill_id\": \"testing\",\n      \"prompt\": \"What should a unit test target?\",\n      \"options\": [\n        \"One behavior with an expected result\",\n        \"Every system in one test\",\n        \"Only the production database\"\n      ]\n    },\n    {\n      \"id\": \"testing-2\",\n      \"skill_id\": \"testing\",\n      \"prompt\": \"What makes a time-dependent test deterministic?\",\n      \"options\": [\n        \"Sleep a random time\",\n        \"Inject a clock\",\n        \"Use the local timezone\"\n      ]\n    }\n  ],\n  \"submitted_at\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST /assessments/{assessment_id}/submit | تسليم إجابات التقييم",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "description": "حط assessment_id في الـ URL. ابعت إجابة واحدة لكل سؤال رجع في محاولتك. option_index يبدأ من 0. مثال Swagger مبني على مسار Backend وبنك البداية.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/assessments/{{assessment_id}}/submit",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "assessments",
+            "{{assessment_id}}",
+            "submit"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answers\": {{answers_json}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.skill_levels).to.be.an('object');",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "حط assessment_id في الـ URL. ابعت إجابة واحدة لكل سؤال رجع في محاولتك. option_index يبدأ من 0. مثال Swagger مبني على مسار Backend وبنك البداية.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/assessments/1/submit",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "assessments",
+                "1",
+                "submit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    {\n      \"question_id\": \"deployment-1\",\n      \"option_index\": 0\n    },\n    {\n      \"question_id\": \"fastapi-1\",\n      \"option_index\": 2\n    },\n    {\n      \"question_id\": \"fastapi-2\",\n      \"option_index\": 2\n    },\n    {\n      \"question_id\": \"git-1\",\n      \"option_index\": 0\n    },\n    {\n      \"question_id\": \"http-1\",\n      \"option_index\": 1\n    },\n    {\n      \"question_id\": \"http-2\",\n      \"option_index\": 1\n    },\n    {\n      \"question_id\": \"oop-1\",\n      \"option_index\": 2\n    },\n    {\n      \"question_id\": \"problem-solving-1\",\n      \"option_index\": 2\n    },\n    {\n      \"question_id\": \"programming-1\",\n      \"option_index\": 1\n    },\n    {\n      \"question_id\": \"python-1\",\n      \"option_index\": 1\n    },\n    {\n      \"question_id\": \"python-2\",\n      \"option_index\": 2\n    },\n    {\n      \"question_id\": \"sql-1\",\n      \"option_index\": 0\n    },\n    {\n      \"question_id\": \"sql-2\",\n      \"option_index\": 0\n    },\n    {\n      \"question_id\": \"testing-1\",\n      \"option_index\": 1\n    },\n    {\n      \"question_id\": \"testing-2\",\n      \"option_index\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"career_id\": \"backend\",\n  \"submitted_at\": \"2026-12-12T11:19:58.182649Z\",\n  \"skill_levels\": {\n    \"deployment\": 0,\n    \"fastapi\": 0,\n    \"git\": 0,\n    \"http\": 0,\n    \"oop\": 0,\n    \"problem-solving\": 0,\n    \"programming\": 0,\n    \"python\": 0,\n    \"sql\": 0,\n    \"testing\": 0\n  }\n}"
+        },
+        {
+          "name": "Already submitted",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "حط assessment_id في الـ URL. ابعت إجابة واحدة لكل سؤال رجع في محاولتك. option_index يبدأ من 0. مثال Swagger مبني على مسار Backend وبنك البداية.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/assessments/1/submit",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "assessments",
+                "1",
+                "submit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    {\n      \"question_id\": \"deployment-1\",\n      \"option_index\": 0\n    },\n    {\n      \"question_id\": \"fastapi-1\",\n      \"option_index\": 2\n    },\n    {\n      \"question_id\": \"fastapi-2\",\n      \"option_index\": 2\n    },\n    {\n      \"question_id\": \"git-1\",\n      \"option_index\": 0\n    },\n    {\n      \"question_id\": \"http-1\",\n      \"option_index\": 1\n    },\n    {\n      \"question_id\": \"http-2\",\n      \"option_index\": 1\n    },\n    {\n      \"question_id\": \"oop-1\",\n      \"option_index\": 2\n    },\n    {\n      \"question_id\": \"problem-solving-1\",\n      \"option_index\": 2\n    },\n    {\n      \"question_id\": \"programming-1\",\n      \"option_index\": 1\n    },\n    {\n      \"question_id\": \"python-1\",\n      \"option_index\": 1\n    },\n    {\n      \"question_id\": \"python-2\",\n      \"option_index\": 2\n    },\n    {\n      \"question_id\": \"sql-1\",\n      \"option_index\": 0\n    },\n    {\n      \"question_id\": \"sql-2\",\n      \"option_index\": 0\n    },\n    {\n      \"question_id\": \"testing-1\",\n      \"option_index\": 1\n    },\n    {\n      \"question_id\": \"testing-2\",\n      \"option_index\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"assessment_submitted\",\n    \"message\": \"This assessment is already submitted.\",\n    \"details\": null\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /assessments/{assessment_id}/result | قراءة نتيجة التقييم",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "حط assessment_id في الـ URL. مفيش body. skill_levels بتربط كل skill ID بمستواه. لازم التقييم يتسلّم قبل الطلب ده.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/assessments/{{assessment_id}}/result",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "assessments",
+            "{{assessment_id}}",
+            "result"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.submitted_at).to.be.a('string');",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "description": "حط assessment_id في الـ URL. مفيش body. skill_levels بتربط كل skill ID بمستواه. لازم التقييم يتسلّم قبل الطلب ده.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/assessments/1/result",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "assessments",
+                "1",
+                "result"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"id\": 1,\n  \"career_id\": \"backend\",\n  \"submitted_at\": \"2026-12-12T11:19:58.182649Z\",\n  \"skill_levels\": {\n    \"deployment\": 0,\n    \"fastapi\": 0,\n    \"git\": 0,\n    \"http\": 0,\n    \"oop\": 0,\n    \"problem-solving\": 0,\n    \"programming\": 0,\n    \"python\": 0,\n    \"sql\": 0,\n    \"testing\": 0\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "GET /skill-gap | عرض المهارات الناقصة",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "مفيش body. الـ API تستخدم المسار المحفوظ ومستويات الطالب. بص على missing وpartial وmet، والنتيجة مرتبة حسب priority.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/skill-gap",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "skill-gap"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "if (pm.response.code === 200) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        const data = pm.response.json();",
+              "pm.expect(data.items).to.be.an('array').and.not.empty;",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "description": "مفيش body. الـ API تستخدم المسار المحفوظ ومستويات الطالب. بص على missing وpartial وmet، والنتيجة مرتبة حسب priority.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/skill-gap",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "skill-gap"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"career_id\": \"backend\",\n  \"mode\": \"career\",\n  \"demand_source\": \"academic_demo_seed\",\n  \"items\": [\n    {\n      \"skill_id\": \"programming\",\n      \"name\": \"Programming Basics\",\n      \"current_level\": 0,\n      \"required_level\": 1,\n      \"gap\": 1.0,\n      \"market_demand\": 0.55,\n      \"dependency_importance\": 1.0,\n      \"priority\": 0.8425,\n      \"status\": \"missing\"\n    },\n    {\n      \"skill_id\": \"oop\",\n      \"name\": \"Object-Oriented Programming\",\n      \"current_level\": 0,\n      \"required_level\": 1,\n      \"gap\": 1.0,\n      \"market_demand\": 0.85,\n      \"dependency_importance\": 0.375,\n      \"priority\": 0.8225,\n      \"status\": \"missing\"\n    },\n    {\n      \"skill_id\": \"python\",\n      \"name\": \"Python\",\n      \"current_level\": 0,\n      \"required_level\": 2,\n      \"gap\": 1.0,\n      \"market_demand\": 0.9,\n      \"dependency_importance\": 0.25,\n      \"priority\": 0.815,\n      \"status\": \"missing\"\n    },\n    {\n      \"skill_id\": \"http\",\n      \"name\": \"HTTP and REST\",\n      \"current_level\": 0,\n      \"required_level\": 2,\n      \"gap\": 1.0,\n      \"market_demand\": 0.75,\n      \"dependency_importance\": 0.375,\n      \"priority\": 0.7875,\n      \"status\": \"missing\"\n    },\n    {\n      \"skill_id\": \"sql\",\n      \"name\": \"SQL\",\n      \"current_level\": 0,\n      \"required_level\": 2,\n      \"gap\": 1.0,\n      \"market_demand\": 0.8,\n      \"dependency_importance\": 0.25,\n      \"priority\": 0.78,\n      \"status\": \"missing\"\n    },\n    {\n      \"skill_id\": \"testing\",\n      \"name\": \"Software Testing\",\n      \"current_level\": 0,\n      \"required_level\": 2,\n      \"gap\": 1.0,\n      \"market_demand\": 0.65,\n      \"dependency_importance\": 0.125,\n      \"priority\": 0.7025,\n      \"status\": \"missing\"\n    },\n    {\n      \"skill_id\": \"fastapi\",\n      \"name\": \"FastAPI\",\n      \"current_level\": 0,\n      \"required_level\": 2,\n      \"gap\": 1.0,\n      \"market_demand\": 0.7,\n      \"dependency_importance\": 0.0,\n      \"priority\": 0.695,\n      \"status\": \"missing\"\n    },\n    {\n      \"skill_id\": \"git\",\n      \"name\": \"Git\",\n      \"current_level\": 0,\n      \"required_level\": 1,\n      \"gap\": 1.0,\n      \"market_demand\": 0.5,\n      \"dependency_importance\": 0.25,\n      \"priority\": 0.675,\n      \"status\": \"missing\"\n    },\n    {\n      \"skill_id\": \"deployment\",\n      \"name\": \"Deployment\",\n      \"current_level\": 0,\n      \"required_level\": 1,\n      \"gap\": 1.0,\n      \"market_demand\": 0.6,\n      \"dependency_importance\": 0.0,\n      \"priority\": 0.66,\n      \"status\": \"missing\"\n    },\n    {\n      \"skill_id\": \"problem-solving\",\n      \"name\": \"Problem Solving\",\n      \"current_level\": 0,\n      \"required_level\": 1,\n      \"gap\": 1.0,\n      \"market_demand\": 0.45,\n      \"dependency_importance\": 0.125,\n      \"priority\": 0.6325,\n      \"status\": \"missing\"\n    }\n  ],\n  \"next_action\": \"Start with a roadmap step toward Programming Basics.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "POST /auth/logout | إلغاء جلسة تسجيل الدخول",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "description": "استخدم access token الحالي. مفيش body. نجاح العملية بيرجع 204 من غير JSON.",
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/logout",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "logout"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 204\", function () {",
+              "    pm.response.to.have.status(204);",
+              "});",
+              "if (pm.response.code === 204) {",
+              "    pm.test(\"Response and workflow data\", function () {",
+              "        pm.expect(pm.response.text()).to.eql('');",
+              "pm.collectionVariables.unset('access_token');",
+              "pm.collectionVariables.unset('refresh_token');",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "description": "استخدم access token الحالي. مفيش body. نجاح العملية بيرجع 204 من غير JSON.",
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "status": "No Content",
+          "code": 204,
+          "_postman_previewlanguage": "text",
+          "header": [],
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    }
+  ]
+}
