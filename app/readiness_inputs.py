@@ -49,19 +49,17 @@ def assessment_from_results(track_id: str, results: Iterable[Any]) -> Assessment
 
 
 def student_skills_from_rows(rows: Iterable[Any]) -> tuple[StudentSkill, ...]:
-    """Skill evidence by source (D-C8 / Q9).
-
-    Uses assessment_level and, once Nayera's migration adds it, cv_level.
+    """Assessment skill evidence (D-C8 / Q9): assessment_level only.
     Never roadmap_level or the merged `level`: marking a roadmap step completed
-    sets roadmap_level to the target with no evidence.
+    sets roadmap_level to the target with no evidence. CV evidence comes from
+    cv_skills_from_rows (S4 / D13: cv_level is stored with the CV analysis).
     """
-    skills = []
-    for r in rows:
-        skills.append(StudentSkill(skill_code=r.skill_id, level=r.assessment_level, source="ASSESSMENT"))
-        cv_level = getattr(r, "cv_level", None)  # column proposed in S4; absent until then
-        if cv_level is not None:
-            skills.append(StudentSkill(skill_code=r.skill_id, level=cv_level, source="CV"))
-    return tuple(skills)
+    return tuple(StudentSkill(skill_code=r.skill_id, level=r.assessment_level, source="ASSESSMENT") for r in rows)
+
+
+def cv_skills_from_rows(rows: Iterable[Any]) -> tuple[StudentSkill, ...]:
+    """CV skill evidence: rows of cv_skills (skill_id, cv_level) from the latest DONE analysis."""
+    return tuple(StudentSkill(skill_code=r.skill_id, level=r.cv_level, source="CV") for r in rows)
 
 
 def demand_from_rows(rows: Iterable[Any]) -> DemandTable | None:

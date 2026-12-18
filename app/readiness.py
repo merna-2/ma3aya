@@ -1,4 +1,5 @@
 import logging
+from types import SimpleNamespace
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Query
@@ -7,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth import CurrentStudent
+from app.cv import as_utc, latest_done
 from app.database import DB
 from app.errors import APIError, ErrorDetail, ErrorResponse, errors
 from app.models import (
@@ -15,6 +17,8 @@ from app.models import (
     Career,
     CareerRequiredSkill,
     CareerSkillDemand,
+    CvAnalysis,
+    CvSkill,
     Question,
     Skill,
     StudentProfile,
@@ -30,6 +34,9 @@ from app.readiness_engine import (
 )
 from app.readiness_inputs import (
     assessment_from_results,
+    cv_score_from_analyses,
+    cv_skills_from_rows,
+    cv_source_from_analyses,
     demand_from_rows,
     requirements_from_rows,
     student_skills_from_rows,
@@ -45,20 +52,32 @@ def error_example(detail: ErrorDetail):
     return {"value": ErrorResponse(error=detail).model_dump()}
 
 
+def done_cv_analyses(db: Session, student_id: int) -> list[SimpleNamespace]:
+    """DONE analyses as plain rows with a timezone-aware finished_at (SQLite returns naive)."""
+    rows = db.execute(
+        select(CvAnalysis.id, CvAnalysis.overall_score, CvAnalysis.finished_at)
+        .where(CvAnalysis.student_id == student_id, CvAnalysis.status == "DONE")
+    ).all()
+    return [SimpleNamespace(id=r.id, overall_score=r.overall_score, finished_at=as_utc(r.finished_at)) for r in rows]
+
+
 def latest_cv_score(db: Session, student_id: int) -> int | None:
     """Overall score of the student's latest CV analysis that has one (N1: a
-    DONE-with-partial-evaluation analysis has no overall score and is skipped).
-
-    TODO(S3): read it from Nayera's cv_analyses table once migration 0006 exists.
-    Until then every student gets 409 NO_CV_SCORE (next_step upload_cv).
-    """
-    return None
+    DONE-with-partial-evaluation analysis has no overall score and is skipped)."""
+    return cv_score_from_analyses(done_cv_analyses(db, student_id))
 
 
 def latest_cv_source(db: Session, student_id: int) -> CvSource | None:
-    """Which analysis latest_cv_score() came from (D-C15). TODO(S3): same query, then
-    cv_source_from_analyses(rows). Until then None -> "cv_source": null."""
-    return None
+    """Which analysis latest_cv_score() came from (D-C15)."""
+    return cv_source_from_analyses(done_cv_analyses(db, student_id))
+
+
+def latest_cv_skills(db: Session, student_id: int) -> list[CvSkill]:
+    """Skills of the latest DONE analysis (complete or partial): the CV evidence (S4 / D13)."""
+    latest = latest_done(db, student_id)
+    if latest is None:
+        return []
+    return list(db.scalars(select(CvSkill).where(CvSkill.analysis_id == latest.id)).all())
 
 
 def build_input(
@@ -94,7 +113,7 @@ def build_input(
         cv_score=latest_cv_score(db, student_id),
         cv_source=latest_cv_source(db, student_id),
         assessment=assessment,
-        student_skills=student_skills_from_rows(skills),
+        student_skills=student_skills_from_rows(skills) + cv_skills_from_rows(latest_cv_skills(db, student_id)),
         skill_names=names,
         skill_demand=demand,
     )

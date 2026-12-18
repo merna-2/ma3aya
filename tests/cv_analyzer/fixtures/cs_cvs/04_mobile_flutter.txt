@@ -1,0 +1,28 @@
+Habiba Mostafa Ali
+Mobile Developer (Flutter) | Third-Year Computer Science Student
+Cairo, Egypt | +20 106 318 7724 | habiba.mostafa.dev@example.com | linkedin.com/in/habiba-mostafa | github.com/habibamostafa-dev
+Summary
+Third-year Computer Science student building cross-platform mobile applications with Flutter and Dart. Published one app on Google Play and completed the ITI Flutter summer program. Seeking a summer 2027 mobile development internship.
+Education
+Bachelor of Science in Computer Science — Faculty of Computers and Artificial Intelligence, Helwan University Expected graduation: Jun 2028 | GPA: 3.28 / 4.00
+Training
+Flutter Development Summer Training — Information Technology Institute (ITI) Jul 2026 – Aug 2026
+Completed 120 hours covering Dart, Flutter widgets, state management, REST integration and Firebase
+Projects
+Mazakra – Study Planner App — Flutter, Dart, Bloc, Firebase, Hive
+Published on Google Play with 1,000+ downloads and a 4.6 average rating
+Implemented offline-first storage with Hive and syncing with Cloud Firestore
+Added local notifications for study sessions and exam reminders
+Weather App — Flutter, Provider, OpenWeather API
+Built a weather app with location detection, 7-day forecast and light and dark themes
+E-Commerce UI Clone — Flutter, GetX
+Recreated a 12-screen shopping flow with cart, favorites and checkout
+Skills
+Programming Languages: Dart, Java, C++, SQL
+Mobile: Flutter, Bloc, Provider, GetX, REST APIs, Firebase (Authentication, Firestore, Cloud Messaging)
+Local Storage: Hive, SQLite, Shared Preferences
+Tools: Git, GitHub, Android Studio, VS Code, Figma, Postman
+Activities
+Mobile Team Member, Google Developer Student Club (GDSC) Helwan, 2025 – 2026
+Languages
+Arabic (Native), English (Very good)

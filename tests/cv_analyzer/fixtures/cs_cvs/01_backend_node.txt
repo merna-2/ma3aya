@@ -1,0 +1,30 @@
+Youssef Adel Mahmoud
+Backend Developer (Node.js) | Final-Year Computer Science Student
+Cairo, Egypt | +20 100 482 1937 | youssef.adel.dev@example.com | linkedin.com/in/youssef-adel-dev | github.com/youssefadel-dev
+Summary
+Final-year Computer Science student with hands-on experience building REST APIs using Node.js, Express.js and PostgreSQL. Completed a 3-month backend internship where I shipped production endpoints, improved query performance and raised test coverage. Looking for a Junior Backend Developer role.
+Education
+Bachelor of Science in Computer Science — Faculty of Computers and Artificial Intelligence, Cairo University Expected graduation: Jun 2027 | GPA: 3.42 / 4.00 Relevant coursework: Data Structures, Algorithms, Database Systems, Operating Systems, Computer Networks, Software Engineering
+Experience
+Backend Developer Intern — Nexa Software Solutions, Cairo, Egypt Jul 2026 – Sep 2026
+Built 12 REST API endpoints for an internal inventory system using Node.js, Express.js and PostgreSQL
+Reduced average API response time by 35% by adding database indexes and removing N+1 queries
+Raised unit and integration test coverage from 48% to 76% using Jest and Supertest
+Containerized two services with Docker and documented all endpoints with Swagger (OpenAPI)
+Projects
+Campus Events API — Node.js, Express.js, MongoDB, JWT, Redis
+Designed a REST API for university event registration with role-based access control for admins, organizers and students
+Added Redis caching for event listings, cutting database reads by about 60% in load tests
+Real-Time Chat Application — Node.js, Socket.IO, React, MongoDB
+Built one-to-one and group chat with typing indicators, read receipts and message history pagination
+Skills
+Programming Languages: JavaScript, TypeScript, Python, SQL, C++
+Backend: Node.js, Express.js, NestJS, REST APIs, GraphQL (basic)
+Databases: PostgreSQL, MongoDB, Redis
+Tools: Git, GitHub, Docker, Postman, Jest, Linux
+Certifications
+Meta Back-End Developer Professional Certificate (Coursera), 2025
+Activities
+Participant, ECPC (Egyptian Collegiate Programming Contest), 2025
+Languages
+Arabic (Native), English (Professional working proficiency)

@@ -43,9 +43,10 @@ def create_app(settings: Settings | None = None, *, include_examples: bool = Tru
         for router in (journey.router, assessment.router, gap.router):
             app.include_router(router, prefix="/api/v1")
     if settings.release >= 3:
-        from app import readiness, roadmap
+        from app import cv, readiness, roadmap
 
         app.include_router(roadmap.router, prefix="/api/v1")
+        app.include_router(cv.router, prefix="/api/v1")
         app.include_router(readiness.router, prefix="/api/v1")
     if include_examples:
         install_api_examples(app)

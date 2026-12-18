@@ -1,0 +1,33 @@
+Karim Samir Elsayed
+Junior DevOps Engineer | Computer Science Graduate
+Mansoura, Egypt (open to relocation to Cairo) | +20 128 551 0946 | karim.samir.ops@example.com | linkedin.com/in/karim-samir-devops | github.com/karimsamir-ops
+Summary
+Computer Science graduate and AWS Certified Cloud Practitioner with hands-on experience in Linux, Docker, Kubernetes, CI/CD pipelines and Infrastructure as Code with Terraform. Completed the DEPI DevOps track and built end-to-end deployment projects on Amazon Web Services (AWS).
+Education
+Bachelor of Science in Computer Science — Faculty of Computers and Information, Mansoura University Graduated: Jun 2026 | GPA: 3.05 / 4.00 | Graduation project grade: Excellent
+Experience
+DevOps Trainee — Digital Egypt Pioneers Initiative (DEPI), AWS DevOps Track Jul 2026 – Dec 2026
+Built CI/CD pipelines with GitHub Actions and Jenkins for 3 team projects, cutting deployment time from about 40 minutes to under 8
+Provisioned AWS infrastructure (VPC, EC2, RDS, S3) with Terraform modules
+Deployed a microservices app to Kubernetes (Amazon EKS) with Helm charts
+IT Support Intern — Orbit Systems, Mansoura, Egypt
+Jul 2025 – Sep 2025
+Wrote Bash scripts to automate user provisioning and backups on 15 Linux servers
+Projects
+Graduation Project: Automated Deployment Platform — Docker, Kubernetes, Jenkins, Prometheus, Grafana
+Built a platform that deploys student web apps from a Git push, with monitoring dashboards and alerting
+Three-Tier App on AWS — Terraform, Ansible, Nginx, PostgreSQL
+Automated provisioning and configuration of a highly available web app across two availability zones
+Skills
+Cloud: Amazon Web Services (AWS): EC2, S3, VPC, IAM, RDS, EKS, CloudWatch
+Containers and Orchestration: Docker, Docker Compose, Kubernetes, Helm
+CI/CD: GitHub Actions, Jenkins, GitLab CI
+Infrastructure as Code: Terraform, Ansible
+Monitoring: Prometheus, Grafana
+Operating Systems and Scripting: Linux (Ubuntu, CentOS), Bash, Python
+Networking: TCP/IP, DNS, Load balancing
+Certifications
+AWS Certified Cloud Practitioner, 2026
+Cisco CCNA – Introduction to Networks (Cisco Networking Academy), 2024
+Languages
+Arabic (Native), English (Good)

@@ -1,0 +1,143 @@
+{
+  "_about": "Hand-labelled skills for the 8 sample CS CVs (fictional data). A skill is expected when a careful reader would map the CV to it using Aya's taxonomy. 'gaps' explains expected skills the analyzer cannot find yet: taxonomy = alias missing from Aya's files; analyzer = wording the rules do not catch. Updated 2026-12-16 for Aya's taxonomy v2.",
+  "01_backend_node": {
+    "skills": [
+      "auth_jwt",
+      "docker",
+      "dsa",
+      "frontend_testing",
+      "git",
+      "javascript",
+      "linux_cli",
+      "mongodb_nosql",
+      "networking_basics",
+      "nodejs_express",
+      "python",
+      "react",
+      "redis_caching",
+      "rest_api",
+      "sql",
+      "typescript",
+      "unit_testing"
+    ],
+    "gaps": {
+      "unit_testing": "analyzer: 'unit and integration test coverage'"
+    }
+  },
+  "02_frontend_react": {
+    "skills": [
+      "css_frameworks",
+      "frontend_testing",
+      "git",
+      "html_css",
+      "javascript",
+      "react",
+      "responsive_design",
+      "rest_api",
+      "state_management",
+      "typescript",
+      "web_performance"
+    ],
+    "gaps": {}
+  },
+  "03_data_ml": {
+    "skills": [
+      "dashboards_bi",
+      "data_cleaning",
+      "data_viz",
+      "deep_learning",
+      "docker",
+      "feature_engineering",
+      "git",
+      "ml_fundamentals",
+      "model_evaluation",
+      "pandas_numpy",
+      "python",
+      "scikit_learn",
+      "sql",
+      "statistics"
+    ],
+    "gaps": {
+      "data_cleaning": "analyzer: 'Cleaned and merged 5 public datasets' (verb form)"
+    }
+  },
+  "04_mobile_flutter": {
+    "skills": [
+      "android_kotlin",
+      "app_release",
+      "auth_jwt",
+      "flutter_dart",
+      "git",
+      "local_storage_offline",
+      "mobile_fundamentals",
+      "mobile_state_nav",
+      "mongodb_nosql",
+      "push_notifications",
+      "rest_api",
+      "sql"
+    ],
+    "gaps": {}
+  },
+  "05_devops_cloud": {
+    "skills": [
+      "ci_cd",
+      "cloud_basics",
+      "cloud_security_iam",
+      "docker",
+      "git",
+      "iac_terraform",
+      "kubernetes",
+      "linux_cli",
+      "monitoring_logging",
+      "networking_basics",
+      "python",
+      "scripting_automation",
+      "sql",
+      "system_design_basics"
+    ],
+    "gaps": {}
+  },
+  "06_cybersecurity": {
+    "skills": [
+      "docker",
+      "linux_cli",
+      "networking_basics",
+      "python",
+      "scripting_automation",
+      "web_security_basics"
+    ],
+    "gaps": {}
+  },
+  "07_fullstack_dotnet": {
+    "skills": [
+      "cloud_basics",
+      "css_frameworks",
+      "git",
+      "html_css",
+      "javascript",
+      "oop",
+      "orm",
+      "rest_api",
+      "sql",
+      "typescript",
+      "unit_testing"
+    ],
+    "gaps": {}
+  },
+  "08_ai_nlp": {
+    "skills": [
+      "deep_learning",
+      "docker",
+      "fastapi",
+      "git",
+      "linux_cli",
+      "ml_fundamentals",
+      "model_evaluation",
+      "nlp_basics",
+      "python",
+      "react",
+      "sql"
+    ],
+    "gaps": {}
+  }
+}
