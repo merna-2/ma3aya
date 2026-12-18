@@ -22,6 +22,7 @@
 | D14 (S3) | الـ migration بتاعة الـ CV هي `0007_cv_analyzer`، و`down_revision = "0006_skill_aliases"` | Mayada · 2026-12-16 | `migrations/versions/0007_cv_analyzer.py` |
 | D15 (S1) | حد الحجم **5 MB** اتأكد، ومعاه partial evaluation والـ timeout والخصوصية | Mayada · 2026-12-16 | `config.py`: `max_file_bytes` |
 | D16 (S9) | الشغل على branch `feature/cv-analyzer` من `integration/readiness`، والـ PR موجّه لـ `integration/readiness` مش `main` | Mayada · 2026-12-18 | GitHub |
+| D17 (S10) | **الـ background jobs:** FastAPI `BackgroundTasks` جوه الـ API process، **مؤقتًا في المرحلة دي** لحد ما الفريق يتفق على نظام الـ jobs النهائي | Mayada · 2026-12-18 | `app/cv.py`: `run_analysis` |
 
 ## ⚠️ تعارض مستني Merna
 

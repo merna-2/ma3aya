@@ -6,8 +6,9 @@ can show the four steps of design B-06. Errors found inside the job (corrupted, 
 scanned, not English) end the job as FAILED. Nothing about the file is stored but the
 result, without the CV text. Success bodies use {success, data}, as readiness does.
 
-PROVISIONAL until the backend confirms S10: FastAPI BackgroundTasks, in the API process.
-A job that was running when the process stopped stays PROCESSING.
+Background jobs (S10 / D17, Mayada 2026-12-18): FastAPI BackgroundTasks in the API process,
+for this stage only, until the team agrees on the final job system. A job that was running
+when the process stopped stays PROCESSING.
 """
 
 import logging

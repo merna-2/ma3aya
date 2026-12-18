@@ -24,7 +24,7 @@
 | S2 🟡 | الـ API contract **اتنفّذ** زي `output_schema.md` §1: `POST /api/v1/cv` (202 + `job_id`)، و`GET /api/v1/cv/jobs/{job_id}`، و`GET /api/v1/cv/latest`. الـ body بـ `{success, data}` زي الـ Readiness | مراجعة في الـ PR |
 | S3 ✅ | جدولين بس: `cv_analyses` (صف لكل CV مرفوع، والملف نفسه مابيتخزنش) و`cv_skills`. مفيش جدول `cvs` لوحده لأن مفيش بيانات ليه غير اللي في `cv_analyses` (D14) | — |
 | S4 ✅ | `cv_skills.cv_level` (D13) | — |
-| S10 🟡 | **PROVISIONAL:** الـ job شغال بـ FastAPI `BackgroundTasks` جوه الـ API process. لو الـ process وقف والـ job شغال، الصف بيفضل `PROCESSING` | لو عندكم queue تانية نغيّرها |
+| S10 ✅ مؤقت | `BackgroundTasks` اتوافق عليها للمرحلة دي (D17). لو الـ process وقف والـ job شغال، الصف بيفضل `PROCESSING` | نظام الـ jobs النهائي لما الفريق يتفق عليه |
 | S7 🟡 | اتنفّذ زي الاقتراح: `UNSUPPORTED_FILE_TYPE`/`FILE_EMPTY`/`FILE_TOO_LARGE` وقت الـ upload، والباقي `FAILED` جوه الـ job | مراجعة في الـ PR |
 | S1 ✅ | 5 MB (D15) | — |
 | S6 🟡 | 415 / 413 / 422 زي الاقتراح | مراجعة في الـ PR |
