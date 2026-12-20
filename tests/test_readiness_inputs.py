@@ -171,6 +171,21 @@ def test_no_scored_analysis_means_no_cv_score():
     assert cv_score_from_analyses([]) is None
     assert cv_score_from_analyses([analysis(1, "2026-12-01", None)]) is None
 
+def test_invalid_response_data_returns_internal_error(monkeypatch):
+    import app.readiness_engine.response as response_module
+
+    def invalid_body(_result):
+        raise InvalidDataError("generated_at must be timezone-aware")
+
+    monkeypatch.setattr(response_module, "success_body", invalid_body)
+
+    out = get_readiness(EmployabilityEngine(), make_input(65), lambda: None)
+
+    assert out.http_status == 500
+    assert out.body["success"] is False
+    assert out.body["error"]["code"] == "INTERNAL_ERROR"
+    assert "generated_at" not in str(out.body)
+
 
 def test_ties_on_time_break_by_id():
     rows = [analysis(4, "2026-12-01", 50), analysis(9, "2026-12-01", 70)]

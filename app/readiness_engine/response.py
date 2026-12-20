@@ -176,4 +176,10 @@ def get_readiness(
         if previous is None:
             return UNAVAILABLE
         return ReadinessOutcome(200, stale_body(previous))
-    return ReadinessOutcome(200, success_body(result))
+    try:
+        body = success_body(result)
+    except InvalidDataError:
+        # Same rule for fields only needed to build the body (generated_at, cv_source): 500, never a crash.
+        log.exception("readiness response contract violation")
+        return INTERNAL
+    return ReadinessOutcome(200, body)

@@ -1,8 +1,14 @@
 {
   "dataset": "college_student_placement_dataset.csv",
-  "generated_at": "2026-12-18 18:59 UTC",
+  "generated_at": "2026-12-20 17:44 UTC",
   "seed": 42,
   "class_weight": "balanced",
+  "environment": {
+    "python": "3.14.6",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  },
   "cv_folds": 5,
   "data": {
     "rows_in_file": 10000,
@@ -406,11 +412,11 @@
         },
         "roc_auc": {
           "mean": 0.7763240809750942,
-          "std": 0.009776471459261764
+          "std": 0.009776471459261728
         },
         "pr_auc": {
-          "mean": 0.3691275044832853,
-          "std": 0.025893536600876194
+          "mean": 0.3691287373573654,
+          "std": 0.025895337659432627
         }
       },
       "accuracy": 0.7745,
