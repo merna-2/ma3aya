@@ -1,0 +1,31 @@
+Farida Ashraf Nabil
+Cybersecurity | Final-Year Computer Science Student
+Zagazig, Egypt | +20 101 772 4085 | farida.ashraf.sec@example.com | linkedin.com/in/farida-ashraf-sec | github.com/faridaashraf-sec
+Summary
+Final-year Computer Science student focused on penetration testing and security operations. Active CTF player with practical experience in web application security, network analysis and SIEM monitoring. Seeking a SOC Analyst or Junior Penetration Tester role.
+Education
+Bachelor of Science in Computer Science — Faculty of Computers and Informatics, Zagazig University Expected graduation: Jun 2027 | GPA: 3.50 / 4.00 Relevant coursework: Network Security, Cryptography, Operating Systems, Computer Networks
+Experience
+SOC Analyst Intern — ShieldPoint Security, Cairo, Egypt (hybrid) Jul 2026 – Sep 2026
+Monitored and triaged security alerts in Splunk, escalating 40+ true-positive incidents
+Wrote 6 detection rules for brute-force and suspicious PowerShell activity, reducing false positives by 25%
+Documented incident response playbooks aligned with the MITRE ATT&CK framework
+Projects
+Web Vulnerability Assessment Lab — Burp Suite, OWASP ZAP, Docker
+Built a lab of intentionally vulnerable apps and wrote reports covering SQL injection, XSS and IDOR using the OWASP Top 10
+Network Intrusion Detection System — Python, Scapy, Suricata
+Built a lightweight IDS that flags port scans and ARP spoofing on a home network
+Skills
+Offensive Security: Penetration testing, Burp Suite, Nmap, Metasploit, OWASP Top 10
+Defensive Security: SIEM (Splunk), Wireshark, Suricata, Incident response, Log analysis
+Programming and Scripting: Python, Bash, PowerShell, C
+Operating Systems: Kali Linux, Ubuntu, Windows Server, Active Directory (basic)
+Frameworks: MITRE ATT&CK, Cyber Kill Chain
+Certifications
+CompTIA Security+, 2026
+eLearnSecurity Junior Penetration Tester (eJPT), 2025
+Achievements
+Top 100 in Egypt on TryHackMe (2026)
+2nd place, university-level CTF competition, 2025
+Languages
+Arabic (Native), English (Fluent)

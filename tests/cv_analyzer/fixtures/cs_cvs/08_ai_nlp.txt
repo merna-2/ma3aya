@@ -1,0 +1,31 @@
+Laila Ibrahim Soliman
+AI Engineer (Natural Language Processing) | Final-Year Computer Science Student
+Cairo, Egypt | +20 109 663 2157 | laila.ibrahim.nlp@example.com | linkedin.com/in/laila-ibrahim-nlp | github.com/lailaibrahim-nlp | huggingface.co/lailaibrahim
+Summary
+Final-year Computer Science student specializing in Natural Language Processing (NLP) for Arabic. Experienced in fine-tuning transformer models, building Retrieval-Augmented Generation (RAG) systems and deploying models as APIs. Co-author of a workshop paper on Egyptian Arabic sentiment analysis.
+Education
+Bachelor of Science in Computer Science — School of Information Technology and Computer Science, Nile University Expected graduation: Jun 2027 | GPA: 3.84 / 4.00 | Dean's Honor List (5 semesters)
+Experience
+Machine Learning Intern — Lughah AI, Cairo, Egypt
+Jun 2026 – Sep 2026
+Fine-tuned AraBERT for intent classification on 25K customer-service messages, improving F1 score from 0.81 to 0.90
+Built a RAG prototype with LangChain and a vector database to answer questions over 3,000 internal Arabic documents
+Served models with FastAPI and Docker, keeping average inference latency under 120 ms
+Undergraduate Researcher — NLP Research Group, Nile University Sep 2025 – Present
+Built and annotated a 12K-sentence Egyptian Arabic sentiment dataset with 3 annotators (Cohen's kappa: 0.78)
+Publications
+L. Soliman et al., "Sentiment Analysis for Egyptian Arabic Social Media Using Transformer Models," Arabic NLP workshop, 2026
+Projects
+Arabic Speech-to-Text Note Taker — Python, Whisper, FastAPI, React
+Transcribes and summarizes Arabic lectures, with timestamps and keyword search
+Egyptian Dialect to Modern Standard Arabic Translator — PyTorch, Hugging Face Transformers
+Fine-tuned a sequence-to-sequence model, reaching a BLEU score of 31.4 on a held-out test set
+Skills
+Programming Languages: Python, SQL, C++
+NLP and Deep Learning: PyTorch, Hugging Face Transformers, AraBERT, Large Language Models (LLMs), Fine-tuning, Prompt engineering
+LLM Applications: Retrieval-Augmented Generation (RAG), LangChain, Vector databases (FAISS, ChromaDB)
+Deployment: FastAPI, Docker, Git, Linux
+Certifications
+DeepLearning.AI Natural Language Processing Specialization (Coursera), 2025
+Languages
+Arabic (Native), English (Fluent, IELTS 7.5), French (Basic)

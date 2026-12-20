@@ -202,3 +202,45 @@ class RoadmapSnapshot(Base):
     roadmap_id: Mapped[int] = mapped_column(ForeignKey("roadmaps.id", ondelete="CASCADE"), index=True)
     captured_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     items: Mapped[list[dict]] = mapped_column(JSON)
+
+
+class CvAnalysis(Base):
+    """One uploaded CV and its analysis (Nayera, S3). The file itself is never stored:
+    only the analysis result, without the CV text (privacy)."""
+
+    __tablename__ = "cv_analyses"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job_id: Mapped[str] = mapped_column(String(36), unique=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id", ondelete="CASCADE"), index=True)
+    filename: Mapped[str] = mapped_column(String(255))
+    file_type: Mapped[str] = mapped_column(String(10))
+    size_bytes: Mapped[int]
+    status: Mapped[str] = mapped_column(String(12))
+    step: Mapped[str | None] = mapped_column(String(30))
+    evaluation: Mapped[str | None] = mapped_column(String(10))
+    # NULL unless every criterion was evaluated (partial evaluation, N1): readiness skips those rows.
+    overall_score: Mapped[int | None]
+    result: Mapped[dict | None] = mapped_column(JSON)
+    error: Mapped[dict | None] = mapped_column(JSON)
+    analyzer_version: Mapped[str | None] = mapped_column(String(30))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        CheckConstraint("status IN ('PROCESSING', 'DONE', 'FAILED')", name="ck_cv_analyses_status"),
+        CheckConstraint("overall_score BETWEEN 0 AND 100", name="ck_cv_analyses_score"),
+    )
+
+
+class CvSkill(Base):
+    """Skills found in one CV analysis. cv_level stays here, apart from
+    student_skills.assessment_level, which the CV never overwrites (S4 / D13)."""
+
+    __tablename__ = "cv_skills"
+
+    analysis_id: Mapped[int] = mapped_column(ForeignKey("cv_analyses.id", ondelete="CASCADE"), primary_key=True)
+    skill_id: Mapped[str] = mapped_column(ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True)
+    cv_level: Mapped[int]
+    found_in: Mapped[list[str]] = mapped_column(JSON)
+    matched_terms: Mapped[list[str]] = mapped_column(JSON)
+    __table_args__ = (CheckConstraint("cv_level BETWEEN 1 AND 3", name="ck_cv_skills_level"),)

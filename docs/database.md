@@ -22,6 +22,9 @@ erDiagram
     ROADMAPS ||--o{ ROADMAP_ITEMS : contains
     ROADMAPS ||--o{ ROADMAP_SNAPSHOTS : records
     SKILLS ||--o{ ROADMAP_ITEMS : practices
+    STUDENTS ||--o{ CV_ANALYSES : uploads
+    CV_ANALYSES ||--o{ CV_SKILLS : finds
+    SKILLS ||--o{ CV_SKILLS : matches
 ```
 
 | الإصدار | الجداول | ملاحظات |
@@ -29,6 +32,7 @@ erDiagram
 | 1 | `students`, `auth_sessions` | Email فريد وArgon2 للـ password. JWT بيرتبط بجلسة قابلة للإلغاء. |
 | 2 | `student_profiles`, `careers`, `skills`, `skill_aliases`, `skill_prerequisites`, `career_required_skills`, `question_bank`, `assessments`, `student_skills` | المحاولة بتخزن IDs الأسئلة ومستويات المهارة الناتجة. مهارة الطالب تحتفظ بمستوى التشخيص ومستوى الـ Roadmap، والـ gap يستخدم الأعلى. |
 | 3 | `roadmaps`, `roadmap_items`, `roadmap_snapshots` | خطة حالية واحدة لكل طالب، وكل حفظ للخطة أو للتقدم بيسجّل snapshot. |
+| 3 (`0007`) | `cv_analyses`, `cv_skills` | صف لكل CV مرفوع ومعاه الحالة والـ step والنتيجة. الملف ونص الـ CV مابيتخزنوش. `cv_skills.cv_level` منفصل عن `student_skills.assessment_level`، والـ Readiness بيقرا الـ CV Score والمهارات من آخر analysis `DONE`. |
 
 النسخة 3 تستورد [Taxonomy Aya](../migrations/data/0005_aya_taxonomy/) من خلال `0005_aya_taxonomy`. الاختيارات الجديدة خمسة مسارات نشطة، مع 56 مهارة و50 سؤال. قاعدة البيانات تحتفظ بالمعرّفات والأسئلة القديمة عشان المحاولات والخطط الموجودة تفضل قابلة للقراءة. الطالب اللي محتفظ بمسار قديم يقدر يقرأ ملفه ويستكمل شغله، والمسارات القديمة مخفية من قائمة الاختيارات الجديدة.
 

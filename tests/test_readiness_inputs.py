@@ -20,6 +20,7 @@ from app.readiness_engine import (
 from app.readiness_inputs import (
     assessment_from_results,
     cv_score_from_analyses,
+    cv_skills_from_rows,
     cv_source_from_analyses,
     demand_from_rows,
     requirements_from_rows,
@@ -82,10 +83,12 @@ def test_unknown_question_level_is_a_data_error():
 
 def test_skills_use_assessment_and_cv_never_roadmap():
     db_rows = [
-        Row(skill_id="python", level=3, assessment_level=1, roadmap_level=3),  # no cv_level column yet
-        Row(skill_id="git", level=2, assessment_level=0, roadmap_level=2, cv_level=2),
+        Row(skill_id="python", level=3, assessment_level=1, roadmap_level=3),
+        Row(skill_id="git", level=2, assessment_level=0, roadmap_level=2),
     ]
-    got = {(s.skill_code, s.source): s.level for s in student_skills_from_rows(db_rows)}
+    cv_rows = [Row(skill_id="git", cv_level=2)]  # cv_skills of the latest analysis (S4 / D13)
+    skills = student_skills_from_rows(db_rows) + cv_skills_from_rows(cv_rows)
+    got = {(s.skill_code, s.source): s.level for s in skills}
     assert got == {("python", "ASSESSMENT"): 1, ("git", "ASSESSMENT"): 0, ("git", "CV"): 2}
 
 
