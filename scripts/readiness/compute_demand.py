@@ -41,7 +41,7 @@ MAX_PER_COMPANY = 3  # D-C13
 REQUIRED_COLUMNS = {"posting_id", "track", "required_skills", "experience_level", "company"}
 # D-C14 as amended (Merna, 2026-12-21): the title decides first when it states seniority;
 # stated years of experience decide only when the title does not.
-SENIOR_TITLE = re.compile(r"\b(?:senior|sr\.?|lead|principal)\b", re.IGNORECASE)
+SENIOR_TITLE = re.compile(r"\b(?:senior|sr\.?|lead|principal|staff)\b", re.IGNORECASE)
 
 
 def effective_level(row: dict[str, str]) -> str:
