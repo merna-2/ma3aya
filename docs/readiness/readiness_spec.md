@@ -23,6 +23,7 @@
 | C8 | `NO_SKILL_DATA` اتعرّف بدقة (§1.4) | v0.2 ماكانتش بتفرّق بين "مفيش بيانات" و"الطالب فعلًا معندوش مهارات مطابقة" |
 | C9 | اتضافت قواعد الـ strengths والـ skill_gaps والـ next_action والـ tie-breaking (§2.6) | Master §4.4 بيطلبهم في كل score |
 | C10 | اتضافوا Bias & Fairness Statement (§4)، والـ API contract (§5)، والـ taxonomy extensibility (§7)، والـ consistency review (§8)، والـ decision log، والـ blockers، وترتيب التنفيذ | Deliverables v0.3 |
+| C28 (v0.3.8) | **تقييم الخبراء (SUP-6) اتأجل للترم الجاي** بقرار Merna. الأوزان تفضل defaults provisional في الإصدار ده، و`validation_plan.md` و`calibrate_weights.py` جاهزين للترم الجاي. ⚠️ المشرفة كانت طالبة التنفيذ الترم ده، فالتأجيل محتاج تأكيدها | قرار Merna |
 | C27 (v0.3.8) | **SUP-2 وSUP-3 وSUP-7 وSUP-8 اتأجلوا (رد المشرفة 2026-12-21).** الـ build بيفضل على حاله: مفيش CGPA، والـ RF evaluation artifact، والـ demand على الـ default. مفيش تغيير في الكود ولا في الـ score | رد المشرفة |
 | C26 (v0.3.8) | **رد المشرفة (2026-12-21):** SUP-1 وSUP-4 وSUP-6 اتوافق عليهم. SUP-5 اتغيّر لـ "الـ OCR يتعمل الترم ده". SUP-6 مطلوب ظبطه الترم ده بتقييم خبراء من الشركات (`validation_plan.md` و`scripts/readiness/calibrate_weights.py`). SUP-2 وSUP-3 وSUP-7 وSUP-8 لسه مااتردّش عليهم. ومفيش تغيير في المعادلات ولا في الـ score لحد نتيجة التقييم | رد المشرفة |
 | C25 (v0.3.8) | **النصوص العربي (D-C16):** اتضاف `messages_catalog.json` (en/ar) و`messages_ar.md`، ومعاهم test بيتأكد إن الـ en هو نص الـ API بالظبط، وإن الـ ar فيه نفس الـ placeholders ومحايد. مفيش تغيير في الـ API ولا في الـ score | قرار Merna |
@@ -403,7 +404,7 @@ final   = round_half_up( 0.70 × general + 0.30 × role_fit )   # α, β من ma
 
 - **دلوقتي، مفيش ML:** الـ unit tests في §3.1، ومراجعة يدوية لـ 5 demo profiles (Aya، الأسبوع 4)، وإن الترتيب يبقى منطقي (monotonicity: لو المهارة زادت، الـ score مايقلّش).
 - **لو الـ RF اتدرب (§6):** نبلّغ عن accuracy وprecision وrecall وF1 على test set منفصل، ونقارنه بـ Logistic Regression baseline (master §6 و§12 Phase 2.4). **ممنوع** نكتب أي رقم قبل ما يتقاس فعلًا.
-- **تقييم الخبراء (SUP-6، الترم ده):** 3 لـ 5 خبراء من شركات بيقيّموا 20 profile على الأقل من غير ما يشوفوا الـ score. بنقيس اتفاقهم (Kendall's W) وعلاقة الـ score بتقييمهم (Spearman ρ)، والأوزان ماتتغيّرش غير بقاعدة القرار. التفاصيل في `docs/readiness/validation_plan.md`.
+- **تقييم الخبراء (SUP-6، اتأجل للترم الجاي):** 3 لـ 5 خبراء من شركات بيقيّموا 20 profile على الأقل من غير ما يشوفوا الـ score. بنقيس اتفاقهم (Kendall's W) وعلاقة الـ score بتقييمهم (Spearman ρ)، والأوزان ماتتغيّرش غير بقاعدة القرار. التفاصيل في `docs/readiness/validation_plan.md`.
 - **بعد ما يبقى فيه مستخدمين حقيقيين:** نتابع توزيع الـ scores حسب الـ track وسنة الدراسة، ونراقب الـ fallback/stale rate.
 
 ### 4.4 Recalibration
@@ -792,7 +793,7 @@ The hold-out contains 2,000 rows. These are single-split results; no standard de
 ### 🟡 Provisional (قابل للتغيير، ومتوثق كده)
 | ID | القرار |
 |---|---|
-| D-P1 | أوزان الـ General: 0.40 / 0.30 / 0.30. **Provisional initial weights**، مش research-derived. المشرفة وافقت عليها كـ defaults، وطلبت تتظبط الترم ده (SUP-6، `validation_plan.md`) |
+| D-P1 | أوزان الـ General: 0.40 / 0.30 / 0.30. **Provisional initial weights**، مش research-derived. المشرفة وافقت عليها كـ defaults، والظبط بتقييم الخبراء اتأجل للترم الجاي (SUP-6، `validation_plan.md`) |
 | D-P2 → ✅ | `requirement_type` → 3 / 2 / 1. Aya أكدتها في 2026-12-15 |
 | D-P3 | الـ default demand: 1.0 / 0.6 / 0.3. بيفضل لحد ما الـ track يوصل 30 إعلان (D-C9) |
 | D-P4 | الـ level scale والـ mapping بتاعه (§1.5) (مستني Q2 وQ3) |
@@ -823,7 +824,7 @@ The hold-out contains 2,000 rows. These are single-split results; no standard de
 | SUP-3 ⏸ | **اتأجل (2026-12-21).** هل `general_ml` يدخل في الـ Final بعد التقييم، ولا يفضل evaluation artifact؟ |
 | SUP-4 ✅ | **اتوافق (2026-12-21).** الـ assessment بقى شرط للـ score **ومتعرض على كل الطلاب** (D-C6). الـ master spec §5 بيقول "Onboarding diagnostic assessment for students with no CV yet"، فده توسيع للـ flow بتاعه ومحتاج موافقة المشرف أو على الأقل إبلاغه |
 | SUP-5 🔁 | **اتغيّر (2026-12-21): الـ OCR يتعمل الترم ده، مش يتأجل.** ده في الـ CV Analyzer (Nayera). والشرط عشان مايأثرش على الـ readiness: أخطاء الـ OCR ماتتحسبش على الطالب في معيار الـ Spelling (قرار rubric بين Nayera وMerna)، والـ CV score يفضل من 0 لـ 100 |
-| SUP-6 ✅🔁 | **اتوافق كـ defaults، ومطلوب ظبطها الترم ده (2026-12-21).** الأوزان (0.40/0.30/0.30 و3/2/1) تفضل provisional (D-P1) لحد ما تتظبط بتقييم الخبراء في `validation_plan.md`، وبقاعدة القرار اللي فيه |
+| SUP-6 ✅⏸ | **اتوافق كـ defaults (2026-12-21). وتقييم الخبراء وظبط الأوزان اتأجلوا للترم الجاي (قرار Merna، 2026-12-21، ومحتاج تأكيد المشرفة لأنها كانت طالباه الترم ده).** الأوزان (0.40/0.30/0.30 و3/2/1) تفضل provisional (D-P1) لحد ما تتظبط بتقييم الخبراء في `validation_plan.md`، وبقاعدة القرار اللي فيه |
 | SUP-7 ⏸ | **اتأجل (2026-12-21).** الـ dataset اللي في الـ master spec طلع synthetic (§4.2 L3، §6.5): الـ RF يتقدّم في التقرير كتجربة offline على بيانات synthetic، ومن غير ما ندوّر على dataset تاني في الإصدار ده |
 | SUP-8 ⏸ | **اتأجل (2026-12-21).** الـ demand من السوق: بعد D-C13 وD-C14 (المعدّل)، كل الـ tracks أقل من 30 إعلان (من 117 إعلان في v9: devops_cloud 11، data_ai 7، backend 4، frontend 3، mobile 2). نفضل على الـ default demand في الإصدار ده ونوثّقه (L4)، ولا نخفّف فلتر الـ seniority؟ |
 
