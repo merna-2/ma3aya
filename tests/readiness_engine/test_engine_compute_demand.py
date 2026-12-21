@@ -88,6 +88,15 @@ def test_seniority_filter_keeps_entry_junior_mid_only() -> None:
     assert [r["posting_id"] for r in cd.filter_postings(rows)] == ["b", "c", "e"]
 
 
+def test_senior_title_counts_as_senior_whatever_the_level_says() -> None:
+    """D-C14 as amended (2026-12-21): "Senior X, 3+ years" is senior, not mid."""
+    titles = {"a": "Senior Backend Engineer", "b": "Sr. Data Engineer", "c": "Tech Lead", "d": "Backend Engineer",
+              "e": "Leadership Program Associate"}
+    rows = [dict(_row(pid, "mid", pid.upper(), ""), job_title=t) for pid, t in titles.items()]
+    assert [r["posting_id"] for r in cd.filter_postings(rows)] == ["d", "e"]
+    assert cd.effective_level(_row("x", "Junior", "X", "")) == "junior"   # no job_title column: level as given
+
+
 def test_company_cap_keeps_three_most_recent_per_track() -> None:
     rows = [_row(f"p{i}", "mid", " Integrant ", f"2026-0{i}-01") for i in range(1, 6)]
     rows.append(_row("p9", "mid", "integrant", "2026-01-01", track="data_ai"))  # other track: own cap

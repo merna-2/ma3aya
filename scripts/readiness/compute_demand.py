@@ -6,7 +6,8 @@ skill / all postings of that track, a ratio 0..1 rounded half-up to 3 decimals
 
 Postings are filtered first (D-C13): only experience levels entry / junior / mid
 (senior and unspecified are dropped, because Ma3aya measures students and new
-graduates), then at most 3 postings per company per track (the most recent ones,
+graduates; a title that says Senior / Sr. / Lead / Principal counts as senior whatever
+`experience_level` says, D-C14 as amended 2026-12-21), then at most 3 postings per company per track (the most recent ones,
 by posted_at, else date_collected, then posting_id). Both limits are options.
 
 A track is filled only when it has at least --min-postings postings AFTER the
@@ -15,11 +16,11 @@ the engine keeps the default demand. A track is filled completely or not at all.
 Required skills that no posting mentions get 0.000 — a real measurement, not a gap.
 
 Usage
-    python tools/compute_demand.py POSTINGS.csv data/taxonomy --out career_skill_demand.csv
-    python tools/compute_demand.py POSTINGS.csv data/taxonomy --preview   # compare only, writes nothing
+    python scripts/readiness/compute_demand.py POSTINGS.csv data/taxonomy --out career_skill_demand.csv
+    python scripts/readiness/compute_demand.py POSTINGS.csv data/taxonomy --preview   # compare only, writes nothing
 
 Standard library only. Reads only `track`, `required_skills`, `experience_level`,
-`company`, `posted_at`, `date_collected` and `posting_id` from the postings (the
+`job_title` (seniority words only), `company`, `posted_at`, `date_collected` and `posting_id` from the postings (the
 analysis use the dataset report allows; no posting text is copied).
 """
 
@@ -27,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from collections import Counter
 from decimal import ROUND_HALF_UP, Decimal
@@ -37,6 +39,16 @@ MIN_POSTINGS = 30
 LEVELS = ("entry", "junior", "mid")  # D-C13
 MAX_PER_COMPANY = 3  # D-C13
 REQUIRED_COLUMNS = {"posting_id", "track", "required_skills", "experience_level", "company"}
+# D-C14 as amended (Merna, 2026-12-21): the title decides first when it states seniority;
+# stated years of experience decide only when the title does not.
+SENIOR_TITLE = re.compile(r"\b(?:senior|sr\.?|lead|principal)\b", re.IGNORECASE)
+
+
+def effective_level(row: dict[str, str]) -> str:
+    """experience_level, except that a Senior/Sr./Lead/Principal title is always senior."""
+    if SENIOR_TITLE.search(row.get("job_title") or ""):
+        return "senior"
+    return row["experience_level"].strip().lower()
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -58,7 +70,7 @@ def filter_postings(
     """D-C13: keep the given experience levels, then at most max_per_company postings per
     (track, company), most recent first. max_per_company = 0 means no cap."""
     wanted = {lv.strip().lower() for lv in levels}
-    kept = [r for r in postings if r["experience_level"].strip().lower() in wanted]
+    kept = [r for r in postings if effective_level(r) in wanted]
     if max_per_company <= 0:
         return kept
     kept.sort(key=lambda r: r["posting_id"])

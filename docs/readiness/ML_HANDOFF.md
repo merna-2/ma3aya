@@ -68,7 +68,7 @@ python ml_experiment/rf_experiment.py ml_experiment/data/college_student_placeme
 
 ## 6. الـ demand
 
-v7 من Ethar: 118 إعلان. بعد فلتر D-C13 (entry/junior/mid، وmax 3 لكل شركة): devops 13، data_ai 10، frontend 7، backend 6، mobile 4. كلهم أقل من 30، فكل الـ tracks على الـ default (SUP-8).
+v7 من Ethar: 118 إعلان، وفيه إعلان متكرر (`workable-436F5145F4`) هيتشال في v8. القاعدة (D-C14 بعد تعديل 2026-12-21): العنوان اللي فيه Senior/Sr./Lead/Principal يبقى senior، وإلا سنين الخبرة، وإلا العنوان. بعد فلتر D-C13 (entry/junior/mid، وmax 3 لكل شركة): devops_cloud 12، data_ai 7، backend 4، frontend 3، mobile 2. كلهم أقل من 30، فكل الـ tracks على الـ default (SUP-8).
 
 ## 7. المفتوح
 
