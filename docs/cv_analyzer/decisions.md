@@ -24,6 +24,7 @@
 | D16 (S9) | الشغل على branch `feature/cv-analyzer` من `integration/readiness`، والـ PR موجّه لـ `integration/readiness` مش `main` | Mayada · 2026-12-18 | GitHub |
 | D17 (S10) | **الـ background jobs:** FastAPI `BackgroundTasks` جوه الـ API process، **مؤقتًا في المرحلة دي** لحد ما الفريق يتفق على نظام الـ jobs النهائي | Mayada · 2026-12-18 | `app/cv.py`: `run_analysis` |
 | D18 (N1) | **لو مفيش overall score:** الـ analysis بيخلص `DONE` بـ `evaluation = partial` (RC3-a وCD-06)، مش `FAILED`، ومن غير `overall_score`. الـ Readiness بيتخطاه وبياخد الـ `cv_score` و`cv_source` ومهارات الـ CV كلهم من آخر analysis فيه overall score (readiness spec D-C12، C23) | Merna · 2026-12-16 | `analyzer.py`: `PARTIAL_POLICY = "partial"` · `app/readiness.py`: `build_input` و`cv_skills_of` |
+| D19 | **Taxonomy v3 في الـ CV Analyzer:** النسخة اللي جوه `cv_analyzer/data/taxonomy` بقت `taxonomy_updated_2` بتاعة Aya (نفس الـ DB بعد migration 0006)، و`skill_ignore_phrases.csv` بيتطبّق في الـ matching في الـ free text وفي الـ skill lists. قبل كده الـ CV كان شغال بـ aliases v2 فيها `charts` و`provider` | Aya · 2026-12-16 (الملفات) · Nayera وافقت 2026-12-21 | `taxonomy.py`: `ignore_phrases` · `normalizer.py`: `_ignore` |
 
 ## ⚠️ تعارض مستني Merna
 

@@ -1,0 +1,7 @@
+phrase,reason
+github copilot,AI tool; must not match git
+helm charts,DevOps tool; must not match data_viz
+cloud provider,must not match mobile_state_nav
+rest of,must not match rest_api
+node management,Kubernetes; must not match nodejs_express
+node based,must not match nodejs_express

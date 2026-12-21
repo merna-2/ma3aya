@@ -29,6 +29,7 @@ class Taxonomy:
     terms: dict[str, str]                       # normalized term -> skill_code
     conflicts: list[str] = field(default_factory=list)
     list_only: frozenset[str] | None = None     # from a `list_only` column, if Aya adds one
+    ignore_phrases: tuple[str, ...] = ()        # Aya's skill_ignore_phrases.csv: text that is never a skill
 
     @classmethod
     def load(cls, directory: str | Path = DEFAULT_TAXONOMY_DIR) -> "Taxonomy":
@@ -69,7 +70,13 @@ class Taxonomy:
             add(skill.name, code)
             add(re.sub(r"\s*\(.*?\)\s*", " ", skill.name), code)   # "ORM (SQLAlchemy / Prisma)" -> "ORM"
             add(code.replace("_", " "), code)
-        return cls(skills=skills, terms=terms, conflicts=conflicts, list_only=list_only)
+        ignore: tuple[str, ...] = ()
+        ignore_file = directory / "skill_ignore_phrases.csv"
+        if ignore_file.exists():
+            with open(ignore_file, encoding="utf-8-sig", newline="") as f:
+                ignore = tuple(dict.fromkeys(
+                    key for key in (normalize_term(r["phrase"]) for r in csv.DictReader(f)) if key))
+        return cls(skills=skills, terms=terms, conflicts=conflicts, list_only=list_only, ignore_phrases=ignore)
 
 
 def normalize_term(term: str) -> str:
