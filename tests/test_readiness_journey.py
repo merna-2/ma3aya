@@ -33,3 +33,26 @@ def test_assessment_then_cv_then_readiness_without_any_stub(database_url):
         upload(client, headers, make_docx())
         newest = request(client, "GET", "/readiness", 200, headers=headers)["data"]["cv_source"]
         assert newest["cv_id"] > first["cv_id"]  # the score now comes from the newer analysis
+
+
+def test_partial_cv_analysis_keeps_score_source_and_skills_from_last_scored_cv(database_url, monkeypatch):
+    """N1 / D-C12 / C23: a newer DONE+partial analysis (no overall score) changes nothing in readiness."""
+    import cv_analyzer.scoring as scoring
+
+    with start_client(database_url, 3) as client:
+        headers, _ = sign_in(client)
+        onboard(client, headers)
+        attempt = request(client, "POST", "/assessments", 201, headers=headers)
+        answers = {"answers": [{"question_id": q["id"], "option_index": 0} for q in attempt["questions"]]}
+        request(client, "POST", f"/assessments/{attempt['id']}/submit", headers=headers, json=answers)
+
+        upload(client, headers, make_docx())
+        before = request(client, "GET", "/readiness", 200, headers=headers)["data"]
+
+        monkeypatch.setattr(scoring, "_speller", lambda: None)  # spelling not evaluated -> no overall score
+        upload(client, headers, make_docx())
+        after = request(client, "GET", "/readiness", 200, headers=headers)["data"]
+
+        assert after["cv_source"] == before["cv_source"]
+        assert after["components"] == before["components"]
+        assert after["employability_score"] == before["employability_score"]

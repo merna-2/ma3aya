@@ -7,7 +7,7 @@
 
 | # | السؤال | ليه |
 |---|---|---|
-| N1 ⏳ | **تعارض:** لما معيار مايتحسبش ومفيش overall score، الـ analysis يبقى `FAILED` (قرارك D2)، ولا `DONE` بـ evaluation `partial` (RC3-a والـ design CD-06)؟ | الكود بيدعم الاتنين (`PARTIAL_POLICY`)، والـ default دلوقتي D2. وفي الحالتين المعايير بترجع كل واحد لوحده، وكل واحد ماتحسبش معاه سببه |
+| N1 ✅ | اتحسم (Merna، 2026-12-16): `DONE` + `partial`. شوف D18 في `decisions.md` | — |
 | N2 ⏳ | صياغة قصيرة لأسباب رفض الملف اللي بتتحط جوه templates الـ B-05/B-06. المعتمد دلوقتي "it isn't written in English" بس | `docs/output_schema.md` §3 فيه القايمة |
 | N3 ⏳ | صياغة الـ Spelling feedback: Nada مقترحة "Check these words — they may be misspelled: {words}" بدل "Fix the spelling mistakes…"، لأن الـ checker ممكن يعلّم على أسامي صح | النص موجود كـ fallback بس، والواجهة بتعرض بالـ `code` |
 | N4 ⏳ | مفيش `queued`: الـ job يبدأ `PROCESSING` + `step = file_received`. موافقة؟ | Nada اقترحت كده عشان يطابق SEQ 2 |
