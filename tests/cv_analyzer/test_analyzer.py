@@ -118,13 +118,13 @@ def test_status_without_overall_score_follows_policy(monkeypatch):
     import cv_analyzer.analyzer as A
     import cv_analyzer.scoring as S
     monkeypatch.setattr(S, "_speller", lambda: None)
-    failed = analyze_text(CV)                                    # D2 (current default)
-    assert failed.status == "FAILED" and failed.evaluation == "partial"
-    assert failed.cv_score["value"] is None
-    assert failed.cv_score_error["code"] == "CV_SCORE_UNAVAILABLE"
-    monkeypatch.setattr(A, "PARTIAL_POLICY", "partial")          # RC3-a / CD-06
-    partial = analyze_text(CV)
+    partial = analyze_text(CV)                                   # N1 / D-C12 (default): DONE + partial
     assert partial.status == "DONE" and partial.evaluation == "partial"
+    assert partial.cv_score["value"] is None
+    assert partial.cv_score_error["code"] == "CV_SCORE_UNAVAILABLE"
+    monkeypatch.setattr(A, "PARTIAL_POLICY", "failed")           # old D2, still supported
+    failed = analyze_text(CV)
+    assert failed.status == "FAILED" and failed.evaluation == "partial"
     assert [c["status"] for c in partial.cv_score["breakdown"]].count("not_evaluated") == 1
 
 

@@ -198,7 +198,6 @@ data_viz,matplotlib
 data_viz,seaborn
 data_viz,plotly
 data_viz,visualization
-data_viz,charts
 dashboards_bi,power bi
 dashboards_bi,powerbi
 dashboards_bi,tableau
@@ -279,7 +278,6 @@ mobile_ui_guidelines,human interface guidelines
 mobile_ui_guidelines,hig
 mobile_ui_guidelines,mobile ui
 mobile_ui_guidelines,mobile ux
-mobile_state_nav,provider
 mobile_state_nav,bloc
 mobile_state_nav,riverpod
 mobile_state_nav,getx
@@ -386,3 +384,6 @@ monitoring_logging,cloudwatch
 nlp_basics,faiss
 nlp_basics,chromadb
 nlp_basics,prompt engineering
+mobile_state_nav,provider package
+mobile_state_nav,flutter provider
+nodejs_express,node js

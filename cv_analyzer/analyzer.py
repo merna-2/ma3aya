@@ -29,11 +29,10 @@ STATUS_FAILED = "FAILED"
 # Steps inside PROCESSING (design B-06). analyze_file reports them through `on_step`.
 STEPS = ("file_received", "text_extracted", "detecting_skills", "evaluating_criteria")
 
-# ⚠️ CONFLICT to settle with Merna: when a criterion is not evaluated (no overall score),
-#   "failed"  -> D2 (Merna, 2026-12-15): the analysis is FAILED.
-#   "partial" -> RC3-a + design CD-06 (quoted by Nada): the analysis is DONE with a partial evaluation.
-# Both keep the rule "no overall score" and both return every criterion with its status.
-PARTIAL_POLICY = "failed"
+# DECIDED — N1 (Merna, 2026-12-16; readiness spec D-C12): when a criterion is not evaluated (no overall
+#   score) the analysis is DONE with a partial evaluation (RC3-a + design CD-06), not FAILED. Readiness skips
+#   it and keeps using the latest analysis that has an overall score. "failed" (old D2) is kept as an option.
+PARTIAL_POLICY = "partial"
 
 # Aya (2026-12-16): the generic term "state management" belongs to mobile_state_nav, not the frontend
 # skill, when the CV has a mobile framework and no React/JavaScript.

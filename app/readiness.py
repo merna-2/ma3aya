@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth import CurrentStudent
-from app.cv import as_utc, latest_done
+from app.cv import as_utc
 from app.database import DB
 from app.errors import APIError, ErrorDetail, ErrorResponse, errors
 from app.models import (
@@ -73,11 +73,16 @@ def latest_cv_source(db: Session, student_id: int) -> CvSource | None:
 
 
 def latest_cv_skills(db: Session, student_id: int) -> list[CvSkill]:
-    """Skills of the latest DONE analysis (complete or partial): the CV evidence (S4 / D13)."""
-    latest = latest_done(db, student_id)
-    if latest is None:
+    """Skills of the same analysis latest_cv_score() and latest_cv_source() use (D-C12, C23):
+    score, cv_source and cv_level all describe one CV. A newer DONE analysis without an
+    overall score (partial, N1) is skipped here too, so the evidence never mixes two CVs."""
+    return cv_skills_of(db, latest_cv_source(db, student_id))
+
+
+def cv_skills_of(db: Session, source: CvSource | None) -> list[CvSkill]:
+    if source is None:
         return []
-    return list(db.scalars(select(CvSkill).where(CvSkill.analysis_id == latest.id)).all())
+    return list(db.scalars(select(CvSkill).where(CvSkill.analysis_id == source.cv_id)).all())
 
 
 def build_input(
@@ -107,6 +112,8 @@ def build_input(
         assessment = assessment_from_results(career.id, results)
     skills = db.scalars(select(StudentSkill).where(StudentSkill.student_id == student_id)).all()
     names = dict(db.execute(select(Skill.id, Skill.name)).tuples().all())
+    # latest_cv_score / latest_cv_source / latest_cv_skills all pick the same analysis (C23); they stay
+    # separate calls so tests can stub latest_cv_score() on its own.
     return ReadinessInput(
         track_id=track_id,
         track=track,

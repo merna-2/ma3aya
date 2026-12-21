@@ -7,7 +7,7 @@
 | ID | القرار | مين / إمتى | فين في الكود |
 |---|---|---|---|
 | D1 (Q2) | **Skill level من الـ CV:** المهارة اللي اتذكرت بس (في Skills أو Summary أو Certifications أو غيرهم) تاخد 1، واللي اتستخدمت في Projects أو Experience أو Publications تاخد 2، والـ CV **مابيدّيش 3 أبدًا**. و`found_in` بيرجع مع كل مهارة، عشان القاعدة تتغير بعدين لو احتجنا | Merna · 2026-12-15 (مطابق للـ readiness spec §1.5) | `analyzer.py`: `APPLIED_SECTIONS` |
-| D2 (M2) | **`cv_score`:** int من 0 لـ 100، بييجي من آخر analysis **نجح**، ومفيش score جزئي. ولو الـ score ماتحسبش، الـ analysis كله `status = "failed"` | Merna · 2026-12-15 | `analyzer.py`: `CVAnalysis.status` · `scoring.py`: `CVScoreError` |
+| D2 (M2) | **`cv_score`:** int من 0 لـ 100، بييجي من آخر analysis **نجح**، ومفيش score جزئي. ولو الـ score ماتحسبش: **اتعدّل بـ D18** (`DONE` + `partial`) | Merna · 2026-12-15 | `analyzer.py`: `CVAnalysis.status` · `scoring.py`: `CVScoreError` |
 | D3 (P1) | **PDF وDOCX بس** زي الـ spec §4.1. الصور بترجع رسالة تقول للطالب يصدّر الـ CV كـ PDF. **الـ OCR مقفول في الـ build ده** (متأجل في الـ Implementation Plan)، والـ PDF المتصوّر scan بيرجع رسالة تطلب PDF نصي | Merna · 2026-12-15 · ⚖️ مستني تأكيد المشرف (SUP-5) | `config.py`: `enable_ocr = False` · `errors.py`: `MESSAGE_IMAGE_FILE` و`MESSAGE_SCANNED_PDF` |
 | D4 (P2) | لو الـ OCR اتفعّل بعدين، معيار الـ Spelling على نص طالع من OCR **مش قابل للحساب**، يعني مفيش score والـ analysis بيبقى `failed`. السبب إن ده أعدل من إن الطالب يتعاقب على أخطاء الـ OCR | Merna · 2026-12-15 · سؤال مفتوح للترم الجاي | `scoring.py`: `OCR_SPELLING_POLICY = "unavailable"` |
 | D5 (A1) | الـ Taxonomy المستخدمة هي `taxonomy_updated.zip` بتاع Aya، ومتطابقة مع الـ backend | اتأكد · 2026-12-15 | `data/taxonomy/SOURCE.md` |
@@ -18,17 +18,19 @@
 | D10 (A6) | Java وC++ وC# وAngular وASP.NET Core وGraphQL وFigma **مش هتتضاف** للـ Taxonomy (كل واحدة محتاجة requirements وأسئلة). بتفضل في `unmatched_terms` وبتتعرض كـ "مهارات مش متقيّمة" | Aya · 2026-12-16 · ⚠️ النص محتاج موافقة Merna (N7) | `unmatched_terms` |
 | D11 | **النصوص:** الـ backend بيرجّع `code` + `params`، والواجهة بتعرض النص المعتمد. الـ `message` الإنجليزي fallback بس، وأي نص للطالب بيعدّي على Merna | Nada · 2026-12-16 (D-20) | `scoring.py`: `feedback[].code/params` · `errors.py` |
 | D12 | **الحالات** متطابقة مع SEQ 2 / B-06: `DONE` / `FAILED`، و`step` من 4 خطوات، و`evaluation` = `complete` أو `partial`. وكل معيار بيرجع لوحده ومعاه `status` و`reason` | Nada · 2026-12-16 (الـ design المعتمد) | `analyzer.py`: `STEPS` و`on_step` · `scoring.py`: `CriterionResult.status/reason` |
-| D13 (S4) | **`cv_level` منفصل:** بيتخزن مع بيانات الـ CV analysis (`cv_skills.cv_level`)، ومابيلمسش `student_skills.assessment_level`. الـ Readiness بيقراه لوحده من آخر analysis `DONE` | Mayada · 2026-12-16 | `app/models.py`: `CvSkill` · `app/readiness.py`: `latest_cv_skills` · `app/readiness_inputs.py`: `cv_skills_from_rows` |
+| D13 (S4) | **`cv_level` منفصل:** بيتخزن مع بيانات الـ CV analysis (`cv_skills.cv_level`)، ومابيلمسش `student_skills.assessment_level`. الـ Readiness بيقراه من **نفس** الـ analysis اللي طالع منه الـ `cv_score` (آخر `DONE` فيه overall score، D18) | Mayada · 2026-12-16 | `app/models.py`: `CvSkill` · `app/readiness.py`: `latest_cv_skills` · `app/readiness_inputs.py`: `cv_skills_from_rows` |
 | D14 (S3) | الـ migration بتاعة الـ CV هي `0007_cv_analyzer`، و`down_revision = "0006_skill_aliases"` | Mayada · 2026-12-16 | `migrations/versions/0007_cv_analyzer.py` |
 | D15 (S1) | حد الحجم **5 MB** اتأكد، ومعاه partial evaluation والـ timeout والخصوصية | Mayada · 2026-12-16 | `config.py`: `max_file_bytes` |
 | D16 (S9) | الشغل على branch `feature/cv-analyzer` من `integration/readiness`، والـ PR موجّه لـ `integration/readiness` مش `main` | Mayada · 2026-12-18 | GitHub |
 | D17 (S10) | **الـ background jobs:** FastAPI `BackgroundTasks` جوه الـ API process، **مؤقتًا في المرحلة دي** لحد ما الفريق يتفق على نظام الـ jobs النهائي | Mayada · 2026-12-18 | `app/cv.py`: `run_analysis` |
+| D18 (N1) | **لو مفيش overall score:** الـ analysis بيخلص `DONE` بـ `evaluation = partial` (RC3-a وCD-06)، مش `FAILED`، ومن غير `overall_score`. الـ Readiness بيتخطاه وبياخد الـ `cv_score` و`cv_source` ومهارات الـ CV كلهم من آخر analysis فيه overall score (readiness spec D-C12، C23) | Merna · 2026-12-16 | `analyzer.py`: `PARTIAL_POLICY = "partial"` · `app/readiness.py`: `build_input` و`cv_skills_of` |
+| D19 | **Taxonomy v3 في الـ CV Analyzer:** النسخة اللي جوه `cv_analyzer/data/taxonomy` بقت `taxonomy_updated_2` بتاعة Aya (نفس الـ DB بعد migration 0006)، و`skill_ignore_phrases.csv` بيتطبّق في الـ matching في الـ free text وفي الـ skill lists. قبل كده الـ CV كان شغال بـ aliases v2 فيها `charts` و`provider` | Aya · 2026-12-16 (الملفات) · Nayera وافقت 2026-12-21 | `taxonomy.py`: `ignore_phrases` · `normalizer.py`: `_ignore` |
 
 ## ⚠️ تعارض مستني Merna
 
 | ID | الموضوع | الوضع في الكود |
 |---|---|---|
-| N1 | لو مفيش overall score: **D2** بيقول `FAILED`، و**RC3-a / CD-06** بيقولوا `DONE` + `partial` | الاتنين مدعومين (`analyzer.PARTIAL_POLICY`)، والـ default `failed` (D2) لحد ما Merna تحسم |
+| N1 ✅ | اتحسم: D18 | — |
 
 ## 🛠️ إصلاحات (مش قرارات، بتصلّح الكود عشان يطابق القاعدة المكتوبة)
 

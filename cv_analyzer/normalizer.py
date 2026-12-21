@@ -7,7 +7,8 @@ Two matching modes:
 Ambiguous terms are common English words that are a skill only when listed as one.
 
 Matching is case-insensitive, whole-term only ("js" never matches inside "json"), and the
-longest term wins ("github actions" -> ci_cd, not git).
+longest term wins ("github actions" -> ci_cd, not git). Aya's ignore phrases ("helm charts",
+"cloud provider", "rest of", ...) are blanked out first, in both modes, so no term inside them matches.
 """
 
 from __future__ import annotations
@@ -55,6 +56,13 @@ class SkillNormalizer:
         strict_terms = [t for t in all_terms if t not in ambiguous]
         self._all = self._compile(all_terms)
         self._strict = self._compile(strict_terms)
+        ignore = sorted(taxonomy.ignore_phrases, key=len, reverse=True)
+        self._ignore = self._compile_ignore(ignore) if ignore else None
+
+    @staticmethod
+    def _compile_ignore(phrases: list[str]) -> re.Pattern:
+        parts = [re.sub(r"(?:\\ |\\-|-| )+", r"[\\s-]+", re.escape(p)) for p in phrases]
+        return re.compile(f"{_BOUNDARY_BEFORE}(?:{'|'.join(parts)}){_BOUNDARY_AFTER}")
 
     @staticmethod
     def _compile(terms: list[str]) -> re.Pattern:
@@ -71,6 +79,8 @@ class SkillNormalizer:
     def find(self, text: str, list_context: bool = False) -> list[TermMatch]:
         pattern = self._all if list_context else self._strict
         lowered = text.lower()
+        if self._ignore is not None:   # same length, so match positions still point into `text`
+            lowered = self._ignore.sub(lambda m: " " * len(m.group()), lowered)
         matches = []
         for m in pattern.finditer(lowered):
             code = self.resolve(m.group())

@@ -57,5 +57,27 @@ def test_hyphen_space_and_plural_variants(normalizer):
 def test_ambiguous_terms_only_count_in_lists(normalizer):
     sentence = "Took a rest, then added caching and a provider for navigation"
     assert codes(normalizer, sentence) == []
-    assert codes(normalizer, "Provider", list_context=True) == ["mobile_state_nav"]
+    assert codes(normalizer, "REST", list_context=True) == ["rest_api"]
+    # bare "provider" left the aliases in taxonomy_updated_2 (Aya); the package name still counts
+    assert codes(normalizer, "Flutter Provider", list_context=True) == ["mobile_state_nav"]
     assert codes(normalizer, "Caching", list_context=True) == ["redis_caching"]
+
+
+@pytest.mark.parametrize("text, list_context, expected", [
+    ("Deployed services with Helm Charts on Kubernetes", True, ["kubernetes"]),   # not data_viz
+    ("Worked with the rest of the team on REST APIs", False, ["rest_api"]),        # only the real REST
+    ("Used GitHub Copilot daily, versioned with Git", False, ["git"]),             # copilot is not git
+    ("Handled node management in K8s, built APIs in Node.js", False, ["kubernetes", "nodejs_express"]),
+    ("Picked a cloud provider: AWS", True, ["cloud_basics"]),                       # not mobile_state_nav
+])
+def test_aya_ignore_phrases_never_match(normalizer, text, list_context, expected):
+    assert codes(normalizer, text, list_context) == expected
+
+
+def test_taxonomy_v3_aliases():
+    """taxonomy_updated_2 (Aya, 2026-12-16): the bare "charts"/"provider" aliases are gone."""
+    taxonomy = Taxonomy.load()
+    assert taxonomy.ignore_phrases and "helm charts" in taxonomy.ignore_phrases
+    assert taxonomy.terms.get("flutter provider") == "mobile_state_nav"
+    assert taxonomy.terms.get("node js") == "nodejs_express"
+    assert "charts" not in taxonomy.terms and "provider" not in taxonomy.terms
