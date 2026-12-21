@@ -1,0 +1,71 @@
+{
+  "formula_version": "readiness-0.3",
+  "tolerance_raw": 1e-6,
+  "cases": [
+    {
+      "id": "A_backend_strong",
+      "track_id": "backend",
+      "skills": {"python":2,"git":2,"sql":2,"rest_api":3,"http_web":2,"oop":2,"fastapi":2,"db_design":2,"auth_jwt":2,
+                 "linux_cli":2,"dsa":2,"unit_testing":2,"web_security_basics":2,"orm":2,"docker":1,"redis_caching":1,"ci_cd":1},
+      "cv_score": 85,
+      "assessment": {"easy": [4,4], "medium": [4,4], "hard": [1,2]},
+      "expected_raw":     {"skill_coverage": 90.909091, "assessment_score": 83.333333, "general": 86.863636, "role_fit": 91.489362, "final": 88.251354},
+      "expected_display": {"skill_coverage": 90.9, "assessment_score": 83.3, "general": 86.9, "role_fit": 91.5, "employability_score": 88},
+      "expected_strengths": ["auth_jwt","db_design","fastapi","git","http_web"],
+      "expected_gaps": ["docker","mongodb_nosql","nodejs_express","system_design_basics"]
+    },
+    {
+      "id": "B_backend_medium",
+      "track_id": "backend",
+      "skills": {"python":2,"git":2,"sql":2,"rest_api":2,"http_web":1,"oop":2,"fastapi":1,"db_design":1,"linux_cli":1,"dsa":1},
+      "cv_score": 65,
+      "assessment": {"easy": [3,4], "medium": [3,4], "hard": [0,2]},
+      "expected_raw":     {"skill_coverage": 46.590909, "assessment_score": 50.0, "general": 53.136364, "role_fit": 47.990544, "final": 51.592618},
+      "expected_display": {"skill_coverage": 46.6, "assessment_score": 50.0, "general": 53.1, "role_fit": 48.0, "employability_score": 52},
+      "expected_strengths": ["git","oop","python","sql","rest_api"],
+      "expected_gaps": ["auth_jwt","docker","orm","unit_testing","web_security_basics"]
+    },
+    {
+      "id": "C_backend_beginner",
+      "track_id": "backend",
+      "skills": {"python":1,"git":1,"oop":1,"sql":1},
+      "cv_score": 40,
+      "assessment": {"easy": [3,4], "medium": [0,4], "hard": [0,2]},
+      "expected_raw":     {"skill_coverage": 13.636364, "assessment_score": 16.666667, "general": 22.454545, "role_fit": 14.184397, "final": 19.973501},
+      "expected_display": {"skill_coverage": 13.6, "assessment_score": 16.7, "general": 22.5, "role_fit": 14.2, "employability_score": 20},
+      "expected_strengths": ["git","oop","python","sql"],
+      "expected_gaps": ["auth_jwt","db_design","fastapi","http_web","rest_api"]
+    },
+    {
+      "id": "D_mobile_alternative_group",
+      "track_id": "mobile",
+      "skills": {"mobile_fundamentals":2,"oop":2,"git":2,"rest_api":2,"mobile_state_nav":1,"mobile_ui_guidelines":1,
+                 "flutter_dart":2,"android_kotlin":1,"local_storage_offline":1,"http_web":2,"dsa":1,"sql":1},
+      "cv_score": 70,
+      "assessment": {"easy": [4,4], "medium": [4,4], "hard": [0,2]},
+      "expected_units": 15,
+      "expected_raw":     {"skill_coverage": 67.741935, "assessment_score": 66.666667, "general": 68.096774, "role_fit": 68.350168, "final": 68.172792},
+      "expected_display": {"skill_coverage": 67.7, "assessment_score": 66.7, "general": 68.1, "role_fit": 68.4, "employability_score": 68},
+      "expected_strengths": ["git","oop","rest_api","http_web","mobile_framework"],
+      "expected_gaps": ["app_release","mobile_state_nav","mobile_ui_guidelines","local_storage_offline","mobile_fundamentals"]
+    }
+  ],
+  "error_cases": [
+    {"id": "E1_no_track",          "track_id": null,       "expect": {"http": 409, "code": "TRACK_SELECTION_REQUIRED"}},
+    {"id": "E2_unknown_track",     "track_id": "quantum",  "expect": {"http": 404, "code": "TRACK_NOT_FOUND"}},
+    {"id": "E3_track_no_reqs",     "track_id": "<active career with 0 requirements>", "expect": {"http": 409, "code": "TRACK_NOT_SUPPORTED"}},
+    {"id": "E4_no_cv",             "base": "B_backend_medium", "cv_score": null,   "expect": {"http": 409, "code": "NO_CV_SCORE", "missing": ["cv"]}},
+    {"id": "E5_no_assessment",     "base": "C_backend_beginner", "assessment": null, "expect": {"http": 409, "code": "NO_ASSESSMENT", "missing": ["assessment"]}},
+    {"id": "E6_no_cv_no_assess",   "base": "B_backend_medium", "cv_score": null, "assessment": null, "expect": {"http": 409, "code": "NO_ASSESSMENT", "missing": ["assessment","cv"]}},
+    {"id": "E7_no_skills",         "base": "B_backend_medium", "skills": "<no StudentSkill records>", "expect": {"http": 409, "code": "NO_SKILL_DATA"}},
+    {"id": "E8_assessment_other_track", "base": "B_backend_medium", "assessment_track": "frontend", "expect": {"http": 409, "code": "NO_ASSESSMENT"}}
+  ],
+  "property_tests": [
+    "same input → identical output (determinism)",
+    "all levels 0 with records present → skill_coverage = 0, valid score (not NO_SKILL_DATA)",
+    "all units at target → skill_coverage = 100 and role_fit = 100",
+    "level above target → coverage capped at 1",
+    "half-up rounding: final_raw = 52.5 → 53 (not 52)",
+    "skills not required by the track do not change the score"
+  ]
+}
