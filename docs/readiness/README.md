@@ -50,6 +50,10 @@ const body = await response.json();
 
 نوع `trackId` كـ career code، وشكل الـ JSON، وقائمة `error.code`، وتمثيل `missing_prerequisites` كقائمة مفاتيح إجراءات اقتراحات للمراجعة مع Mayada. القيم المقترحة لأكواد الأخطاء في الـ Mock لتجربة الشاشات.
 
+## النصوص العربي (D-C16)
+
+الواجهة هي اللي بتعرض العربي من `messages_catalog.json`، حسب `error.code` و`next_action.type` والـ fields. والـ `message` الإنجليزي اللي جاي من الـ API fallback بس. الصيغة محايدة. واعرض `display_text` جوه `<bdi dir="ltr">` عشان `52/100` مايتقلبش في الصفحة RTL. التفاصيل في `messages_ar.md`.
+
 ## حالة الربط مع الـ Backend (2026-12-21)
 
 - **المحرك:** `app/readiness_engine/`، ونفس الكود في المكتبة. الـ tests بتاعته في `tests/readiness_engine/` (الأمثلة A–D، والـ invariants، وكل الـ error bodies).

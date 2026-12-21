@@ -70,7 +70,7 @@ Source of every decision: `docs/readiness/readiness_spec.md` v0.3 §9 (draft) an
 | O-5 | Bias statement says demand values "are currently default estimates" | text is fixed at `bfs-0.3`; when real demand is used the statement must get a new version | Merna: write `bfs-0.4` together with real demand |
 | O-6 | §5.3 stale fallback vs §1.1 data errors | data errors → 500 (explicit §1.1 rule); any other exception after preconditions → stale (same student+track) or 503 | confirm |
 | O-7 ✅ | resolved: `careers.csv` now has `is_active` (0/1) | loader reads it; anything else → `InvalidDataError`; `0` → `409 TRACK_NOT_SUPPORTED` (tested) | — |
-| O-8 | Message copy | §5.4 error messages and §4.1 statement are verbatim. **Spec §5.2 example text says "Backend"; the engine uses the track name "Backend Development"**. Partial-gap and `maintain` messages are provisional English copy (spec shows no example). No Arabic copy yet (spec §0: UI language) | Merna/Nada: final copy + Arabic — Arabic draft in `docs/readiness/messages_ar.md` (reviewed 2026-12-21) |
+| O-8 | Message copy | §5.4 error messages and §4.1 statement are verbatim. **Spec §5.2 example text says "Backend"; the engine uses the track name "Backend Development"**. Partial-gap and `maintain` messages are provisional English copy (spec shows no example). No Arabic copy yet (spec §0: UI language) | Merna/Nada: final copy + Arabic — ✅ closed by D-C16 (2026-12-21): `docs/readiness/messages_catalog.json` + `messages_ar.md`, neutral Arabic, rendered by the frontend |
 | O-9 | Gap/strength list for a group | item shows the representative member's `skill_code` and the group in `alternative_group` | — |
 
 ## ⚠️ Conflicts with the Test Plan (`Maaya_AI_Test_Plan_EN_1.pdf`, from UCD-Overview)
