@@ -90,7 +90,7 @@ def test_seniority_filter_keeps_entry_junior_mid_only() -> None:
 
 def test_senior_title_counts_as_senior_whatever_the_level_says() -> None:
     """D-C14 as amended (2026-12-21): "Senior X, 3+ years" is senior, not mid."""
-    titles = {"a": "Senior Backend Engineer", "b": "Sr. Data Engineer", "c": "Tech Lead", "d": "Backend Engineer",
+    titles = {"a": "Senior Backend Engineer", "b": "Sr. Data Engineer", "c": "Tech Lead", "f": "Staff Backend Engineer", "d": "Backend Engineer",
               "e": "Leadership Program Associate"}
     rows = [dict(_row(pid, "mid", pid.upper(), ""), job_title=t) for pid, t in titles.items()]
     assert [r["posting_id"] for r in cd.filter_postings(rows)] == ["d", "e"]

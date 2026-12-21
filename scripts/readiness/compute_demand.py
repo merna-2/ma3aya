@@ -6,7 +6,7 @@ skill / all postings of that track, a ratio 0..1 rounded half-up to 3 decimals
 
 Postings are filtered first (D-C13): only experience levels entry / junior / mid
 (senior and unspecified are dropped, because Ma3aya measures students and new
-graduates; a title that says Senior / Sr. / Lead / Principal counts as senior whatever
+graduates; a title that says Senior / Sr. / Lead / Principal / Staff counts as senior whatever
 `experience_level` says, D-C14 as amended 2026-12-21), then at most 3 postings per company per track (the most recent ones,
 by posted_at, else date_collected, then posting_id). Both limits are options.
 
@@ -45,7 +45,7 @@ SENIOR_TITLE = re.compile(r"\b(?:senior|sr\.?|lead|principal)\b", re.IGNORECASE)
 
 
 def effective_level(row: dict[str, str]) -> str:
-    """experience_level, except that a Senior/Sr./Lead/Principal title is always senior."""
+    """experience_level, except that a Senior/Sr./Lead/Principal/Staff title is always senior."""
     if SENIOR_TITLE.search(row.get("job_title") or ""):
         return "senior"
     return row["experience_level"].strip().lower()
