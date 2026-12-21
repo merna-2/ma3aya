@@ -68,13 +68,14 @@ python ml_experiment/rf_experiment.py ml_experiment/data/college_student_placeme
 
 ## 6. الـ demand
 
-v8 من Ethar (2026-12-21): 117 إعلان (اتشال المتكرر `workable-436F5145F4`)، والقاعدة (D-C14 بعد تعديل 2026-12-21): العنوان اللي فيه Senior/Sr./Lead/Principal/Staff يبقى senior، وإلا سنين الخبرة، وإلا العنوان. المستويات: senior 80، mid 18، junior 13، unspecified 6. بعد فلتر D-C13 (entry/junior/mid، وmax 3 لكل شركة): devops_cloud 12، data_ai 7، backend 4، frontend 3، mobile 2. كلهم أقل من 30، فكل الـ tracks على الـ default (SUP-8). "Mid/Senior Data Engineer" (Yassir، `lever-4b844e49`) متحسب senior.
+v9 من Ethar (2026-12-21): 117 إعلان. `required_skills` فيها مهارات الـ taxonomy (56) بس، والمهارات المقترحة (35) اتنقلت لـ `unmapped_skills` ولملف `proposed_skills_demand_v9.csv`. القاعدة (D-C14 المعدّل): العنوان اللي فيه Senior/Sr./Lead/Principal/Staff يبقى senior، وإلا سنين الخبرة، وإلا العنوان. بعد فلتر D-C13: devops_cloud 11، data_ai 7، backend 4، frontend 3، mobile 2، كلهم على الـ default (SUP-8). `workable-182162F720` (Staff Platform Engineer) لسه متسجّل mid في الملف، والأداة بتحسبه senior.
 
 ## 7. المفتوح
 
 | مين | إيه |
 |---|---|
-| المشرفة | SUP-1 لـ SUP-8 |
+| المشرفة | SUP-2 وSUP-3 وSUP-7 وSUP-8 لسه مااتردّش عليهم. SUP-1 وSUP-4 وSUP-6 ✅، وSUP-5 (OCR) وSUP-6 (ظبط الأوزان) يتنفّذوا الترم ده |
+| Merna | تنفيذ `validation_plan.md` (تقييم الخبراء وظبط الأوزان) |
 | Aya + Nayera | `match_mode` للـ aliases القصيرة، وبعدها Ethar تعيد الـ matching |
 | Aya | قرار الـ taxonomy المقترحة (91 مهارة) |
 | Merna | مراجعة `messages_ar.md` من Nayera؛ D-P5 (ترتيب الـ gaps) |
