@@ -112,15 +112,15 @@ def build_input(
         assessment = assessment_from_results(career.id, results)
     skills = db.scalars(select(StudentSkill).where(StudentSkill.student_id == student_id)).all()
     names = dict(db.execute(select(Skill.id, Skill.name)).tuples().all())
-    analyses = done_cv_analyses(db, student_id)
-    cv_source = cv_source_from_analyses(analyses)  # one analysis for score, source and CV skills (C23)
+    # latest_cv_score / latest_cv_source / latest_cv_skills all pick the same analysis (C23); they stay
+    # separate calls so tests can stub latest_cv_score() on its own.
     return ReadinessInput(
         track_id=track_id,
         track=track,
-        cv_score=cv_score_from_analyses(analyses),
-        cv_source=cv_source,
+        cv_score=latest_cv_score(db, student_id),
+        cv_source=latest_cv_source(db, student_id),
         assessment=assessment,
-        student_skills=student_skills_from_rows(skills) + cv_skills_from_rows(cv_skills_of(db, cv_source)),
+        student_skills=student_skills_from_rows(skills) + cv_skills_from_rows(latest_cv_skills(db, student_id)),
         skill_names=names,
         skill_demand=demand,
     )
