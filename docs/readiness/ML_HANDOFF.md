@@ -74,7 +74,7 @@ v9 من Ethar (2026-12-21): 117 إعلان. `required_skills` فيها مهار�
 
 | مين | إيه |
 |---|---|
-| المشرفة | SUP-2 وSUP-3 وSUP-7 وSUP-8 لسه مااتردّش عليهم. SUP-1 وSUP-4 وSUP-6 ✅، وSUP-5 (OCR) وSUP-6 (ظبط الأوزان) يتنفّذوا الترم ده |
+| المشرفة | SUP-2 وSUP-3 وSUP-7 وSUP-8 اتأجلوا (الـ build على حاله). SUP-1 وSUP-4 وSUP-6 ✅، وSUP-5 (OCR) وSUP-6 (ظبط الأوزان) يتنفّذوا الترم ده |
 | Merna | تنفيذ `validation_plan.md` (تقييم الخبراء وظبط الأوزان) |
 | Aya + Nayera | `match_mode` للـ aliases القصيرة، وبعدها Ethar تعيد الـ matching |
 | Aya | قرار الـ taxonomy المقترحة (91 مهارة) |

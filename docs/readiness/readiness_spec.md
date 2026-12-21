@@ -23,6 +23,7 @@
 | C8 | `NO_SKILL_DATA` اتعرّف بدقة (§1.4) | v0.2 ماكانتش بتفرّق بين "مفيش بيانات" و"الطالب فعلًا معندوش مهارات مطابقة" |
 | C9 | اتضافت قواعد الـ strengths والـ skill_gaps والـ next_action والـ tie-breaking (§2.6) | Master §4.4 بيطلبهم في كل score |
 | C10 | اتضافوا Bias & Fairness Statement (§4)، والـ API contract (§5)، والـ taxonomy extensibility (§7)، والـ consistency review (§8)، والـ decision log، والـ blockers، وترتيب التنفيذ | Deliverables v0.3 |
+| C27 (v0.3.8) | **SUP-2 وSUP-3 وSUP-7 وSUP-8 اتأجلوا (رد المشرفة 2026-12-21).** الـ build بيفضل على حاله: مفيش CGPA، والـ RF evaluation artifact، والـ demand على الـ default. مفيش تغيير في الكود ولا في الـ score | رد المشرفة |
 | C26 (v0.3.8) | **رد المشرفة (2026-12-21):** SUP-1 وSUP-4 وSUP-6 اتوافق عليهم. SUP-5 اتغيّر لـ "الـ OCR يتعمل الترم ده". SUP-6 مطلوب ظبطه الترم ده بتقييم خبراء من الشركات (`validation_plan.md` و`scripts/readiness/calibrate_weights.py`). SUP-2 وSUP-3 وSUP-7 وSUP-8 لسه مااتردّش عليهم. ومفيش تغيير في المعادلات ولا في الـ score لحد نتيجة التقييم | رد المشرفة |
 | C25 (v0.3.8) | **النصوص العربي (D-C16):** اتضاف `messages_catalog.json` (en/ar) و`messages_ar.md`، ومعاهم test بيتأكد إن الـ en هو نص الـ API بالظبط، وإن الـ ar فيه نفس الـ placeholders ومحايد. مفيش تغيير في الـ API ولا في الـ score | قرار Merna |
 | C24 (v0.3.8) | **تعديل D-C14:** العنوان اللي فيه Senior/Sr./Lead/Principal بيخلّي الإعلان senior مهما كانت سنين الخبرة. على v7 بعد شيل الإعلان المتكرر `workable-436F5145F4`: الإعلانات اللي بتدخل الـ demand نزلت من 43 لـ 31 (backend 6→4، data_ai 10→7، devops_cloud 13→12، frontend 6→3، mobile 4→2، unknown 4→3). كل الـ tracks لسه على الـ default (SUP-8)، فمفيش تغيير في أي score | قرار Merna، وحساب Ethar اتراجع |
@@ -813,18 +814,18 @@ The hold-out contains 2,000 rows. These are single-split results; no standard de
 
 ### ⚖️ Requires supervisor approval
 
-رد المشرفة (2026-12-21، شفهي، على ملف الأسئلة): SUP-1 وSUP-4 وSUP-6 ✅ اتوافق عليهم. SUP-5 وSUP-6 مطلوب **تنفيذهم الترم ده**. وسألت إيه اللي محتاج داتا حقيقية أو تقييم من شركات، وده اتجاوب بـ `docs/readiness/validation_plan.md`. SUP-2 وSUP-3 وSUP-7 وSUP-8 ⏳ مااتردّش عليهم.
+رد المشرفة (2026-12-21، شفهي، على ملف الأسئلة): SUP-1 وSUP-4 وSUP-6 ✅ اتوافق عليهم. SUP-5 وSUP-6 مطلوب **تنفيذهم الترم ده**. وسألت إيه اللي محتاج داتا حقيقية أو تقييم من شركات، وده اتجاوب بـ `docs/readiness/validation_plan.md`. SUP-2 وSUP-3 وSUP-7 وSUP-8 ⏸ **اتأجلوا** (رد المشرفة، 2026-12-21). لحد ما يتحسموا، الـ build ده بيفضل على حاله: مفيش CGPA بيتجمع، والـ RF evaluation artifact بس ومش داخل في الـ score، والتجربة بتتقدّم على إنها على بيانات synthetic، والـ demand على الـ default.
 
 | ID | القرار |
 |---|---|
 | SUP-1 ✅ | **اتوافق (2026-12-21).** استخدام `general_rule_based` بدل الـ Random Forest في الـ Final للـ build ده (Option A)، كـ deviation مؤقت ومتوثق من master §4.4 و§6 |
-| SUP-2 ⏳ | الـ feature subset للـ RF: هل نجمع CGPA وغيره؟ وتأكيد استبعاد IQ |
-| SUP-3 ⏳ | هل `general_ml` يدخل في الـ Final بعد التقييم، ولا يفضل evaluation artifact؟ |
+| SUP-2 ⏸ | **اتأجل (2026-12-21).** الـ feature subset للـ RF: هل نجمع CGPA وغيره؟ وتأكيد استبعاد IQ |
+| SUP-3 ⏸ | **اتأجل (2026-12-21).** هل `general_ml` يدخل في الـ Final بعد التقييم، ولا يفضل evaluation artifact؟ |
 | SUP-4 ✅ | **اتوافق (2026-12-21).** الـ assessment بقى شرط للـ score **ومتعرض على كل الطلاب** (D-C6). الـ master spec §5 بيقول "Onboarding diagnostic assessment for students with no CV yet"، فده توسيع للـ flow بتاعه ومحتاج موافقة المشرف أو على الأقل إبلاغه |
 | SUP-5 🔁 | **اتغيّر (2026-12-21): الـ OCR يتعمل الترم ده، مش يتأجل.** ده في الـ CV Analyzer (Nayera). والشرط عشان مايأثرش على الـ readiness: أخطاء الـ OCR ماتتحسبش على الطالب في معيار الـ Spelling (قرار rubric بين Nayera وMerna)، والـ CV score يفضل من 0 لـ 100 |
 | SUP-6 ✅🔁 | **اتوافق كـ defaults، ومطلوب ظبطها الترم ده (2026-12-21).** الأوزان (0.40/0.30/0.30 و3/2/1) تفضل provisional (D-P1) لحد ما تتظبط بتقييم الخبراء في `validation_plan.md`، وبقاعدة القرار اللي فيه |
-| SUP-7 ⏳ | الـ dataset اللي في الـ master spec طلع synthetic (§4.2 L3، §6.5): الـ RF يتقدّم في التقرير كتجربة offline على بيانات synthetic، ومن غير ما ندوّر على dataset تاني في الإصدار ده |
-| SUP-8 ⏳ | الـ demand من السوق: بعد D-C13 وD-C14 (المعدّل)، كل الـ tracks أقل من 30 إعلان (من 117 إعلان في v9: devops_cloud 11، data_ai 7، backend 4، frontend 3، mobile 2). نفضل على الـ default demand في الإصدار ده ونوثّقه (L4)، ولا نخفّف فلتر الـ seniority؟ |
+| SUP-7 ⏸ | **اتأجل (2026-12-21).** الـ dataset اللي في الـ master spec طلع synthetic (§4.2 L3، §6.5): الـ RF يتقدّم في التقرير كتجربة offline على بيانات synthetic، ومن غير ما ندوّر على dataset تاني في الإصدار ده |
+| SUP-8 ⏸ | **اتأجل (2026-12-21).** الـ demand من السوق: بعد D-C13 وD-C14 (المعدّل)، كل الـ tracks أقل من 30 إعلان (من 117 إعلان في v9: devops_cloud 11، data_ai 7، backend 4، frontend 3، mobile 2). نفضل على الـ default demand في الإصدار ده ونوثّقه (L4)، ولا نخفّف فلتر الـ seniority؟ |
 
 ---
 
