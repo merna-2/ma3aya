@@ -11,7 +11,7 @@
 | N2 ⏳ | صياغة قصيرة لأسباب رفض الملف اللي بتتحط جوه templates الـ B-05/B-06. المعتمد دلوقتي "it isn't written in English" بس | `docs/output_schema.md` §3 فيه القايمة |
 | N3 ⏳ | صياغة الـ Spelling feedback: Nada مقترحة "Check these words — they may be misspelled: {words}" بدل "Fix the spelling mistakes…"، لأن الـ checker ممكن يعلّم على أسامي صح | النص موجود كـ fallback بس، والواجهة بتعرض بالـ `code` |
 | N4 ⏳ | مفيش `queued`: الـ job يبدأ `PROCESSING` + `step = file_received`. موافقة؟ | Nada اقترحت كده عشان يطابق SEQ 2 |
-| N5 ⏳ | يتسجّل كقرار إن state الـ "OCR low-quality flag" (UC-51) **مش هتظهر** في الـ build ده، لأن الـ OCR مقفول (D3) | عشان الـ design والـ docs يفضلوا متطابقين |
+| N5 ✅ | state الـ "OCR low-quality flag" (UC-51) **بقت بتظهر**: `extraction.ocr_quality.low_quality` + warning `OCR_LOW_QUALITY` + `cv_score_error.reason = "ocr_low_quality"` (D21) | — |
 | N6 ⏳ | مين اللي يكتب ويعتمد النصوص العربي في الـ catalogue (D-20)؟ | لحد ما يتحدد، ماحدش يترجم من عنده |
 | N7 ⏳ | نص "مهارات مش متقيّمة" اللي هيظهر جنب الـ `unmatched_terms` (اقتراح Aya) | محتاج موافقتك زي أي نص للطالب |
 
@@ -49,9 +49,18 @@
 
 | # | السؤال |
 |---|---|
-| SUP-5 ⏳ | الـ OCR مطلوب في الإصدار ده؟ |
+| SUP-5 ✅ | الـ OCR مطلوب في الإصدار ده؟ **أيوه، واتنفّذ (D20–D22)** |
 | SUP-2 / Q7 ⏸️ | لو اتوافق على الـ ML features: نستخرج من الـ CV عدد المشاريع والـ internship؟ |
 
 ## ✅ اتحل
 
 Q2 (D1) · M2 (D2) · P1 (D3) · P2 (D4) · A1 (D5) · A2–A6 (D6–D10) · F1 وF2 اتردّ عليهم من Nada، وطلّعوا N1–N7 وS7
+
+## 🟠 جديد بعد الـ OCR (2026-12-22)
+
+| # | لمين | السؤال |
+|---|---|---|
+| S11 ⏳ | Mayada & Nour | مراجعة إضافة `tesseract-ocr` و`tesseract-ocr-eng` في الـ `Dockerfile`، والإنجليزي بس. وتأكيد إن الـ OCR tests بتعدّي جوه Docker، لأنها بيتعملها skip لو Tesseract مش موجود |
+| N8 ⏳ | Merna | تحديث master spec §4.1 بإن الـ CV ممكن يبقى PDF أو DOCX أو PNG أو JPG (D22) |
+| N9 ⏳ | Merna + Salma | نص "ارفع نسخة أوضح" لما `cv_score_error.reason = "ocr_low_quality"`، والنص بتاع رفض أنواع الصور التانية (`MESSAGE_IMAGE_FILE` دلوقتي fallback بس) |
+| E4 ⏳ | Nayera | تقييم الأسبوع 4: صور CVs حقيقية أكتر، منها صور موبايل، عشان نأكد الـ 85 والـ 0.30 |

@@ -117,19 +117,50 @@ def test_extraction_artifacts_are_not_typos():
     assert criterion(score_cv(text), "spelling").details["misspelled"] == []
 
 
-def test_ocr_text_gives_no_overall_score_by_default():
+TYPO_CV = FULL_CV.replace("builds backend services", "bulds backend services with good writting")
+
+
+def test_ocr_text_is_scored_like_any_text():
+    """D20: a readable OCR file gets a full score; no rescaling of the other criteria."""
     score = score_cv(FULL_CV, extraction_method="ocr")
+    assert score.value == 100 and score.evaluation == "complete"
+
+
+def test_ocr_uncertain_words_are_not_typos():
+    """D20: "bulds" was read with confidence < 85 (an OCR misread), "writting" clearly (a real typo)."""
+    score = score_cv(TYPO_CV, extraction_method="ocr", ocr_uncertain_words=["bulds"])
+    spelling = criterion(score, "spelling")
+    assert spelling.details["misspelled"] == ["writting"] and spelling.points == 15
+    assert score.value == 95                                  # 100 - 5 for one typo, nothing rescaled
+
+
+def test_uncertain_words_only_apply_to_ocr_text():
+    score = score_cv(TYPO_CV, extraction_method="text", ocr_uncertain_words=["bulds"])
+    assert criterion(score, "spelling").details["misspelled"] == ["bulds", "writting"]
+
+
+def test_hyphenated_word_with_an_uncertain_part_is_skipped():
+    text = FULL_CV.replace("builds backend services", "builds backend services, self-mtivated")
+    score = score_cv(text, extraction_method="ocr", ocr_uncertain_words=["mtivated"])
+    assert criterion(score, "spelling").details["misspelled"] == []
+
+
+def test_low_quality_ocr_has_no_overall_score():
+    """D21: Spelling not_evaluated (ocr_low_quality) -> no overall score; the rest still comes back."""
+    score = score_cv(FULL_CV, extraction_method="ocr", ocr_low_quality=True)
     assert score.value is None and score.evaluation == "partial" and score.display_text is None
     spelling = criterion(score, "spelling")
-    assert spelling.status == "not_evaluated" and spelling.reason == "text_from_ocr" and spelling.points is None
-    # the other criteria are still returned with their points (design CD-06)
-    assert criterion(score, "github_link").points == 20
-    assert score.error().to_dict()["code"] == "CV_SCORE_UNAVAILABLE"
+    assert spelling.status == "not_evaluated" and spelling.reason == "ocr_low_quality" and spelling.points is None
+    assert criterion(score, "github_link").points == 20       # design CD-06
+    error = score.error().to_dict()
+    assert error["code"] == "CV_SCORE_UNAVAILABLE"
+    assert error["reason"] == "ocr_low_quality"               # top level, for Salma's "upload a clearer copy"
+    assert error["details"] == {"criterion": "spelling", "reason": "ocr_low_quality"}
+    assert "clearer copy" in error["message"]                 # fallback only (D11)
 
 
-def test_ocr_policy_apply(monkeypatch):
-    monkeypatch.setattr(S, "OCR_SPELLING_POLICY", "apply")
-    assert score_cv(FULL_CV, extraction_method="ocr").value == 100
+def test_low_quality_flag_is_ignored_for_text_files():
+    assert score_cv(FULL_CV, extraction_method="text", ocr_low_quality=True).value == 100
 
 
 def test_no_partial_score_without_spellchecker(monkeypatch):

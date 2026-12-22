@@ -26,7 +26,8 @@ MESSAGES = {
 }
 
 # More specific messages for common cases (P1, Merna 2026-12-15: PDF/DOCX only, tell the student to export).
-MESSAGE_IMAGE_FILE = "Images aren't supported. Please export your CV as a PDF (or DOCX) and upload it again."
+# Fallback only (D11): the UI shows approved text by code + details. Wording pending Merna.
+MESSAGE_IMAGE_FILE = "This image format isn't supported. Please upload your CV as a PDF, DOCX, PNG or JPG."
 MESSAGE_SCANNED_PDF = ("This PDF looks like a scanned image, so we can't read its text. "
                        "Please export your CV as a text-based PDF from Word or Google Docs and upload it again.")
 # Proposal for the API contract (Nada, 2026-12-16): which errors come back at upload time as an HTTP

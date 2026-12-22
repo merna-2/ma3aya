@@ -8,7 +8,19 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-SUPPORTED_EXTENSIONS = (".pdf", ".docx")  # master spec §4.1: PDF/DOCX
+# master spec §4.1 says PDF/DOCX. PNG and JPG were added for SUP-5 (Merna, 2026-12-22, D22): images
+# are read with OCR. Same size limit as any other file.
+SUPPORTED_EXTENSIONS = (".pdf", ".docx", ".png", ".jpg", ".jpeg")
+IMAGE_FILE_EXTENSIONS = (".png", ".jpg", ".jpeg")
+
+# ---- OCR word confidence (Tesseract gives every word a confidence from 0 to 100) -------------
+# PROVISIONAL until the week-4 evaluation (Merna, 2026-12-22, D20). Measured on 3 OCR CVs:
+# OCR misreads had confidence 50 and 75, the student's real typos 90 to 92.
+OCR_MIN_CONFIDENCE = 85
+# PROVISIONAL until the week-4 evaluation (D21). A file is "low quality" when more than this share
+# of its OCR words have confidence below OCR_MIN_CONFIDENCE. Measured: readable CVs 2%–14%,
+# blurred or heavily compressed copies 40%–100% (docs/cv_analyzer/ocr_eval.md).
+OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE = 0.30
 
 
 @dataclass(frozen=True)
@@ -26,10 +38,9 @@ class ExtractionConfig:
     # PROVISIONAL — CV is rejected as non-English when more than this share of its letters
     # are Arabic script (master spec §4.1: English only).
     max_arabic_letter_ratio: float = 0.30
-    # OCR fallback is Tesseract (master spec §6), but OCR is postponed in the Implementation Plan.
-    # DECIDED (Merna, P1, 2026-12-15): off for this build; scanned PDFs get a clear "export as a
-    # text-based PDF" error. Pending supervisor confirmation (SUP-5). The OCR code stays and is tested.
-    enable_ocr: bool = False
+    # OCR fallback is Tesseract (master spec §6). ON since SUP-5 (supervisor, 2026-12-21: "OCR this
+    # term"; D22). Needs the tesseract-ocr package in the Docker image.
+    enable_ocr: bool = True
 
 
 DEFAULT_CONFIG = ExtractionConfig()
