@@ -81,3 +81,19 @@ def test_taxonomy_v3_aliases():
     assert taxonomy.terms.get("flutter provider") == "mobile_state_nav"
     assert taxonomy.terms.get("node js") == "nodejs_express"
     assert "charts" not in taxonomy.terms and "provider" not in taxonomy.terms
+
+
+# ------------------------------------------------------------------ list_only from Aya's data (A7, D24)
+
+def test_list_only_comes_from_the_data():
+    taxonomy = Taxonomy.load()
+    assert taxonomy.list_only is not None and len(taxonomy.list_only) == 40
+    assert {"rest", "statistics", "algorithms", "ml", "rag"} <= taxonomy.list_only
+
+
+def test_data_list_only_replaces_the_code_list(normalizer):
+    # "statistics" is list_only in Aya's file: a sentence does not count it, a skill list does
+    assert codes(normalizer, "I enjoy statistics a lot") == []
+    assert codes(normalizer, "Statistics", list_context=True) == ["statistics"]
+    # "data science" was only in the old code list; the data does not mark it, so it counts in a sentence
+    assert "data science" not in normalizer.taxonomy.list_only

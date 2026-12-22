@@ -102,9 +102,7 @@
 `cv_score_error` فيه `reason` في الـ top level، زي `{"code": "CV_SCORE_UNAVAILABLE", "reason": "ocr_low_quality", "message": "…", "details": {"criterion": "spelling", "reason": "ocr_low_quality"}}`. ولما الـ reason يبقى `ocr_low_quality`، الواجهة تطلب من الطالب **نسخة أوضح** (Merna، 2026-12-22).
 وفي الحالة دي كمان بيرجع `cv_score_error = {code: "CV_SCORE_UNAVAILABLE", details: {criterion, reason}}`.
 
-> ⚠️ **تعارض لازم Merna تحسمه:** القرار **D2** (Merna، 2026-12-15) بيقول إن الـ analysis في الحالة دي `FAILED`. لكن **RC3-a** والـ design **CD-06** (اللي Nada استشهدت بيهم) بيقولوا `DONE` بـ evaluation `partial`.
-> الاتنين متفقين إن مفيش overall score، والاختلاف في الـ `status` بس. الكود بيدعم الاتنين بإعداد واحد (`analyzer.PARTIAL_POLICY`)، **والـ default دلوقتي `failed` (D2)**.
-> الحالة دي بتحصل لما ملف الـ OCR يبقى مقروء وحش (D21).
+> ✅ **اتحسم (D18، Merna):** الـ analysis اللي مفيهوش overall score بيخلص **`DONE` + `partial`**، و`analyzer.PARTIAL_POLICY = "partial"`. القرار القديم D2 (`FAILED`) اتلغى، وده متطابق مع RC3-a والـ design CD-06.
 
 ### Field notes
 
@@ -150,6 +148,12 @@
 | `FILE_PASSWORD_PROTECTED` | 422 | الملف عليه password | — |
 | `NO_TEXT_FOUND` | 422 | مفيش نص كفاية | `reason`: `too_little_text` · `ocr_found_no_text` (الـ OCR اشتغل ومالقاش نص) · `scanned_pdf` و`ocr_unavailable` (لو الـ OCR مقفول أو Tesseract مش متسطب) |
 | `CV_NOT_ENGLISH` | 422 | CV مش بالإنجليزي (master §4.1). صياغة السبب الوحيدة المعتمدة دلوقتي: "it isn't written in English" | `arabic_letter_ratio` |
+
+### الواجهة (Nada، D25 — DL-056 وDL-057)
+
+- **سطر الـ helper في رفع الـ CV (B-05 / CD-08):** "PDF, DOCX, PNG or JPG · English · max 5 MB"، وإنجليزي بس دلوقتي.
+- **CD-06 + `cv_score_error.reason = "ocr_low_quality"`:** بتظهر الرسالة المعتمدة اللي تحت، ومعاها زرار **"Upload a clearer CV"**، والـ Spelling بيظهر **"Not evaluated"**. فمش محتاجين صياغة قصيرة للـ reason ده.
+- **`extraction.ocr_quality`** مابيتعرضش كعلامة لوحده، لأن الحالة متغطية بالـ state بتاعة OCR low-quality.
 
 ### نصوص معتمدة (Merna، N9، 2026-12-22)
 
