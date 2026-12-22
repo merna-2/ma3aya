@@ -60,7 +60,7 @@ Q2 (D1) · M2 (D2) · P1 (D3) · P2 (D4) · A1 (D5) · A2–A6 (D6–D10) · F1 
 
 | # | لمين | السؤال |
 |---|---|---|
-| S11 ⏳ | Mayada & Nour | مراجعة إضافة `tesseract-ocr` و`tesseract-ocr-eng` في الـ `Dockerfile`، والإنجليزي بس. وتأكيد إن الـ OCR tests بتعدّي جوه Docker، لأنها بيتعملها skip لو Tesseract مش موجود |
-| N8 ⏳ | Merna | تحديث master spec §4.1 بإن الـ CV ممكن يبقى PDF أو DOCX أو PNG أو JPG (D22) |
-| N9 ⏳ | Merna + Salma | نص "ارفع نسخة أوضح" لما `cv_score_error.reason = "ocr_low_quality"`، والنص بتاع رفض أنواع الصور التانية (`MESSAGE_IMAGE_FILE` دلوقتي fallback بس) |
+| S11 ⏳ | Mayada & Nour | **الـ merge مستني ده (Merna).** مراجعة إضافة `tesseract-ocr` و`tesseract-ocr-eng` في الـ `Dockerfile`، والإنجليزي بس. وتأكيد إن الـ OCR tests بتعدّي جوه Docker، لأنها بيتعملها skip لو Tesseract مش موجود |
+| N8 ✅ | Merna | تحديث master spec §4.1 بإن الـ CV ممكن يبقى PDF أو DOCX أو PNG أو JPG (D22). **Merna هتحدّثه بنفسها** (2026-12-22)، وهتعلّم SUP-5 done في الـ readiness spec بعد الـ merge |
+| N9 ✅ | Merna + Salma | النصوص **اتعتمدت (Merna، 2026-12-22)**: `ocr_low_quality` والأنواع المش مدعومة. الإنجليزي اتحط في الـ fallback، والإنجليزي والعربي الاتنين في `output_schema.md` عشان Salma |
 | E4 ⏳ | Nayera | تقييم الأسبوع 4: صور CVs حقيقية أكتر، منها صور موبايل، عشان نأكد الـ 85 والـ 0.30 |

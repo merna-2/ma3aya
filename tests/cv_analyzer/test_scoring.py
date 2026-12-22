@@ -156,7 +156,8 @@ def test_low_quality_ocr_has_no_overall_score():
     assert error["code"] == "CV_SCORE_UNAVAILABLE"
     assert error["reason"] == "ocr_low_quality"               # top level, for Salma's "upload a clearer copy"
     assert error["details"] == {"criterion": "spelling", "reason": "ocr_low_quality"}
-    assert "clearer copy" in error["message"]                 # fallback only (D11)
+    assert error["message"] == ("We couldn't read this file clearly enough to score it. Please upload a "
+                                "clearer copy of your CV — a text-based PDF works best.")   # N9 (Merna)
 
 
 def test_low_quality_flag_is_ignored_for_text_files():

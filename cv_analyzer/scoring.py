@@ -82,8 +82,9 @@ class CVScoreError(Exception):
 
 
 _ERROR_MESSAGES = {
+    # Approved by Merna (N9, 2026-12-22). Arabic: docs/cv_analyzer/output_schema.md.
     REASON_OCR_LOW_QUALITY: "We couldn't read this file clearly enough to score it. "
-                            "Please upload a clearer copy of your CV.",
+                            "Please upload a clearer copy of your CV — a text-based PDF works best.",
 }
 
 

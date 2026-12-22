@@ -151,4 +151,13 @@
 | `NO_TEXT_FOUND` | 422 | مفيش نص كفاية | `reason`: `too_little_text` · `ocr_found_no_text` (الـ OCR اشتغل ومالقاش نص) · `scanned_pdf` و`ocr_unavailable` (لو الـ OCR مقفول أو Tesseract مش متسطب) |
 | `CV_NOT_ENGLISH` | 422 | CV مش بالإنجليزي (master §4.1). صياغة السبب الوحيدة المعتمدة دلوقتي: "it isn't written in English" | `arabic_letter_ratio` |
 
+### نصوص معتمدة (Merna، N9، 2026-12-22)
+
+| الحالة | English | العربي |
+|---|---|---|
+| `cv_score_error.reason = "ocr_low_quality"` | We couldn't read this file clearly enough to score it. Please upload a clearer copy of your CV — a text-based PDF works best. | تعذّرت قراءة الملف بوضوح كافٍ لحساب الدرجة. يُرجى رفع نسخة أوضح من السيرة الذاتية، ويُفضَّل ملف PDF نصي. |
+| `UNSUPPORTED_FILE_TYPE` (أي نوع مش مدعوم، صور أو غيرها) | This file type isn't supported. Please upload your CV as a PDF, DOCX, PNG or JPG. | نوع الملف غير مدعوم. يُرجى رفع السيرة الذاتية بصيغة PDF أو DOCX أو PNG أو JPG. |
+
+الإنجليزي ده هو كمان الـ `message` اللي بيرجع من الـ API. والعربي بيتعرض من الواجهة (D-20).
+
 ⚠️ **Merna:** باقي الأسباب محتاجة صياغة قصيرة معتمدة قبل ما تظهر في الواجهة (Nada).

@@ -16,7 +16,7 @@ NO_TEXT_FOUND = "NO_TEXT_FOUND"
 CV_NOT_ENGLISH = "CV_NOT_ENGLISH"
 
 MESSAGES = {
-    UNSUPPORTED_FILE_TYPE: "Please upload your CV as a PDF or DOCX file.",
+    UNSUPPORTED_FILE_TYPE: "This file type isn't supported. Please upload your CV as a PDF, DOCX, PNG or JPG.",
     FILE_EMPTY: "The uploaded file is empty. Please choose your CV file again.",
     FILE_TOO_LARGE: "This file is too large. Please upload a smaller version of your CV.",
     FILE_CORRUPTED: "We couldn't open this file. It may be damaged. Please export your CV again and re-upload it.",
@@ -26,8 +26,9 @@ MESSAGES = {
 }
 
 # More specific messages for common cases (P1, Merna 2026-12-15: PDF/DOCX only, tell the student to export).
-# Fallback only (D11): the UI shows approved text by code + details. Wording pending Merna.
-MESSAGE_IMAGE_FILE = "This image format isn't supported. Please upload your CV as a PDF, DOCX, PNG or JPG."
+# Approved by Merna (N9, 2026-12-22) for every unsupported type, images included. The UI still shows
+# its own approved text by code + details (D11); the Arabic is in docs/cv_analyzer/output_schema.md.
+MESSAGE_IMAGE_FILE = MESSAGES[UNSUPPORTED_FILE_TYPE]
 MESSAGE_SCANNED_PDF = ("This PDF looks like a scanned image, so we can't read its text. "
                        "Please export your CV as a text-based PDF from Word or Google Docs and upload it again.")
 # Proposal for the API contract (Nada, 2026-12-16): which errors come back at upload time as an HTTP

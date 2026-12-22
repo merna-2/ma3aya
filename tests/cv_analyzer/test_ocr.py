@@ -114,3 +114,11 @@ def test_scanned_pdf_reports_quality(scanned_pdf):
 def test_text_files_have_no_ocr_fields(text_pdf):
     result = extract_text(text_pdf, "cv.pdf")
     assert result.ocr_quality is None and result.ocr_uncertain_words == []
+
+
+@pytest.mark.parametrize("name", ["cv.heic", "cv.txt", "cv.doc"])
+def test_unsupported_type_message_is_the_approved_one(text_pdf, name):
+    with pytest.raises(CVProcessingError) as info:
+        extract_text(text_pdf, name)
+    assert info.value.message == ("This file type isn't supported. "
+                                  "Please upload your CV as a PDF, DOCX, PNG or JPG.")   # N9 (Merna)
