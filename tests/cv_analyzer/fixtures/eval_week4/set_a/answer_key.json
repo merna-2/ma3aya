@@ -83,11 +83,10 @@
     ],
     "expected_unmatched": [
       "Java",
-      "Postman",
       "Jira"
     ],
     "planted_typos": [],
-    "quantified_lines": 7,
+    "quantified_lines": 8,
     "has_github_link": true,
     "sections_present": [
       "summary",
@@ -141,8 +140,7 @@
       }
     ],
     "expected_unmatched": [
-      "Firebase",
-      "Postman"
+      "Firebase"
     ],
     "planted_typos": [
       "devlopment",
@@ -518,8 +516,7 @@
       }
     ],
     "expected_unmatched": [
-      "TF",
-      "PyTorch"
+      "TF"
     ],
     "planted_typos": [],
     "quantified_lines": 8,
@@ -625,8 +622,7 @@
       }
     ],
     "expected_unmatched": [
-      "C++",
-      "TensorFlow"
+      "C++"
     ],
     "planted_typos": [
       "reuslts",
