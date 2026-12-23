@@ -25,7 +25,7 @@
 | أداة الـ demand (D-C9، D-C13) | `scripts/readiness/compute_demand.py` |
 | 5 طلاب demo | `scripts/readiness/demo_profiles.py` → `docs/readiness/demo_profiles.md` |
 | تجربة الـ RF (offline) | `ml_experiment/` (السكريبت، والـ Colab notebook، والتقرير) |
-| الـ spec والقرارات | `docs/readiness/readiness_spec.md`، `docs/readiness/DECISIONS_AND_BLOCKERS.md` |
+| الـ spec والقرارات | `docs/readiness/readiness_spec.md`، `docs/readiness/DECISIONS_AND_BLOCKERS.md`، والتعديلات على الـ master spec في `docs/master_spec_amendments.md` |
 | تسليم الفرونت (mock + OpenAPI + Postman) | `docs/readiness/README.md` |
 
 ## 2. التشغيل
