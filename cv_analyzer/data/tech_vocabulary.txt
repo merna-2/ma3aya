@@ -80,3 +80,5 @@ timestamps
 impactful
 cyber
 cybersecurity
+screenshot
+screenshots

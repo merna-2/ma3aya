@@ -45,6 +45,9 @@
 | F-01 | Quantified: ordinal مش ترتيب ("10th Annual Conference") كان بيتحسب. دلوقتي بيتحسب بس جنب كلمة ترتيب | v0.6 · 2026-12-16 | `scoring.py`: `_ORDINAL` و`_is_rank` |
 | F-02 | Spelling: اسم مكتوب small ومكتوب capital في مكان تاني في نفس الـ CV كان بيتحسب غلطة | v0.6 · 2026-12-16 | `scoring.py`: `misspelled_words` (`names`) |
 | F-03 | test الـ scanned PDF كان بيقع على Windows بسبب مسار font | v0.6 · 2026-12-16 | `tests/conftest.py`: `_font` |
+| F-04 | `GitHub: github.com/x` في الـ header كان بيطلّع `git`. الكلمة اللي قبل link على طول بقت اسم للـ link مش مهارة (`eval_week4.md`) | eval week 4 · 2026-12-23 | `analyzer.py`: `_LINK_LABEL` |
+| F-05 | "screenshots" كانت بتتحسب غلطة إملائية | eval week 4 · 2026-12-23 | `data/tech_vocabulary.txt` |
+| F-06 | صفحة template فاضية في PDF نصي كانت بتخلي الـ CV كله `ocr_low_quality`. الصفحة اللي الـ OCR يلاقي فيها أقل من 5 كلمات بتعتبر فاضية. ⚠️ ثابت جديد مؤقت `OCR_BLANK_PAGE_MAX_WORDS = 5`، **محتاج موافقة Merna (M10)** | eval week 4 · 2026-12-23 | `config.py` · `extraction.py`: `_extract_pdf` |
 
 ## ⏸️ متأجل
 

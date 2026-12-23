@@ -208,3 +208,10 @@ def test_score_on_sample_cs_cvs():
     values = {p.stem: score_cv(p.read_text(encoding="utf-8")).value for p in sorted(folder.glob("*.txt"))}
     assert all(v >= 90 for v in values.values()), values   # ATS-style CVs: GitHub, numbers, all sections
     assert values["05_devops_cloud"] == 90                  # only 2 quantified lines
+
+
+def test_screenshots_is_not_a_typo():          # false typo in eval week 4 (set A, CV-01)
+    from cv_analyzer.sections import split_sections
+    from cv_analyzer.scoring import misspelled_words
+    sections = split_sections("Projects\n- Attached screenshots and a screenshot of each bug report.\n")
+    assert misspelled_words(sections) == []

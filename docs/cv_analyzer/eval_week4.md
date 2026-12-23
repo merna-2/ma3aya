@@ -1,0 +1,126 @@
+# تقييم الأسبوع 4 — CV Analyzer
+
+> ⚠️ **العينة synthetic:** كل الـ CVs دي اتعملت للتقييم، والبيانات كلها وهمية (`@example.com`، `+20 100 000 00xx`).
+> الأرقام دي بتقيس الـ analyzer على CVs مكتوبة بعناية، ومش بتقول قد إيه هيشتغل كويس على CVs الطلبة الحقيقية.
+> مفيش CV حقيقي اترفع على GitHub.
+
+- **التشغيل:** `python scripts/evaluate_week4.py --details` (ومعاه `--json out.json` لو عايز نتيجة للمقارنة).
+- **الملفات:** `tests/cv_analyzer/fixtures/eval_week4/`
+  - `set_a/`: 20 CV (8 PDF و12 DOCX) و`answer_key.json`.
+  - `set_b/`: 11 CV (4 PDF و7 DOCX) و`answer_key.json`. الـ key فيه 20 CV، بس الملفات من CV-11 لـ CV-19 ماوصلتش، فالسكريبت بيتخطاهم ويقول ده.
+- **النسخة:** `cv-0.3` و`cv-score-0.3-draft`، وtaxonomy v4.
+
+## 1. النتيجة
+
+**الأرقام الخام** هي المقارنة المباشرة مع الـ key. أما **الأرقام بعد المراجعة**، فاتحسبت بعد ما كل اختلاف اتقرا في نص الـ CV نفسه، واتحدد مين الغلطان: الـ analyzer ولا الـ key.
+
+| المقياس | Set A خام | Set A بعد المراجعة | Set B خام | Set B بعد المراجعة |
+|---|---|---|---|---|
+| النتيجة (analyzed أو `CV_NOT_ENGLISH`) | 20/20 | 20/20 | 11/11 | 11/11 |
+| Skill precision | 1.000 | 1.000 | 0.949 ← **0.987** بعد الإصلاح | 0.987 |
+| Skill recall | 0.936 | 0.936 | 0.987 | 0.987 |
+| Level accuracy | 0.973 | 0.986 | 0.851 | 0.932 |
+| Expected unmatched recall | 0.783 | 0.947 | 0.455 | 1.000 |
+| Planted typos | 9/9 | 9/9 | — | — |
+| False typos | 1 ← **0** بعد الإصلاح | 0 | 0 | 0 |
+| `quantified_lines` بالظبط | 18/19 | 19/19 | 7/10 | 10/10 |
+| GitHub link | 19/19 | 19/19 | 10/10 | 10/10 |
+| Sections | مفيش حاجة فاتت | — | مفيش حاجة فاتت | — |
+
+**الخلاصة:**
+- الـ precision عالية.
+- كل الـ skills اللي فاتت سببها taxonomy ناقصها aliases، أو كلمات `list_only` اتكتبت جوه جملة. ده مش محتاج تغيير في الكود، ومحتاج Aya (القسم 4).
+- الـ key نفسه فيه أخطاء كتير، خصوصًا في set B.
+
+## 2. اللي اتصلّح في الـ analyzer (قواعد عامة، وكل واحدة ليها test)
+
+| ID | المشكلة | الإصلاح | الأثر |
+|---|---|---|---|
+| F-04 | `GitHub: github.com/x` في الـ header كان بيطلّع مهارة `git`، لأن الـ URL كان بيتشال وكلمة "GitHub" بتفضل | الكلمة اللي قبل link على طول (GitHub وGitLab وLinkedIn وKaggle وPortfolio وWebsite) بقت اسم للـ link، ومش مهارة. وكلمة "GitHub" في جملة أو في قايمة Skills لسه بتتحسب | 3 FP راحوا في set B (CV-04 وCV-05 وCV-09) |
+| F-05 | "screenshots" كانت بتتحسب غلطة إملائية | اتضافت `screenshot` و`screenshots` لـ `tech_vocabulary.txt` | false typo راح في set A (CV-01) |
+| F-06 | **CV نصي معمول من template صفحته الأخيرة أشكال بس** (set B CV-08). الـ OCR على الصفحة دي لقى كلمة واحدة "noise" بثقة 35، فالـ uncertain share بقى 100%، والـ CV كله بقى `ocr_low_quality` وخسر الـ score | الصفحة اللي الـ OCR يلاقي فيها **أقل من 5 كلمات** (`OCR_BLANK_PAGE_MAX_WORDS`) تعتبر فاضية، والـ OCR بتاعها بيتشال. الصفحة لسه بتتسجل في `ocr_pages` | الـ CV بقى بياخد score (50) بدل ما يبقى من غير score. **⚠️ ثابت جديد مؤقت ومحتاج موافقة Merna (M10)** |
+
+**الـ tests:**
+- قبل الإصلاحات: 372.
+- بعدها: 380 passed (Tesseract 5.3.4 local).
+- `evaluate_skills.py` على الـ 8 CVs القديمة ماتغيرش: precision 1.000 وrecall 0.979.
+
+## 3. أخطاء في الـ answer key (الـ analyzer صح)
+
+ابعتيها لصاحب الـ key عشان يصلّحه، أو نسيبها متوثقة هنا.
+
+### الـ `expected_unmatched` فيه كلمات هي أصلًا aliases في الـ taxonomy
+
+| الكلمة | بتتحسب كـ | الـ CVs |
+|---|---|---|
+| Postman | `rest_api` | A: 01 و02 · B: 02 و04 |
+| PyTorch وTensorFlow | `deep_learning` | A: 09 و11 |
+| PostgreSQL | `sql` | B: 01 و04 |
+| SQLAlchemy | `orm` | B: 04 |
+| Docker Compose | `docker` | B: 02 |
+
+### Level 2 من غير ما اسم المهارة يتذكر في Projects أو Experience
+
+القاعدة D1 هي: level 2 لما المهارة **نفسها** تتذكر في Projects أو Experience. الـ key استنتجها في الحالات دي:
+
+| الـ CV | الـ level المتوقع في الـ key | السبب |
+|---|---|---|
+| B-02 | `javascript` = 2 | من "Node.js" |
+| B-07 | `javascript` و`typescript` = 2 | المشروع فيه "React.js" بس |
+| B-08 | `react` = 2 | المشروع "HTML, CSS, and JavaScript" |
+| B-09 | `python` = 2 | المشروع فيه "Pandas"، و"Python" جاية في اسم course |
+| B-10 | `python` = 2 | Python في قايمة Skills بس |
+
+### `quantified_lines`
+
+| الـ CV | الـ key | الـ analyzer | السبب |
+|---|---|---|---|
+| B-04 | 4 | 3 | الـ CV فيه 3 سطور بس فيها أرقام |
+| B-06 | 3 | 2 | الـ CV فيه سطرين بس |
+| B-09 | 2 | 3 | "Identified 3 high-performing product categories" فيها رقم |
+| A-01 | 7 | 8 | الـ 8 سطور كلهم فيهم أرقام، ومش واضح الـ key شال أنهي سطر |
+
+### Level من عنوان الوظيفة (مختلف عليه)
+
+- **A-14:** `mobile_fundamentals` جه من "App Development Intern" في Experience.
+- **A-09:** `ml_fundamentals` جه من Experience.
+
+الـ analyzer بيعتبر عنوان الوظيفة استخدام (level 2)، والـ key بيقول 1. مااتغيرش حاجة، لأن ده قرار في D1 مش bug.
+
+## 4. اللي فات الـ analyzer، ومحتاج Aya (taxonomy)
+
+| الجملة في الـ CV | المهارة المتوقعة | الاقتراح |
+|---|---|---|
+| "responsive layouts" (A-05، B-06)، "responsive styling" (B-08)، "made every page responsive" (A-06) | `responsive_design` | aliases: `responsive layout(s)` و`responsive styling` |
+| "offline support using a local SQL database" (A-13) | `local_storage_offline` | `offline support` |
+| "Python scripts for automation" (A-17، A-19) | `scripting_automation` | `python scripts` و`automation scripts` |
+| "shell scripting tasks for automation" (A-16) | `scripting_automation` | `shell scripting` حاليًا alias لـ `linux_cli` بس. محتاجين قرار: يبقى للاتنين؟ |
+| "frontend tests" (B-07) | `frontend_testing` | `frontend tests` |
+| "Cleaned and preprocessed a dataset" (B-09) | `data_cleaning` | `data preprocessing` موجودة؛ ممكن `preprocessed`/`cleaned data` |
+| "Evaluated models using accuracy, precision…" (B-09) | `ml_fundamentals` | `model evaluation` موجودة؛ ممكن `evaluated models` |
+| "Statistics and Probability for Data Work" (A-09) | `statistics` | `probability and statistics` موجودة، بس الترتيب العكسي لأ |
+| "Designed PostgreSQL tables" (B-01) | `db_design` | صعب كـ alias. نسيبه |
+
+**تمن `list_only` (D24):** الكلمات دي جت جوه جمل، فمااتحسبتش. والـ key كان متوقعها:
+- `statistics`: A-09 وA-10
+- `navigation`: A-14
+- `monitoring`: A-17
+- `node` و`express`: A-02، الـ level نزل لـ 1
+- `ts`: A-05، الـ level نزل لـ 1
+
+ده التمن المقصود عشان نتجنب FP. ولو Aya عايزة تراجع واحدة منهم، دي الأمثلة.
+
+## 5. FP واحد فاضل
+
+**B-01:** "Created a command-line task tracker using Python" بتطلّع `linux_cli`، لأن "command-line" = "command line".
+- عمل برنامج CLI مش زي مهارة Linux CLI، بس الفرق ده محتاج فهم للمعنى.
+- هنسيبه limitation، ومحتاج رأي Aya: هل `command line` يبقى `list_only`؟
+
+## 6. `unmatched_terms` من الجمل
+
+**A-07:** "Jira" جاية في جملة في Experience، والـ key متوقعها في `unmatched`. الـ analyzer بيطلّع الكلمات اللي مش في الـ taxonomy **من قوايم الـ Skills بس**، لأن الجمل فيها كلمات كتير مش مهارات، وده بالقصد.
+
+## 7. الثوابت المؤقتة
+
+- **`OCR_MIN_CONFIDENCE = 85` و`OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE = 0.30`:** العينة دي مافيهاش CVs متصورة أو scanned، غير صفحة الـ template في B-08. يعني مفيش دليل جديد، **ومش بقترح تغيير**. والتأكيد محتاج صور CVs حقيقية (E4 لسه مفتوح).
+- **`OCR_BLANK_PAGE_MAX_WORDS = 5`:** جديد (F-06) ومحتاج موافقة Merna (M10).

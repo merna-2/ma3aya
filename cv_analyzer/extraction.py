@@ -30,7 +30,7 @@ from pdfplumber.utils.exceptions import PdfminerException
 
 from cv_analyzer import errors
 from cv_analyzer.config import (DEFAULT_CONFIG, IMAGE_FILE_EXTENSIONS, OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE,
-                                OCR_MIN_CONFIDENCE, SUPPORTED_EXTENSIONS, ExtractionConfig)
+                                OCR_BLANK_PAGE_MAX_WORDS, OCR_MIN_CONFIDENCE, SUPPORTED_EXTENSIONS, ExtractionConfig)
 
 EXTRACTOR_VERSION = "extract-0.3"
 
@@ -221,6 +221,8 @@ def _extract_pdf(data: bytes, config: ExtractionConfig):
                         warnings.append(WARN_OCR_PAGE_LIMIT)
                     else:
                         text, words = _ocr_page(page, config)
+                        if _letter_word_count(words) < OCR_BLANK_PAGE_MAX_WORDS:
+                            text, words = "", []          # blank or decorative page: OCR noise only
                         ocr_words += words
                         ocr_pages.append(number)
                         warnings.append(WARN_OCR_USED)
@@ -390,6 +392,10 @@ def _extract_image(data: bytes, config: ExtractionConfig) -> tuple[str, list[tup
     except Exception:
         raise errors.CVProcessingError(errors.FILE_CORRUPTED, {"reason": "unreadable_image"}) from None
     return _ocr_image(image, config)
+
+
+def _letter_word_count(words: list[tuple[str, float]]) -> int:
+    return sum(1 for token, _ in words if re.search(r"[A-Za-z]", token))
 
 
 def _ocr_quality(words: list[tuple[str, float]]) -> tuple[dict | None, list[str]]:

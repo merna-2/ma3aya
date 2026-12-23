@@ -122,3 +122,18 @@ def test_unsupported_type_message_is_the_approved_one(text_pdf, name):
         extract_text(text_pdf, name)
     assert info.value.message == ("This file type isn't supported. "
                                   "Please upload your CV as a PDF, DOCX, PNG or JPG.")   # N9 (Merna)
+
+
+@needs_tesseract
+def test_a_decorative_page_does_not_make_a_text_cv_low_quality(text_pdf_with_decorative_page):
+    # Eval week 4, set B CV-08: OCR on a template page found one noise word, and the whole CV
+    # lost its spelling score. A page with fewer than OCR_BLANK_PAGE_MAX_WORDS words is blank.
+    result = extract_text(text_pdf_with_decorative_page, "cv.pdf")
+    assert result.ocr_pages == [2]
+    assert result.ocr_quality is None and WARN_OCR_LOW_QUALITY not in result.warnings
+    analysis = analyze_file(text_pdf_with_decorative_page, "cv.pdf")
+    assert analysis.cv_score is not None and analysis.cv_score_error is None
+
+
+def test_blank_page_constant():
+    assert C.OCR_BLANK_PAGE_MAX_WORDS == 5

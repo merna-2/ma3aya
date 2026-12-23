@@ -80,6 +80,21 @@ def test_links_and_emails_are_not_skills(analysis):
     assert skills(analysis)["git"].found_in == ["skills"]      # not from github.com/... in the header
 
 
+@pytest.mark.parametrize("header", [
+    "GitHub: github.com/sara-dev", "GitHub - https://github.com/sara-dev", "Github | github.com/sara-dev",
+    "LinkedIn: linkedin.com/in/sara | GitHub: github.com/sara-dev",
+])
+def test_a_link_label_is_not_a_skill(header):
+    text = f"Sara Ali\n{header}\n\nSkills\nPython, SQL\n\nProjects\n- Built a REST API in Python.\n"
+    found = {s.skill_code for s in analyze_text(text).skills}
+    assert "git" not in found and {"python", "sql"} <= found
+
+
+def test_github_as_a_word_still_counts():
+    text = "Sara Ali\n\nSkills\nGit & GitHub\n\nProjects\n- Published the code on GitHub.\n"
+    assert "git" in {s.skill_code for s in analyze_text(text).skills}
+
+
 def test_ambiguous_word_in_a_sentence_is_ignored(analysis):
     assert "rest_api" in skills(analysis)
     assert "summary" not in skills(analysis)["rest_api"].found_in   # "took a rest" is not REST
