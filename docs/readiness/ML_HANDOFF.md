@@ -68,7 +68,7 @@ python ml_experiment/rf_experiment.py ml_experiment/data/college_student_placeme
 
 ## 6. الـ demand
 
-v9 من Ethar (2026-12-21): 117 إعلان. `required_skills` فيها مهارات الـ taxonomy (56) بس، والمهارات المقترحة (35) اتنقلت لـ `unmapped_skills` ولملف `proposed_skills_demand_v9.csv`. القاعدة (D-C14 المعدّل): العنوان اللي فيه Senior/Sr./Lead/Principal/Staff يبقى senior، وإلا سنين الخبرة، وإلا العنوان. بعد فلتر D-C13: devops_cloud 11، data_ai 7، backend 4، frontend 3، mobile 2، كلهم على الـ default (SUP-8). v10 (2026-12-22): `workable-182162F720` (Staff Platform Engineer) بقى senior، فالملف والأداة متطابقين (30 إعلان بعد الفلتر).
+v9 من Ethar (2026-12-21): 117 إعلان. `required_skills` فيها مهارات الـ taxonomy (56) بس، والمهارات المقترحة (35) اتنقلت لـ `unmapped_skills` ولملف `proposed_skills_demand_v9.csv`. القاعدة (D-C14 المعدّل): العنوان اللي فيه Senior/Sr./Lead/Principal/Staff يبقى senior، وإلا سنين الخبرة، وإلا العنوان. بعد فلتر D-C13: devops_cloud 11، data_ai 7، backend 4، frontend 3، mobile 2، كلهم على الـ default (SUP-8). v10 (2026-12-22): `workable-182162F720` (Staff Platform Engineer) بقى senior، فالملف والأداة متطابقين (30 إعلان بعد الفلتر). v11 (2026-12-23): الـ matching اتعاد بالـ ignore phrases، فاتغيّر 7 إعلانات (اتشالت mobile_state_nav وnodejs_express وrest_api وgit اللي كانت جاية من عبارات زي "cloud provider"، واتضافت scripting_automation لإعلان واحد). الأعداد بعد الفلتر زي ما هي. والـ `list_only` بيتطبّق على كل عنصر في القايمة (D-C17).
 
 ## 7. المفتوح
 
