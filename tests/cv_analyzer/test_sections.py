@@ -1,6 +1,6 @@
 import pytest
 
-from cv_analyzer.sections import heading_name, split_sections
+from cv_analyzer.sections import fuzzy_heading, heading_name, split_sections
 
 
 @pytest.mark.parametrize("line, expected", [
@@ -44,3 +44,22 @@ def test_split_sections_keeps_header_and_merges_repeats():
     assert sections["header"].lines == ["Test Student", "Cairo | test@example.com"]
     assert sections["skills"].lines == ["Python, Git", "Docker"]
     assert list(sections) == ["header", "skills", "projects"]
+
+
+@pytest.mark.parametrize("line, expected, typos", [       # eval week 4 (E4): misspelled headings in capitals
+    ("EDUCTION", "education", ["eduction"]),
+    ("WORK HISTROY", "experience", ["histroy"]),
+    ("PROJCTS", "projects", ["projcts"]),
+    ("TECHNCAL SKILLS", "skills", ["techncal"]),
+    ("PROFESSIONAL SUMARY", "summary", ["sumary"]),
+    ("TRAINING & CERTIFCATIONS", "training", ["certifcations"]),
+])
+def test_misspelled_capital_headings(line, expected, typos):
+    assert heading_name(line) == expected
+    assert fuzzy_heading(line) == (expected, typos)
+
+
+@pytest.mark.parametrize("line", ["SARA AHMED HASSAN", "OMAR ALI", "Eduction", "Projcts", "SKILS IN PYTHON",
+                                  "AWS", "EDUCATION"])
+def test_fuzzy_heading_needs_capitals_and_a_real_typo(line):
+    assert fuzzy_heading(line) is None

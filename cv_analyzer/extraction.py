@@ -30,9 +30,9 @@ from pdfplumber.utils.exceptions import PdfminerException
 
 from cv_analyzer import errors
 from cv_analyzer.config import (DEFAULT_CONFIG, IMAGE_FILE_EXTENSIONS, OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE,
-                                OCR_MIN_CONFIDENCE, SUPPORTED_EXTENSIONS, ExtractionConfig)
+                                OCR_BLANK_PAGE_MAX_WORDS, OCR_LOW_QUALITY_MIN_WORDS, OCR_MIN_CONFIDENCE, SUPPORTED_EXTENSIONS, ExtractionConfig)
 
-EXTRACTOR_VERSION = "extract-0.3"
+EXTRACTOR_VERSION = "extract-0.5"
 
 PDF_MAGIC = b"%PDF-"
 ZIP_MAGIC = b"PK\x03\x04"
@@ -221,6 +221,8 @@ def _extract_pdf(data: bytes, config: ExtractionConfig):
                         warnings.append(WARN_OCR_PAGE_LIMIT)
                     else:
                         text, words = _ocr_page(page, config)
+                        if _letter_word_count(words) < OCR_BLANK_PAGE_MAX_WORDS:
+                            text, words = "", []          # blank or decorative page: OCR noise only
                         ocr_words += words
                         ocr_pages.append(number)
                         warnings.append(WARN_OCR_USED)
@@ -345,7 +347,9 @@ def _ocr_image(image, config: ExtractionConfig) -> tuple[str, list[tuple[str, fl
     """Text and (word, confidence) pairs from Tesseract's TSV output, in one run.
     Lines keep their breaks (section detection needs them); blocks are split by a blank line."""
     buf = io.BytesIO()
-    image.convert("RGB").save(buf, format="PNG")
+    # Grayscale before Tesseract: coloured headings and white-on-blue banners were dropped when the
+    # page went in as RGB (eval week 4, E4: a phone photo lost all its headings and contact line).
+    image.convert("L").save(buf, format="PNG")
     try:
         result = subprocess.run(
             ["tesseract", "stdin", "stdout", "-l", "eng", "tsv"],
@@ -392,6 +396,10 @@ def _extract_image(data: bytes, config: ExtractionConfig) -> tuple[str, list[tup
     return _ocr_image(image, config)
 
 
+def _letter_word_count(words: list[tuple[str, float]]) -> int:
+    return sum(1 for token, _ in words if re.search(r"[A-Za-z]", token))
+
+
 def _ocr_quality(words: list[tuple[str, float]]) -> tuple[dict | None, list[str]]:
     """Confidence summary of the OCR words (D21) and the words that are only uncertain (D20)."""
     best: dict[str, float] = {}
@@ -411,7 +419,8 @@ def _ocr_quality(words: list[tuple[str, float]]) -> tuple[dict | None, list[str]
         "words": len(confidences),
         "mean_confidence": round(sum(confidences) / len(confidences), 1),
         "uncertain_share": round(uncertain_share, 3),
-        "low_quality": uncertain_share > OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE,
+        "low_quality": (uncertain_share > OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE
+                        or len(confidences) < OCR_LOW_QUALITY_MIN_WORDS),
     }
     return quality, sorted(w for w, c in best.items() if c < OCR_MIN_CONFIDENCE)
 

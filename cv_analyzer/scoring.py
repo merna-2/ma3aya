@@ -13,15 +13,16 @@ Whether such an analysis counts as FAILED (D2) or DONE/partial (RC3-a) is decide
 from __future__ import annotations
 
 import re
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from cv_analyzer.sections import HEADER, Section, split_sections
+from cv_analyzer.sections import HEADER, Section, fuzzy_heading, split_sections
 from cv_analyzer.taxonomy import Taxonomy
 
-SCORING_VERSION = "cv-score-0.3-draft"
+SCORING_VERSION = "cv-score-0.5-draft"
 
 WEIGHTS = {  # master spec §4.1 — fixed
     "github_link": 20,
@@ -44,8 +45,17 @@ SECTION_ITEMS = ("contact", "summary", "education", "skills", "experience_or_pro
 REASON_OCR_LOW_QUALITY = "ocr_low_quality"
 
 _DATA = Path(__file__).parent / "data"
-_GITHUB = re.compile(r"(?:https?://)?(?:www\.)?github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))(?:/[\w.-]+)?", re.I)
-_GITHUB_RESERVED = {"features", "about", "pricing", "login", "join", "topics", "explore", "settings", "orgs"}
+# R1 (Merna, 2026-12-23): a public code profile on GitHub, GitLab or Bitbucket counts.
+# The criterion keeps its contract name `github_link`.
+_CODE_PROFILE = re.compile(
+    r"(?:https?://)?(?:www\.)?(github\.com|gitlab\.com|bitbucket\.org)/([A-Za-z0-9](?:[A-Za-z0-9_.-]{0,38}))(?:/[\w.-]+)?",
+    re.I)
+_CODE_HOST_RESERVED = {
+    "github.com": {"features", "about", "pricing", "login", "join", "topics", "explore", "settings", "orgs",
+                   "marketplace", "enterprise", "sponsors"},
+    "gitlab.com": {"explore", "users", "help", "dashboard", "-", "projects", "groups", "search", "admin"},
+    "bitbucket.org": {"product", "account", "dashboard", "site", "repo", "workspace"},
+}
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PHONE = re.compile(r"(?:\+?\d[\d\s().-]{7,}\d)")
 _URLISH = re.compile(r"\S+@\S+|(?:https?://|www\.)\S+|\b[\w.-]+\.(?:com|io|dev|net|org|co|ai)(?![A-Za-z])(?:/\S*)?"
@@ -63,6 +73,11 @@ _RANK_BEFORE = re.compile(r"\b(?:ranked|placed|finished|won|came|winning)\s*$", 
 _WORD = re.compile(r"[A-Za-z]+(?:'[a-z]+)?")
 _PREFIXES = {"multi", "non", "pre", "self", "cross", "inter", "semi", "anti", "sub", "post", "mid"}
 _TOKEN = re.compile(r"[A-Za-z]+(?:[-'][A-Za-z]+)*")
+# A word with an accented letter ("Française", "d'Égypte") is not English: drop it whole, so its
+# ASCII pieces ("aise", "gypte") are not read as typos (eval week 4, E4).
+_NON_ENGLISH_WORD = re.compile(r"[\w'’]*[\u00C0-\u024F][\w'’]*")
+HEADER_PROSE_MIN_WORDS = 8          # a header line this long is prose (a summary), not a name or contacts
+_BULLET_START = re.compile(r"^\s*(?:[-•*▪➢►●◦‣–]\s*)+")
 
 
 class CVScoreError(Exception):
@@ -148,12 +163,12 @@ def score_cv(text: str, links: list[str] | None = None, extraction_method: str =
     return CVScore(value=value, breakdown=breakdown, feedback=_feedback(breakdown))
 
 
-# ------------------------------------------------------------------ 1. GitHub link (20)
+# ------------------------------------------------------------------ 1. GitHub / GitLab / Bitbucket link (20)
 
 def _github(text: str, links: list[str]) -> CriterionResult:
     for candidate in [*links, text]:
-        for m in _GITHUB.finditer(candidate):
-            if m.group(1).lower() not in _GITHUB_RESERVED:
+        for m in _CODE_PROFILE.finditer(candidate):
+            if m.group(2).lower() not in _CODE_HOST_RESERVED[m.group(1).lower()]:
                 url = m.group(0)
                 return CriterionResult("github_link", WEIGHTS["github_link"], WEIGHTS["github_link"], {"url": url})
     return CriterionResult("github_link", 0, WEIGHTS["github_link"], {"url": None})
@@ -219,13 +234,57 @@ def misspelled_words(sections: list[Section], skip: Iterable[str] = ()) -> list[
     names = {t.lower() for s in sections for line in s.lines
              for t in _TOKEN.findall(_URLISH.sub(" ", line)) if not t.islower()}
 
+    # How often each capitalised word appears anywhere but as the first word of a bullet: a word
+    # that the CV also writes elsewhere ("Figma" in Skills) is a name, not a misspelled verb.
+    names_elsewhere: Counter[str] = Counter()
+    for section in sections:
+        for line in section.lines:
+            tokens = _TOKEN.findall(_NON_ENGLISH_WORD.sub(" ", _URLISH.sub(" ", line)))
+            first = 1 if _BULLET_START.match(line) else 0
+            names_elsewhere.update(t for t in tokens[first:] if not t.islower())
+
     typos: list[str] = []
     for section in sections:
-        if section.name in (HEADER, "contact"):
+        if section.heading:                           # "EDUCTION" was read as Education: its typo counts
+            fuzzy = fuzzy_heading(section.heading)
+            if fuzzy:
+                typos.extend(fuzzy[1])
+        if section.name == "contact":
             continue
-        for line in section.lines:
-            tokens = _TOKEN.findall(_URLISH.sub(" ", line))
+        lines = section.lines
+        if section.name == HEADER:                    # a summary with no heading sits in the header:
+            lines = [l for l in lines if len(_URLISH.sub(" ", l).split()) >= HEADER_PROSE_MIN_WORDS
+                     and not re.search(r"[\d|@]", l)]           # contact lines have numbers, "|" or "@"
+        previous = ""
+        carry = ""                                    # "manage-" at the end of a line + "ment" on the next
+        for line in lines:
+            clean = _NON_ENGLISH_WORD.sub(" ", _URLISH.sub(" ", line))
+            if _URLISH.search(previous) and previous.rstrip().endswith("/"):
+                clean = re.sub(r"^\s*\S+", " ", clean)     # rest of a link broken over two lines (E4)
+            if carry:
+                m = re.match(r"\s*([a-z]+)", clean)
+                if m:
+                    joined = carry + m.group(1)
+                    compound = known(carry) and known(m.group(1))    # "decision-" + "making"
+                    if not (known(joined) or compound) and joined not in skip and joined not in names:
+                        typos.append(joined)
+                    clean = clean[m.end():]
+                carry = ""
+            m = re.search(r"([A-Za-z]+)-\s*$", clean)
+            if m:
+                carry = m.group(1).lower()
+                clean = clean[:m.start()]
+            previous = line
+            tokens = _TOKEN.findall(clean)
+            starts_bullet = bool(_BULLET_START.match(line))
             for i, token in enumerate(tokens):
+                if (i == 0 and starts_bullet and len(token) >= 4 and token[0].isupper() and token[1:].islower()
+                        and token.lower() not in skip and not known(token.lower())
+                        and names_elsewhere[token] == 0
+                        and not (i + 1 < len(tokens) and tokens[i + 1][:1].isupper())   # "Benha University" (M11)
+                        and speller.correction(token.lower()) not in (None, token.lower())):
+                    typos.append(token.lower())       # "- Compleated training…": the first word of a bullet
+                    continue                          # is a verb more than a name (eval week 4, E4)
                 if not token.islower():
                     continue
                 parts = [p for p in token.split("-") if p]
@@ -280,10 +339,10 @@ def _completeness(text: str, by_name: dict[str, Section]) -> CriterionResult:
 # ------------------------------------------------------------------ feedback (fixed text)
 
 _FEEDBACK = {
-    "github_link": "Add a link to your GitHub profile so reviewers can see your code.",
+    "github_link": "Add a link to your GitHub, GitLab or Bitbucket profile so reviewers can see your code.",   # N10, Merna 2026-12-24
     "quantified_achievements": "Add numbers to your achievements — how many users, how much faster, "
                                "what percentage, how many features.",
-    "spelling": "Fix the spelling mistakes we found: {words}.",
+    "spelling": "Check these words — they may be misspelled: {words}",   # N3, Merna 2026-12-23
     "section_completeness": "Add the missing CV sections: {missing}.",
 }
 _SECTION_LABELS = {"contact": "contact details", "summary": "Summary", "education": "Education",

@@ -1,0 +1,1037 @@
+{
+  "CV-01": {
+    "track": "backend",
+    "study_year": "3rd year",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "python",
+        "level": 2
+      },
+      {
+        "skill_code": "sql",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 2
+      },
+      {
+        "skill_code": "fastapi",
+        "level": 2
+      },
+      {
+        "skill_code": "rest_api",
+        "level": 2
+      },
+      {
+        "skill_code": "auth_jwt",
+        "level": 2
+      },
+      {
+        "skill_code": "db_design",
+        "level": 2
+      },
+      {
+        "skill_code": "oop",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 1,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-02": {
+    "track": "backend",
+    "study_year": "4th year",
+    "layout": "two_column",
+    "expected_skills": [
+      {
+        "skill_code": "nodejs_express",
+        "level": 2
+      },
+      {
+        "skill_code": "javascript",
+        "level": 1
+      },
+      {
+        "skill_code": "mongodb_nosql",
+        "level": 2
+      },
+      {
+        "skill_code": "rest_api",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 2
+      },
+      {
+        "skill_code": "docker",
+        "level": 2
+      },
+      {
+        "skill_code": "auth_jwt",
+        "level": 2
+      }
+    ],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 3,
+    "has_github_link": false,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "experience",
+      "projects",
+      "certifications",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-03": {
+    "track": "backend",
+    "study_year": "2nd year",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "python",
+        "level": 2
+      },
+      {
+        "skill_code": "sql",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      },
+      {
+        "skill_code": "oop",
+        "level": 2
+      },
+      {
+        "skill_code": "dsa",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 0,
+    "has_github_link": false,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "activities",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-04": {
+    "track": "backend",
+    "study_year": "fresh graduate",
+    "layout": "two_column",
+    "expected_skills": [
+      {
+        "skill_code": "python",
+        "level": 2
+      },
+      {
+        "skill_code": "fastapi",
+        "level": 2
+      },
+      {
+        "skill_code": "sql",
+        "level": 2
+      },
+      {
+        "skill_code": "docker",
+        "level": 2
+      },
+      {
+        "skill_code": "redis_caching",
+        "level": 2
+      },
+      {
+        "skill_code": "linux_cli",
+        "level": 1
+      },
+      {
+        "skill_code": "unit_testing",
+        "level": 2
+      },
+      {
+        "skill_code": "orm",
+        "level": 2
+      },
+      {
+        "skill_code": "auth_jwt",
+        "level": 2
+      },
+      {
+        "skill_code": "rest_api",
+        "level": 2
+      }
+    ],
+    "expected_unmatched": [
+      "Java"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 3,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "experience",
+      "projects",
+      "certifications",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-05": {
+    "track": "frontend",
+    "study_year": "1st year",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "html_css",
+        "level": 2
+      },
+      {
+        "skill_code": "javascript",
+        "level": 2
+      }
+    ],
+    "expected_unmatched": [
+      "Figma"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 0,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-06": {
+    "track": "frontend",
+    "study_year": "3rd year",
+    "layout": "two_column",
+    "expected_skills": [
+      {
+        "skill_code": "html_css",
+        "level": 1
+      },
+      {
+        "skill_code": "javascript",
+        "level": 2
+      },
+      {
+        "skill_code": "react",
+        "level": 2
+      },
+      {
+        "skill_code": "typescript",
+        "level": 2
+      },
+      {
+        "skill_code": "css_frameworks",
+        "level": 1
+      },
+      {
+        "skill_code": "responsive_design",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      },
+      {
+        "skill_code": "state_management",
+        "level": 2
+      },
+      {
+        "skill_code": "rest_api",
+        "level": 2
+      },
+      {
+        "skill_code": "web_performance",
+        "level": 2
+      }
+    ],
+    "expected_unmatched": [
+      "Figma"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 2,
+    "has_github_link": false,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-07": {
+    "track": "frontend",
+    "study_year": "4th year",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "react",
+        "level": 2
+      },
+      {
+        "skill_code": "javascript",
+        "level": 1
+      },
+      {
+        "skill_code": "typescript",
+        "level": 1
+      },
+      {
+        "skill_code": "html_css",
+        "level": 1
+      },
+      {
+        "skill_code": "css_frameworks",
+        "level": 1
+      },
+      {
+        "skill_code": "state_management",
+        "level": 2
+      },
+      {
+        "skill_code": "frontend_testing",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      },
+      {
+        "skill_code": "rest_api",
+        "level": 2
+      }
+    ],
+    "expected_unmatched": [
+      "Jira"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 3,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "experience",
+      "projects",
+      "certifications",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-08": {
+    "track": "frontend",
+    "study_year": "2nd year",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "html_css",
+        "level": 2
+      },
+      {
+        "skill_code": "javascript",
+        "level": 2
+      },
+      {
+        "skill_code": "react",
+        "level": 1
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      },
+      {
+        "skill_code": "responsive_design",
+        "level": 2
+      }
+    ],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 0,
+    "has_github_link": false,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "activities"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-09": {
+    "track": "data_ai",
+    "study_year": "3rd year",
+    "layout": "two_column",
+    "expected_skills": [
+      {
+        "skill_code": "python",
+        "level": 1
+      },
+      {
+        "skill_code": "pandas_numpy",
+        "level": 2
+      },
+      {
+        "skill_code": "statistics",
+        "level": 1
+      },
+      {
+        "skill_code": "data_cleaning",
+        "level": 2
+      },
+      {
+        "skill_code": "data_viz",
+        "level": 2
+      },
+      {
+        "skill_code": "ml_fundamentals",
+        "level": 1
+      },
+      {
+        "skill_code": "scikit_learn",
+        "level": 2
+      },
+      {
+        "skill_code": "model_evaluation",
+        "level": 2
+      },
+      {
+        "skill_code": "sql",
+        "level": 1
+      },
+      {
+        "skill_code": "deep_learning",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 3,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-10": {
+    "track": "data_ai",
+    "study_year": "4th year",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "python",
+        "level": 1
+      },
+      {
+        "skill_code": "pandas_numpy",
+        "level": 1
+      },
+      {
+        "skill_code": "ml_fundamentals",
+        "level": 2
+      },
+      {
+        "skill_code": "deep_learning",
+        "level": 2
+      },
+      {
+        "skill_code": "nlp_basics",
+        "level": 2
+      },
+      {
+        "skill_code": "scikit_learn",
+        "level": 1
+      },
+      {
+        "skill_code": "statistics",
+        "level": 1
+      },
+      {
+        "skill_code": "sql",
+        "level": 1
+      },
+      {
+        "skill_code": "model_evaluation",
+        "level": 2
+      }
+    ],
+    "expected_unmatched": [
+      "C++"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 3,
+    "has_github_link": false,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "experience",
+      "projects",
+      "certifications",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-11": {
+    "track": "data_ai",
+    "study_year": "fresh graduate",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "python",
+        "level": 2
+      },
+      {
+        "skill_code": "pandas_numpy",
+        "level": 2
+      },
+      {
+        "skill_code": "data_cleaning",
+        "level": 2
+      },
+      {
+        "skill_code": "statistics",
+        "level": 1
+      },
+      {
+        "skill_code": "feature_engineering",
+        "level": 2
+      },
+      {
+        "skill_code": "ml_fundamentals",
+        "level": 2
+      },
+      {
+        "skill_code": "scikit_learn",
+        "level": 2
+      },
+      {
+        "skill_code": "model_evaluation",
+        "level": 2
+      },
+      {
+        "skill_code": "data_viz",
+        "level": 2
+      },
+      {
+        "skill_code": "sql",
+        "level": 1
+      },
+      {
+        "skill_code": "dashboards_bi",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 2,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-12": {
+    "track": "data_ai",
+    "study_year": "2nd year",
+    "layout": "two_column",
+    "expected_skills": [
+      {
+        "skill_code": "python",
+        "level": 2
+      },
+      {
+        "skill_code": "statistics",
+        "level": 1
+      },
+      {
+        "skill_code": "pandas_numpy",
+        "level": 2
+      },
+      {
+        "skill_code": "data_viz",
+        "level": 2
+      },
+      {
+        "skill_code": "ml_fundamentals",
+        "level": 1
+      },
+      {
+        "skill_code": "sql",
+        "level": 1
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      },
+      {
+        "skill_code": "data_cleaning",
+        "level": 2
+      }
+    ],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 0,
+    "has_github_link": false,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "activities",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-13": {
+    "track": "mobile",
+    "study_year": "3rd year",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "flutter_dart",
+        "level": 2
+      },
+      {
+        "skill_code": "mobile_fundamentals",
+        "level": 1
+      },
+      {
+        "skill_code": "mobile_ui_guidelines",
+        "level": 1
+      },
+      {
+        "skill_code": "mobile_state_nav",
+        "level": 2
+      },
+      {
+        "skill_code": "local_storage_offline",
+        "level": 2
+      },
+      {
+        "skill_code": "rest_api",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [
+      "Firebase",
+      "Figma"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 2,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-14": {
+    "track": "mobile",
+    "study_year": "4th year",
+    "layout": "two_column",
+    "expected_skills": [
+      {
+        "skill_code": "android_kotlin",
+        "level": 2
+      },
+      {
+        "skill_code": "mobile_fundamentals",
+        "level": 1
+      },
+      {
+        "skill_code": "mobile_ui_guidelines",
+        "level": 1
+      },
+      {
+        "skill_code": "mobile_state_nav",
+        "level": 2
+      },
+      {
+        "skill_code": "local_storage_offline",
+        "level": 2
+      },
+      {
+        "skill_code": "push_notifications",
+        "level": 2
+      },
+      {
+        "skill_code": "app_release",
+        "level": 1
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [
+      "Java",
+      "Firebase"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 3,
+    "has_github_link": false,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "experience",
+      "projects",
+      "certifications",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-15": {
+    "track": "mobile",
+    "study_year": "fresh graduate",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "javascript",
+        "level": 1
+      },
+      {
+        "skill_code": "typescript",
+        "level": 1
+      },
+      {
+        "skill_code": "react_native",
+        "level": 2
+      },
+      {
+        "skill_code": "mobile_fundamentals",
+        "level": 1
+      },
+      {
+        "skill_code": "mobile_ui_guidelines",
+        "level": 1
+      },
+      {
+        "skill_code": "mobile_state_nav",
+        "level": 2
+      },
+      {
+        "skill_code": "push_notifications",
+        "level": 2
+      },
+      {
+        "skill_code": "rest_api",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [
+      "Firebase"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 1,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "training",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-16": {
+    "track": "devops_cloud",
+    "study_year": "3rd year",
+    "layout": "two_column",
+    "expected_skills": [
+      {
+        "skill_code": "linux_cli",
+        "level": 1
+      },
+      {
+        "skill_code": "docker",
+        "level": 2
+      },
+      {
+        "skill_code": "ci_cd",
+        "level": 2
+      },
+      {
+        "skill_code": "cloud_basics",
+        "level": 2
+      },
+      {
+        "skill_code": "kubernetes",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 2
+      },
+      {
+        "skill_code": "scripting_automation",
+        "level": 2
+      },
+      {
+        "skill_code": "monitoring_logging",
+        "level": 2
+      },
+      {
+        "skill_code": "iac_terraform",
+        "level": 2
+      },
+      {
+        "skill_code": "networking_basics",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 0,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-17": {
+    "track": "devops_cloud",
+    "study_year": "4th year",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "cloud_basics",
+        "level": 2
+      },
+      {
+        "skill_code": "linux_cli",
+        "level": 1
+      },
+      {
+        "skill_code": "networking_basics",
+        "level": 1
+      },
+      {
+        "skill_code": "docker",
+        "level": 2
+      },
+      {
+        "skill_code": "ci_cd",
+        "level": 2
+      },
+      {
+        "skill_code": "kubernetes",
+        "level": 2
+      },
+      {
+        "skill_code": "iac_terraform",
+        "level": 1
+      },
+      {
+        "skill_code": "cloud_security_iam",
+        "level": 1
+      },
+      {
+        "skill_code": "monitoring_logging",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [
+      "Jira"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 4,
+    "has_github_link": false,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "experience",
+      "projects",
+      "certifications",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-18": {
+    "track": "devops_cloud",
+    "study_year": "2nd year",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "linux_cli",
+        "level": 2
+      },
+      {
+        "skill_code": "networking_basics",
+        "level": 1
+      },
+      {
+        "skill_code": "python",
+        "level": 2
+      },
+      {
+        "skill_code": "scripting_automation",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      },
+      {
+        "skill_code": "cloud_basics",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 0,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "activities",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-19": {
+    "track": "cybersecurity",
+    "study_year": "4th year",
+    "layout": "two_column",
+    "expected_skills": [
+      {
+        "skill_code": "networking_basics",
+        "level": 2
+      },
+      {
+        "skill_code": "linux_cli",
+        "level": 1
+      },
+      {
+        "skill_code": "python",
+        "level": 1
+      },
+      {
+        "skill_code": "web_security_basics",
+        "level": 2
+      },
+      {
+        "skill_code": "http_web",
+        "level": 2
+      },
+      {
+        "skill_code": "sql",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [
+      "C++",
+      "Postman"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 2,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "training",
+      "projects",
+      "certifications",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-20": {
+    "track": "dotnet_fullstack",
+    "study_year": "fresh graduate",
+    "layout": "one_column",
+    "expected_skills": [],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 0,
+    "has_github_link": false,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses"
+    ],
+    "expected_result": "rejected_not_english"
+  }
+}

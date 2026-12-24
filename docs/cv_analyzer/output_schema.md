@@ -52,7 +52,7 @@
     "analyzer_version": "cv-0.2",
 
     "file": {"filename": "cv.pdf", "file_type": "pdf", "size_bytes": 183421, "page_count": 2},
-    "extraction": {"method": "text", "ocr_pages": [], "warnings": [], "ocr_quality": null, "extractor_version": "extract-0.3"},
+    "extraction": {"method": "text", "ocr_pages": [], "warnings": [], "ocr_quality": null, "extractor_version": "extract-0.5"},
     "links": ["https://github.com/example", "https://linkedin.com/in/example"],
 
     "sections_found": ["summary", "education", "experience", "projects", "skills"],
@@ -147,7 +147,7 @@
 | `FILE_CORRUPTED` | 422 | المحتوى مش مطابق للامتداد، أو الملف بايظ | `reason` (للصور: `not_an_image` · `unreadable_image`) |
 | `FILE_PASSWORD_PROTECTED` | 422 | الملف عليه password | — |
 | `NO_TEXT_FOUND` | 422 | مفيش نص كفاية | `reason`: `too_little_text` · `ocr_found_no_text` (الـ OCR اشتغل ومالقاش نص) · `scanned_pdf` و`ocr_unavailable` (لو الـ OCR مقفول أو Tesseract مش متسطب) |
-| `CV_NOT_ENGLISH` | 422 | CV مش بالإنجليزي (master §4.1). صياغة السبب الوحيدة المعتمدة دلوقتي: "it isn't written in English" | `arabic_letter_ratio` |
+| `CV_NOT_ENGLISH` | 422 | CV مش بالإنجليزي (master §4.1). الصياغة المعتمدة للسبب في الجدول تحت (N2) | `arabic_letter_ratio` |
 
 ### الواجهة (Nada، D25 — DL-056 وDL-057)
 
@@ -165,3 +165,29 @@
 الإنجليزي ده هو كمان الـ `message` اللي بيرجع من الـ API. والعربي بيتعرض من الواجهة (D-20).
 
 ⚠️ **Merna:** باقي الأسباب محتاجة صياغة قصيرة معتمدة قبل ما تظهر في الواجهة (Nada).
+
+### نصوص معتمدة (Merna، N2 وN3 وN7، 2026-12-23)
+
+**أسباب رفض الملف (N2)** بتتحط مكان [السبب] جوه templates الـ B-05 والـ B-06:
+
+| code / reason | English | العربي |
+|---|---|---|
+| `UNSUPPORTED_FILE_TYPE` | its file type isn't supported | نوع الملف غير مدعوم |
+| `FILE_EMPTY` | the file is empty | الملف فارغ |
+| `FILE_TOO_LARGE` | it's larger than {max_mb} MB | حجمه أكبر من {max_mb} ميجابايت |
+| `FILE_CORRUPTED` | the file is damaged or can't be opened | الملف تالف أو لا يمكن فتحه |
+| `FILE_PASSWORD_PROTECTED` | it's protected with a password | الملف محمي بكلمة مرور |
+| `NO_TEXT_FOUND` · `too_little_text` | it has too little text to analyze | يحتوي على نص قليل جدًا لا يكفي للتحليل |
+| `NO_TEXT_FOUND` · `ocr_found_no_text` | we couldn't find any text in it | لم نجد فيه أي نص |
+| `NO_TEXT_FOUND` · `scanned_pdf` / `ocr_unavailable` | it's a scanned image we can't read right now | الملف صورة ممسوحة لا يمكن قراءتها حاليًا |
+| `CV_NOT_ENGLISH` | it isn't written in English | غير مكتوب باللغة الإنجليزية |
+
+الـ templates بالعربي:
+- **B-05:** "لا يمكن استخدام هذا الملف: [السبب]. يُرجى اختيار ملف آخر."
+- **B-06:** "تعذّر تحليل هذه السيرة الذاتية: [السبب]. لم يُحفظ أي شيء."
+
+| code | English | العربي |
+|---|---|---|
+| `POSSIBLE_MISSPELLINGS` (N3) | Check these words — they may be misspelled: {words} | قد تحتوي هذه الكلمات على أخطاء إملائية: {words} |
+| `unmatched_terms` (N7) | Skills we don't assess yet: {terms} | مهارات لا نقيّمها حاليًا: {terms} |
+| `GITHUB_LINK_MISSING` (N10، 2026-12-24) | Add a link to your GitHub, GitLab or Bitbucket profile so reviewers can see your code. | إضافة رابط حسابك على GitHub أو GitLab أو Bitbucket تساعد مَن يراجع الـ CV على رؤية الكود الخاص بك. |

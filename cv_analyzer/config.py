@@ -14,13 +14,22 @@ SUPPORTED_EXTENSIONS = (".pdf", ".docx", ".png", ".jpg", ".jpeg")
 IMAGE_FILE_EXTENSIONS = (".png", ".jpg", ".jpeg")
 
 # ---- OCR word confidence (Tesseract gives every word a confidence from 0 to 100) -------------
-# PROVISIONAL until the week-4 evaluation (Merna, 2026-12-22, D20). Measured on 3 OCR CVs:
-# OCR misreads had confidence 50 and 75, the student's real typos 90 to 92.
-OCR_MIN_CONFIDENCE = 85
-# PROVISIONAL until the week-4 evaluation (D21). A file is "low quality" when more than this share
-# of its OCR words have confidence below OCR_MIN_CONFIDENCE. Measured: readable CVs 2%–14%,
-# blurred or heavily compressed copies 40%–100% (docs/cv_analyzer/ocr_eval.md).
+# All four numbers are FINAL FOR THIS RELEASE (Merna, M12/M13, 2026-12-24) and are to be re-checked
+# on a larger sample next term. Evidence: docs/cv_analyzer/ocr_eval.md §1, §4, §5.
+#
+# D20: an OCR word below this confidence is never counted as a typo. 80 (not the earlier 85): on 13
+# readable OCR files it caught 17 real typos instead of 15 with no extra false typo; 75 brings back
+# OCR misreads. Tesseract gives misspelled words lower confidence because they are not in its lexicon.
+OCR_MIN_CONFIDENCE = 80
+# D21: a file is "low quality" when more than this share of its OCR words have confidence below
+# OCR_MIN_CONFIDENCE. Readable CVs 1%–17%, bad copies 56%–100%.
 OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE = 0.30
+# F-06 / M10: a PDF page whose OCR finds fewer words than this is a blank or decorative page (a
+# template background, icons): its OCR output is dropped, so noise cannot mark a text CV low quality.
+OCR_BLANK_PAGE_MAX_WORDS = 5
+# F-14 / M13: an OCR'd CV with fewer words than this lost most of its text (small grey print in a
+# dark photo kept only the headings): it is low quality, not scored. Shortest readable real CV: 42.
+OCR_LOW_QUALITY_MIN_WORDS = 30
 
 
 @dataclass(frozen=True)

@@ -43,7 +43,10 @@ def test_complete_cv_scores_100():
     ("github.com/test-student", 20),
     ("https://www.github.com/Test-Student/repo", 20),
     ("GitHub: github.com/features", 0),      # a GitHub page, not a profile
-    ("gitlab.com/test-student", 0),          # spec says GitHub
+    ("gitlab.com/test-student", 20),         # R1: GitLab and Bitbucket count
+    ("https://bitbucket.org/test_student/app", 20),
+    ("gitlab.com/explore", 0),
+    ("bitbucket.org/product", 0),
     ("I use GitHub every day", 0),           # the word is not a link
 ])
 def test_github(text, points):
@@ -208,3 +211,67 @@ def test_score_on_sample_cs_cvs():
     values = {p.stem: score_cv(p.read_text(encoding="utf-8")).value for p in sorted(folder.glob("*.txt"))}
     assert all(v >= 90 for v in values.values()), values   # ATS-style CVs: GitHub, numbers, all sections
     assert values["05_devops_cloud"] == 90                  # only 2 quantified lines
+
+
+def test_screenshots_is_not_a_typo():          # false typo in eval week 4 (set A, CV-01)
+    from cv_analyzer.sections import split_sections
+    from cv_analyzer.scoring import misspelled_words
+    sections = split_sections("Projects\n- Attached screenshots and a screenshot of each bug report.\n")
+    assert misspelled_words(sections) == []
+
+
+def _typos(text):
+    from cv_analyzer.sections import split_sections
+    from cv_analyzer.scoring import misspelled_words
+    return misspelled_words(split_sections(text))
+
+
+def test_misspelled_heading_counts_as_a_typo():        # E4: "EDUCTION" is still read as Education
+    assert _typos("Ali\n\nEDUCTION\nB.Sc. Computer Science\n\nPROJECTS\n- Built an app.\n") == ["eduction"]
+
+
+def test_first_word_of_a_bullet_is_checked():          # E4: "- Compleated training…" (M11 approved)
+    text = "Ali\n\nEXPERIENCE\n- Compleated training in machine learning.\n- Recieved a certificate.\n"
+    assert _typos(text) == ["compleated", "recieved"]
+
+
+def test_a_name_at_the_start_of_a_bullet_is_not_a_typo():
+    text = ("Ali\n\nSKILLS\nPython, Zeplin\n\nPROJECTS\n- Zeplin handoff files for a mobile app.\n"
+            "- Benha University robotics club.\n- Built 3 dashboards.\n")
+    assert "zeplin" not in _typos(text)
+    assert "benha" not in _typos(text)                      # M11: next word capitalised -> a name
+
+
+def test_accented_words_are_not_split_into_typos():    # E4: "Université Française d'Égypte"
+    text = "Ali\n\nTRAINING\n- Completed a robotics course from Université Française d’Égypte.\n"
+    assert _typos(text) == []
+
+
+def test_the_rest_of_a_link_on_the_next_line_is_not_a_typo():     # E4
+    text = "Ali\n\nTRAINING\nPolymer clay course\nhttps://www.example.gov.eg/ar-eg/Pages/\nexample-initiative initiative\n"
+    assert _typos(text) == []
+
+
+def test_a_summary_with_no_heading_is_checked():       # E5: the summary sat in the header
+    text = ("Sara Ali\nsara@example.com | +20 100 000 0001\n"
+            "I am a computer science student who likes to unocver insights in data and build models.\n"
+            "\nSKILLS\nPython\n")
+    assert _typos(text) == ["unocver"]
+
+
+def test_a_contact_line_in_the_header_is_not_checked():
+    text = "Sara Ali\nEl shorouk city, Cairo % 01000000001 @ sara@example.com\n\nSKILLS\nPython\n"
+    assert _typos(text) == []
+
+
+def test_a_word_split_at_the_end_of_a_line():          # E5: "manage-" / "ment"
+    text = ("Ali\n\nSUMMARY\nStudent with experience in competitive programming and network manage-\n"
+            "ment and fast decision-\nmaking skills, and good orgnaiz-\nation.\n")
+    assert _typos(text) == ["orgnaization"]
+
+
+def test_github_feedback_text_n10():                   # Merna, 2026-12-24
+    from cv_analyzer.scoring import _FEEDBACK, _FEEDBACK_CODES
+    assert _FEEDBACK["github_link"] == ("Add a link to your GitHub, GitLab or Bitbucket profile "
+                                        "so reviewers can see your code.")
+    assert _FEEDBACK_CODES["github_link"] == "GITHUB_LINK_MISSING"

@@ -83,12 +83,37 @@ def _font(size: int):
 
 
 @pytest.fixture
+def text_pdf_with_decorative_page() -> bytes:
+    """A text CV made from a template whose last page holds only shapes and icons (eval week 4)."""
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=A4)
+    y = 800
+    for line in SAMPLE_LINES:
+        c.drawString(60, y, line)
+        y -= 18
+    c.showPage()
+    c.setFillColorRGB(0.9, 0.35, 0.2)
+    c.rect(0, 760, 300, 82, fill=1, stroke=0)
+    c.setFillColorRGB(0.35, 0.1, 0.3)
+    for i in range(4):
+        c.roundRect(0, 420 - i * 40, 200, 28, 12, fill=1, stroke=0)
+        c.circle(185, 434 - i * 40, 8, fill=0, stroke=1)
+    c.rect(200, 0, 395, 60, fill=1, stroke=0)
+    c.showPage()
+    c.save()
+    return buf.getvalue()
+
+
+@pytest.fixture
 def scanned_pdf() -> bytes:
     """A PDF that contains only an image of text, like a scanned CV."""
     font = _font(40)
     img = Image.new("RGB", (1654, 1100), "white")
     draw = ImageDraw.Draw(img)
-    for i, line in enumerate(["EDUCATION", "Computer Science student", "SKILLS", "Python Docker Git"]):
+    lines = ["EDUCATION", "Computer Science student at Benha University", "SKILLS", "Python Docker Git",
+             "PROJECTS", "Built a REST API with FastAPI and PostgreSQL", "Wrote unit tests for the payment service",
+             "EXPERIENCE", "Backend intern at a software company in Cairo", "Fixed bugs and reviewed pull requests"]
+    for i, line in enumerate(lines):
         draw.text((80, 80 + i * 90), line, fill="black", font=font)
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=A4)

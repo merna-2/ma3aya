@@ -8,12 +8,12 @@
 | # | السؤال | ليه |
 |---|---|---|
 | N1 ✅ | اتحسم (Merna، 2026-12-16): `DONE` + `partial`. شوف D18 في `decisions.md` | — |
-| N2 ⏳ | صياغة قصيرة لأسباب رفض الملف اللي بتتحط جوه templates الـ B-05/B-06. المعتمد دلوقتي "it isn't written in English" بس | `docs/output_schema.md` §3 فيه القايمة |
-| N3 ⏳ | صياغة الـ Spelling feedback: Nada مقترحة "Check these words — they may be misspelled: {words}" بدل "Fix the spelling mistakes…"، لأن الـ checker ممكن يعلّم على أسامي صح | النص موجود كـ fallback بس، والواجهة بتعرض بالـ `code` |
-| N4 ⏳ | مفيش `queued`: الـ job يبدأ `PROCESSING` + `step = file_received`. موافقة؟ | Nada اقترحت كده عشان يطابق SEQ 2 |
+| N2 ✅ | صياغة قصيرة لأسباب رفض الملف اللي بتتحط جوه templates الـ B-05/B-06. المعتمد دلوقتي "it isn't written in English" بس | `docs/output_schema.md` §3 فيه القايمة → ✅ اتحسم (D29)، النصوص في `output_schema.md` |
+| N3 ✅ | صياغة الـ Spelling feedback: Nada مقترحة "Check these words — they may be misspelled: {words}" بدل "Fix the spelling mistakes…"، لأن الـ checker ممكن يعلّم على أسامي صح | النص موجود كـ fallback بس، والواجهة بتعرض بالـ `code` → ✅ اتحسم (D29) |
+| N4 ✅ | مفيش `queued`: الـ job يبدأ `PROCESSING` + `step = file_received`. موافقة؟ | Nada اقترحت كده عشان يطابق SEQ 2 → ✅ اتحسم (D29): من غير `queued` |
 | N5 ✅ | state الـ "OCR low-quality flag" (UC-51) **بقت بتظهر**: `extraction.ocr_quality.low_quality` + warning `OCR_LOW_QUALITY` + `cv_score_error.reason = "ocr_low_quality"` (D21) | — |
-| N6 ⏳ | مين اللي يكتب ويعتمد النصوص العربي في الـ catalogue (D-20)؟ | لحد ما يتحدد، ماحدش يترجم من عنده |
-| N7 ⏳ | نص "مهارات مش متقيّمة" اللي هيظهر جنب الـ `unmatched_terms` (اقتراح Aya) | محتاج موافقتك زي أي نص للطالب |
+| N6 ✅ | مين اللي يكتب ويعتمد النصوص العربي في الـ catalogue (D-20)؟ | لحد ما يتحدد، ماحدش يترجم من عنده → ✅ اتحسم (D29): Merna بتكتب العربي، وNada بتراجع |
+| N7 ✅ | نص "مهارات مش متقيّمة" اللي هيظهر جنب الـ `unmatched_terms` (اقتراح Aya) | محتاج موافقتك زي أي نص للطالب → ✅ اتحسم (D29) |
 
 ## 🔴 Mayada & Nour (Backend)
 
@@ -34,10 +34,10 @@
 
 | # | السؤال |
 |---|---|
-| R1 ⏳ | GitLab وBitbucket يتحسبوا في معيار الـ GitHub؟ (دلوقتي لأ، حسب نص الـ spec) |
-| R2 ⏳ | Quantified: 1 سطر = 10، و2 = 20، و3 أو أكتر = 30. مناسب؟ |
-| R3 ⏳ | **موافقة على `pyspellchecker`؟** لو اترفضت، معيار الإملاء محتاج طريقة تانية خالص |
-| R4 ⏳ | Section Completeness: الـ Summary يفضل إجباري؟ |
+| R1 ✅ | GitLab وBitbucket يتحسبوا في معيار الـ GitHub؟ (دلوقتي لأ، حسب نص الـ spec) → ✅ اتحسم (D27): GitLab وBitbucket بيتحسبوا |
+| R2 ✅ | Quantified: 1 سطر = 10، و2 = 20، و3 أو أكتر = 30. مناسب؟ → ✅ اتحسم (D28) |
+| R3 ✅ | **موافقة على `pyspellchecker`؟** لو اترفضت، معيار الإملاء محتاج طريقة تانية خالص → ✅ اتحسم (D28): `pyspellchecker==0.9.1` |
+| R4 ✅ | Section Completeness: الـ Summary يفضل إجباري؟ → ✅ اتحسم (D28): الـ Summary إجباري |
 
 ## 🟢 Aya
 
@@ -63,6 +63,14 @@ Q2 (D1) · M2 (D2) · P1 (D3) · P2 (D4) · A1 (D5) · A2–A6 (D6–D10) · F1 
 | S11 ✅ | Mayada & Nour | ✅ **اتأكد (Mayada & Nour، 2026-12-24):** الـ image بتتبني بـ `tesseract-ocr` و`tesseract-ocr-eng` (Tesseract 5.5.0، إنجليزي بس). جوه الـ container: `pytest tests/cv_analyzer` → 174 passed، 0 skipped، و`test_ocr.py` → 20 passed، 0 skipped. وموافقين على الـ merge |
 | N8 ✅ | Merna | تحديث master spec §4.1 بإن الـ CV ممكن يبقى PDF أو DOCX أو PNG أو JPG (D22). **Merna هتحدّثه بنفسها** (2026-12-22)، وهتعلّم SUP-5 done في الـ readiness spec بعد الـ merge |
 | N9 ✅ | Merna + Salma | النصوص **اتعتمدت (Merna، 2026-12-22)**: `ocr_low_quality` والأنواع المش مدعومة. الإنجليزي اتحط في الـ fallback، والإنجليزي والعربي الاتنين في `output_schema.md` عشان Salma |
-| E4 ⏳ | Nayera | تقييم الأسبوع 4: صور CVs حقيقية أكتر، منها صور موبايل، عشان نأكد الـ 85 والـ 0.30 |
-| A8 ⏳ | Aya | **(اختياري)** توفيق القايمتين: 22 كلمة كانت list-only في الكود ومش عندها: android، app development، app navigation، cnn، cron jobs، data modeling، data preparation، data science، feature extraction، feature selection، firewalls، local storage، material design، mobile apps، mobile ui، mobile ux، rnn، secure storage، transformers، viewmodel، visualization، web basics. دول بقوا بيتحسبوا جوه الجمل، والتقييم ماتأثرش، فده للمراجعة بس |
+| E4 ✅ | Nayera | تقييم الأسبوع 4: صور CVs حقيقية أكتر، منها صور موبايل، عشان نأكد الـ 85 والـ 0.30 → ✅ اتعمل 2026-12-24 على 18 ملف حقيقي، منهم 12 OCR (`ocr_eval.md` §4) |
+| A8 ✅ | Aya | **(اختياري)** توفيق القايمتين: 22 كلمة كانت list-only في الكود ومش عندها: android، app development، app navigation، cnn، cron jobs، data modeling، data preparation، data science، feature extraction، feature selection، firewalls، local storage، material design، mobile apps، mobile ui، mobile ux، rnn، secure storage، transformers، viewmodel، visualization، web basics. دول بقوا بيتحسبوا جوه الجمل، والتقييم ماتأثرش، فده للمراجعة بس → ✅ Aya علّمت 13 من الـ 22 (D26) |
 | S12 ⏳ | Mayada & Nour | جدول `skill_aliases` في الـ DB مفيهوش `list_only`. الـ CV Analyzer مش محتاجه (بيقرا الـ CSV). Aya بتعمله `ALTER TABLE` في الـ loader بتاعها، بس لو أي حاجة في الـ backend هتحتاجه، يبقى محتاج Alembic migration (0008)، ودي تبقى عندكم → Mayada & Nour أكدوا (2026-12-24): مش محتاجينه دلوقتي، ولو احتاجوه هتبقى migration 0008 |
+| M10 ✅ | Merna | موافقة على `OCR_BLANK_PAGE_MAX_WORDS = 5` (F-06): الصفحة اللي الـ OCR يلاقي فيها أقل من 5 كلمات تعتبر فاضية، عشان صفحة template مليانة أشكال ماتشيلش الـ score من CV نصي. الأدلة في `eval_week4.md` §2 → ✅ Merna وافقت 2026-12-23 (مؤقت زي الـ 85 والـ 30%) |
+| A9 ✅ | Aya | aliases ناقصة من تقييم الأسبوع 4 (`eval_week4.md` §4): `responsive layout(s)`، `responsive styling`، `offline support`، `python scripts`، `automation scripts`، `frontend tests`، `statistics and probability`، و`shell scripting` هل يبقى لـ `scripting_automation` كمان. وهل `command line` يبقى `list_only` (§5) → ✅ Aya ضافت الـ aliases (D26) |
+| K1 ✅ | Nayera | أخطاء الـ answer key (`eval_week4.md` §3) اتصلحت في `answer_key.json`، والأصل في `answer_key.original.json`. لو صاحب الـ key عنده اعتراض على أي تصحيح، يقول |
+| A10 ✅ | Aya | aliases من كلمتين للجمل اللي لسه فايتة بعد taxonomy 2026-12-23 (القايمة في `eval_week4.md` §8) → ✅ Aya ضافت 45 alias (D31) |
+| N10 ✅ | Merna | نص الـ feedback بتاع معيار الـ GitHub لسه "Add a link to your GitHub profile so reviewers can see your code." يتغيّر لـ GitLab وBitbucket كمان بعد D27؟ ماغيرتهوش لأنه نص للطالب → ✅ اتغيّر (Merna، 2026-12-24): النص EN/AR في `output_schema.md`. اسم المعيار `github_link` والـ code `GITHUB_LINK_MISSING` زي ما هما |
+| M11 ✅ | Merna | موافقة على قاعدتين جداد في الـ Spelling من E4 (F-08 وF-09): (1) العنوان الـ capital اللي فيه غلطة صغيرة بيتقرا كعنوان، والغلطة بتتحسب. (2) أول كلمة في الـ bullet بتتفحص حتى لو capital، إلا لو نفس الكلمة مكتوبة capital في مكان تاني. على الـ 31 CV synthetic والـ 18 الحقيقيين: صفر أخطاء غلط اتضافت → ✅ اتوافق مع شرط "Benha University" (D30) |
+| M12 ✅ | Merna | **(اتحدّث بعد E5)** الثوابت النهائية: `OCR_MIN_CONFIDENCE` يبقى **80 بدل 85**، لأنه بيمسك أخطاء حقيقية أكتر (17 بدل 15) من غير ولا غلطة غلط زيادة على 13 ملف OCR حقيقي. و`OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE = 0.30` و`OCR_BLANK_PAGE_MAX_WORDS = 5` يتعتمدوا. الأدلة في `ocr_eval.md` §4 و§5. الكود لسه على 85 لحد موافقتك → ✅ 80 و0.30 و5 نهائيين للـ release ده (D30) |
+| M13 ✅ | Merna | موافقة على `OCR_LOW_QUALITY_MIN_WORDS = 30` (F-14): لو الـ OCR طلّع أقل من 30 كلمة، يبقى ضيّع معظم الـ CV، فيتعلّم low quality. صورة ضلمة قرا منها 14 كلمة بس (العناوين) كانت بتاخد score 26. وأقل CV حقيقي مقروء كان فيه 42 كلمة → ✅ اتوافق (D30) |
