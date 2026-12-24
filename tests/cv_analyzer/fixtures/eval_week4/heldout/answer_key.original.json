@@ -1,0 +1,118 @@
+{
+  "CV-11": {
+    "track": "data_ai",
+    "study_year": "fresh graduate",
+    "layout": "one_column",
+    "expected_skills": [
+      {
+        "skill_code": "python",
+        "level": 2
+      },
+      {
+        "skill_code": "pandas_numpy",
+        "level": 2
+      },
+      {
+        "skill_code": "data_cleaning",
+        "level": 2
+      },
+      {
+        "skill_code": "statistics",
+        "level": 1
+      },
+      {
+        "skill_code": "feature_engineering",
+        "level": 2
+      },
+      {
+        "skill_code": "ml_fundamentals",
+        "level": 2
+      },
+      {
+        "skill_code": "scikit_learn",
+        "level": 2
+      },
+      {
+        "skill_code": "model_evaluation",
+        "level": 2
+      },
+      {
+        "skill_code": "data_viz",
+        "level": 2
+      },
+      {
+        "skill_code": "sql",
+        "level": 1
+      },
+      {
+        "skill_code": "dashboards_bi",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [],
+    "planted_typos": [],
+    "quantified_lines": 2,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "projects",
+      "courses",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  },
+  "CV-19": {
+    "track": "cybersecurity",
+    "study_year": "4th year",
+    "layout": "two_column",
+    "expected_skills": [
+      {
+        "skill_code": "networking_basics",
+        "level": 2
+      },
+      {
+        "skill_code": "linux_cli",
+        "level": 1
+      },
+      {
+        "skill_code": "python",
+        "level": 1
+      },
+      {
+        "skill_code": "web_security_basics",
+        "level": 2
+      },
+      {
+        "skill_code": "http_web",
+        "level": 2
+      },
+      {
+        "skill_code": "sql",
+        "level": 2
+      },
+      {
+        "skill_code": "git",
+        "level": 1
+      }
+    ],
+    "expected_unmatched": [
+      "C++",
+      "Postman"
+    ],
+    "planted_typos": [],
+    "quantified_lines": 2,
+    "has_github_link": true,
+    "sections_present": [
+      "summary",
+      "education",
+      "skills",
+      "training",
+      "projects",
+      "certifications",
+      "languages"
+    ],
+    "expected_result": "analyzed"
+  }
+}
