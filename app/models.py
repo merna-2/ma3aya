@@ -1,6 +1,6 @@
 from datetime import date, datetime, timezone
 
-from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, String, Text, UniqueConstraint, false, true
+from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, LargeBinary, String, Text, UniqueConstraint, false, true
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -244,3 +244,56 @@ class CvSkill(Base):
     found_in: Mapped[list[str]] = mapped_column(JSON)
     matched_terms: Mapped[list[str]] = mapped_column(JSON)
     __table_args__ = (CheckConstraint("cv_level BETWEEN 1 AND 3", name="ck_cv_skills_level"),)
+
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Message(Base):
+    __tablename__ = "messages"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    conversation_id: Mapped[int] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), index=True)
+    sender: Mapped[str] = mapped_column(String(10))
+    content: Mapped[str] = mapped_column(Text)
+    # The mentor's whole structured reply (reason, next actions, sources...); empty for the student.
+    reply: Mapped[dict | None] = mapped_column(JSON)
+    sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    __table_args__ = (CheckConstraint("sender IN ('student', 'mentor')", name="ck_messages_sender"),)
+
+
+class KnowledgeBaseEntry(Base):
+    __tablename__ = "knowledge_base_entries"
+
+    id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    position: Mapped[int]
+    title: Mapped[str] = mapped_column(Text)
+    content: Mapped[str] = mapped_column(Text)
+    category: Mapped[str] = mapped_column(String(100))
+    track: Mapped[str] = mapped_column(String(100))
+    questions_en: Mapped[str] = mapped_column(Text)
+    title_ar: Mapped[str] = mapped_column(Text)
+    content_ar: Mapped[str] = mapped_column(Text)
+    content_ar_status: Mapped[str] = mapped_column(String(30))
+    source_name: Mapped[str] = mapped_column(Text)
+    source_url: Mapped[str] = mapped_column(Text)
+    embedding_model: Mapped[str] = mapped_column(String(100))
+    # Fingerprint of the chunks and the model: unchanged entries are not embedded again.
+    chunks_hash: Mapped[str] = mapped_column(String(64))
+
+
+class KnowledgeBaseChunk(Base):
+    __tablename__ = "knowledge_base_chunks"
+
+    entry_id: Mapped[str] = mapped_column(
+        ForeignKey("knowledge_base_entries.id", ondelete="CASCADE"), primary_key=True
+    )
+    chunk_index: Mapped[int] = mapped_column(primary_key=True)
+    kind: Mapped[str] = mapped_column(String(10))
+    content: Mapped[str] = mapped_column(Text)
+    embedding: Mapped[bytes] = mapped_column(LargeBinary)  # normalized little-endian float32 values

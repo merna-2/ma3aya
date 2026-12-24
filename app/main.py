@@ -48,6 +48,11 @@ def create_app(settings: Settings | None = None, *, include_examples: bool = Tru
         app.include_router(roadmap.router, prefix="/api/v1")
         app.include_router(cv.router, prefix="/api/v1")
         app.include_router(readiness.router, prefix="/api/v1")
+    if settings.release >= 4:
+        from app import mentor
+
+        app.state.mentor_engine = mentor.build_engine(app.state.session_factory)
+        app.include_router(mentor.router, prefix="/api/v1")
     if include_examples:
         install_api_examples(app)
     return app
