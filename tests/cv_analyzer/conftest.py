@@ -203,3 +203,24 @@ def textbox_docx() -> bytes:
     for line in SAMPLE_LINES[4:]:
         d.add_paragraph(line)
     return _docx_bytes(d)
+
+
+# ------------------------------------------------------------------ image CVs (SUP-5, D22)
+
+from cv_images import image_bytes, make_cv_image  # noqa: E402  (shared with tests/test_cv_api.py)
+
+
+@pytest.fixture
+def cv_png() -> bytes:
+    return image_bytes(make_cv_image(), "PNG")
+
+
+@pytest.fixture
+def cv_jpg() -> bytes:
+    return image_bytes(make_cv_image(), "JPEG", quality=90)
+
+
+@pytest.fixture
+def blurry_jpg() -> bytes:
+    """A photo too blurred to read well: more than 30% of its OCR words are uncertain (D21)."""
+    return image_bytes(make_cv_image(blur=4.5), "JPEG", quality=60)

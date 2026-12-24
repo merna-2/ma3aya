@@ -21,7 +21,7 @@ from cv_analyzer.scoring import score_cv
 from cv_analyzer.sections import HEADER, Section, split_sections
 from cv_analyzer.taxonomy import Taxonomy
 
-ANALYZER_VERSION = "cv-0.2"
+ANALYZER_VERSION = "cv-0.3"
 
 # Status names follow the approved sequence diagram (SEQ 2) and design B-06: PROCESSING -> DONE | FAILED.
 STATUS_DONE = "DONE"
@@ -171,7 +171,10 @@ def analyze_text(text: str, normalizer: SkillNormalizer | None = None,
 
     links = list(extraction.links) if extraction else []
     step("evaluating_criteria")
-    score = score_cv(text, links, extraction.method if extraction else "text", sections)
+    quality = (extraction.ocr_quality or {}) if extraction else {}
+    score = score_cv(text, links, extraction.method if extraction else "text", sections,
+                     ocr_uncertain_words=extraction.ocr_uncertain_words if extraction else (),
+                     ocr_low_quality=bool(quality.get("low_quality")))
     error = score.error()
     status = STATUS_FAILED if error and PARTIAL_POLICY == "failed" else STATUS_DONE
 

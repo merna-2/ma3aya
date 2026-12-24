@@ -13,6 +13,7 @@ Whether such an analysis counts as FAILED (D2) or DONE/partial (RC3-a) is decide
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 from pathlib import Path
@@ -20,7 +21,7 @@ from pathlib import Path
 from cv_analyzer.sections import HEADER, Section, split_sections
 from cv_analyzer.taxonomy import Taxonomy
 
-SCORING_VERSION = "cv-score-0.2-draft"
+SCORING_VERSION = "cv-score-0.3-draft"
 
 WEIGHTS = {  # master spec §4.1 — fixed
     "github_link": 20,
@@ -35,10 +36,12 @@ QUANTIFIED_POINTS = {0: 0, 1: 10, 2: 20}            # 3 or more quantified lines
 QUANTIFIED_SECTIONS = ("experience", "projects", "achievements", "activities", "training", "publications")
 SPELLING_POINTS = {0: 20, 1: 15, 2: 10, 3: 5}       # 4 or more distinct misspelled words -> 0
 SECTION_ITEMS = ("contact", "summary", "education", "skills", "experience_or_projects")   # 6 points each
-# P2 — DECIDED (Merna, 2026-12-15): if OCR is ever turned on, Spelling on OCR text is not computable,
-# so there is no score and the analysis fails (option b). OCR itself is off in this build (P1).
-#   "unavailable" -> no score (OCR invents typos)   |   "apply" -> score it like any other text
-OCR_SPELLING_POLICY = "unavailable"
+# Spelling on OCR text (SUP-5, Merna 2026-12-22; replaces P2/D4):
+#   D20 — only words the OCR read with confidence >= config.OCR_MIN_CONFIDENCE can count as typos,
+#         so OCR misreads are not held against the student. No rescaling of the other criteria.
+#   D21 — a low-quality OCR file (config.OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE): Spelling is
+#         not_evaluated, reason "ocr_low_quality" -> no overall score, analysis DONE + partial (D18).
+REASON_OCR_LOW_QUALITY = "ocr_low_quality"
 
 _DATA = Path(__file__).parent / "data"
 _GITHUB = re.compile(r"(?:https?://)?(?:www\.)?github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))(?:/[\w.-]+)?", re.I)
@@ -71,9 +74,18 @@ class CVScoreError(Exception):
         super().__init__(f"{self.code}: {criterion} — {reason}")
 
     def to_dict(self) -> dict:
-        return {"code": self.code,
-                "message": "We couldn't calculate your CV Score for this file.",
+        # `reason` is also at the top level so the UI can pick the right next step, e.g.
+        # ocr_low_quality -> "upload a clearer copy" (Merna, 2026-12-22). `message` is a fallback (D11).
+        message = _ERROR_MESSAGES.get(self.reason, "We couldn't calculate your CV Score for this file.")
+        return {"code": self.code, "reason": self.reason, "message": message,
                 "details": {"criterion": self.criterion, "reason": self.reason}}
+
+
+_ERROR_MESSAGES = {
+    # Approved by Merna (N9, 2026-12-22). Arabic: docs/cv_analyzer/output_schema.md.
+    REASON_OCR_LOW_QUALITY: "We couldn't read this file clearly enough to score it. "
+                            "Please upload a clearer copy of your CV — a text-based PDF works best.",
+}
 
 
 @dataclass
@@ -114,13 +126,15 @@ class CVScore:
 
 
 def score_cv(text: str, links: list[str] | None = None, extraction_method: str = "text",
-             sections: list[Section] | None = None) -> CVScore:
+             sections: list[Section] | None = None, ocr_uncertain_words: Iterable[str] = (),
+             ocr_low_quality: bool = False) -> CVScore:
+    """`ocr_uncertain_words` / `ocr_low_quality` come from the extraction when OCR was used."""
     sections = sections if sections is not None else split_sections(text)
     by_name = {s.name: s for s in sections}
     criteria = [
         ("github_link", lambda: _github(text, links or [])),
         ("quantified_achievements", lambda: _quantified(by_name)),
-        ("spelling", lambda: _spelling(sections, extraction_method)),
+        ("spelling", lambda: _spelling(sections, extraction_method, ocr_uncertain_words, ocr_low_quality)),
         ("section_completeness", lambda: _completeness(text, by_name)),
     ]
     breakdown = []
@@ -186,13 +200,14 @@ def _speller():
     return speller
 
 
-def misspelled_words(sections: list[Section]) -> list[str]:
+def misspelled_words(sections: list[Section], skip: Iterable[str] = ()) -> list[str]:
     """Distinct misspelled words. Only all-lowercase words of 3+ letters are checked: capitalised
     words are mostly names (people, companies, universities, tools) that no dictionary knows.
     "co-ordinated" / "multi-skilled" count as correct when the joined word or every part is known.
     Two neighbouring fragments that form a known word ("nati onal") are an extraction artefact,
     not the student's mistake, and are skipped. A lowercase word that the same CV also writes
-    capitalised ("benha" next to "Benha University") is a name, not a typo."""
+    capitalised ("benha" next to "Benha University") is a name, not a typo. Words in `skip` (the
+    OCR's uncertain words, D20) are never counted."""
     speller = _speller()
     if speller is None:
         raise CVScoreError("spelling", "spell_checker_not_installed")
@@ -200,6 +215,7 @@ def misspelled_words(sections: list[Section]) -> list[str]:
     def known(word: str) -> bool:
         return not speller.unknown([word])
 
+    skip = {w.lower() for w in skip}
     names = {t.lower() for s in sections for line in s.lines
              for t in _TOKEN.findall(_URLISH.sub(" ", line)) if not t.islower()}
 
@@ -212,8 +228,10 @@ def misspelled_words(sections: list[Section]) -> list[str]:
             for i, token in enumerate(tokens):
                 if not token.islower():
                     continue
+                parts = [p for p in token.split("-") if p]
+                if token in skip or any(p in skip for p in parts):
+                    continue
                 if "-" in token:
-                    parts = [p for p in token.split("-") if p]
                     if known(token.replace("-", "")) or all(
                             known(p) or len(p) < 3 or p in _PREFIXES for p in parts):
                         continue
@@ -229,10 +247,12 @@ def misspelled_words(sections: list[Section]) -> list[str]:
     return list(dict.fromkeys(typos))
 
 
-def _spelling(sections: list[Section], extraction_method: str) -> CriterionResult:
-    if extraction_method in ("ocr", "mixed") and OCR_SPELLING_POLICY == "unavailable":
-        raise CVScoreError("spelling", "text_from_ocr")
-    typos = misspelled_words(sections)
+def _spelling(sections: list[Section], extraction_method: str, uncertain: Iterable[str] = (),
+              low_quality: bool = False) -> CriterionResult:
+    ocr = extraction_method in ("ocr", "mixed")
+    if ocr and low_quality:
+        raise CVScoreError("spelling", REASON_OCR_LOW_QUALITY)
+    typos = misspelled_words(sections, skip=uncertain if ocr else ())
     points = SPELLING_POINTS.get(len(typos), 0)
     return CriterionResult("spelling", points, WEIGHTS["spelling"], {"misspelled": typos[:10]})
 

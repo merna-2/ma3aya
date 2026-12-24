@@ -2,8 +2,12 @@
 Test CVs are built in memory, so no real CV is stored in the repo."""
 
 import io
+import shutil
+import sys
+from pathlib import Path
 
 import docx
+import pytest
 from sqlalchemy import select
 
 from app.models import CvAnalysis, CvSkill
@@ -38,7 +42,7 @@ def test_upload_time_errors_come_back_at_once(database_url):
     with start_client(database_url, 3) as client:
         request(client, "POST", "/cv", 401, files={"file": ("cv.docx", make_docx(), DOCX)})
         headers, _ = sign_in(client)
-        image = upload(client, headers, b"\x89PNG....", "cv.png", "image/png", status=415)
+        image = upload(client, headers, b"....", "cv.heic", "image/heic", status=415)
         assert image["error"]["code"] == "UNSUPPORTED_FILE_TYPE"
         assert image["error"]["details"]["reason"] == "image_file"
         empty = upload(client, headers, b"", status=422)
@@ -110,3 +114,23 @@ def test_readiness_reads_the_cv_score_and_cv_skills(database_url):
         assert readiness["components"]["cv_score"] == latest["cv_score"]["value"]
         assert readiness["cv_source"]["cv_id"] == latest["cv_id"]
         assert request(client, "GET", f"/cv/jobs/{job['job_id']}", headers=headers)["data"]["cv_id"] == latest["cv_id"]
+
+
+needs_tesseract = pytest.mark.skipif(shutil.which("tesseract") is None, reason="tesseract not installed")
+
+
+@needs_tesseract
+def test_image_cv_upload_is_analyzed_and_stores_no_cv_words(database_url):
+    sys.path.insert(0, str(Path(__file__).parent / "cv_analyzer"))
+    from cv_images import image_bytes, make_cv_image
+    with start_client(database_url, 3) as client:
+        headers, _ = sign_in(client)
+        data = image_bytes(make_cv_image(), "JPEG", quality=90)
+        job = upload(client, headers, data, "cv.jpeg", "image/jpeg")["data"]
+        done = request(client, "GET", f"/cv/jobs/{job['job_id']}", headers=headers)["data"]
+        assert done["status"] == "DONE"
+        latest = request(client, "GET", "/cv/latest", headers=headers)["data"]
+        assert latest["file"]["file_type"] == "jpg" and latest["evaluation"] == "complete"
+        assert latest["extraction"]["method"] == "ocr"
+        assert latest["extraction"]["ocr_quality"]["low_quality"] is False
+        assert "ocr_uncertain_words" not in latest["extraction"]      # CV words are never stored

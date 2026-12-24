@@ -18,9 +18,9 @@ from dataclasses import dataclass
 
 from cv_analyzer.taxonomy import Taxonomy, normalize_term
 
-# Approved by Aya (2026-12-16). Terms from her alias list that are also everyday words or very short
-# abbreviations, so they only count inside a skill list. If skill_aliases.csv gets a `list_only`
-# column (Aya's offer), the data wins: see Taxonomy.list_only.
+# FALLBACK ONLY. Since taxonomy v4 (2026-12-22, D24) skill_aliases.csv has Aya's `list_only` column,
+# and the data is the authority (Taxonomy.list_only). This list is used only for a taxonomy file
+# without that column (e.g. an older copy). Terms that only count inside a skill list.
 AMBIGUOUS_TERMS = frozenset({
     "rest", "provider", "navigation", "app navigation", "notifications", "automation", "caching", "cache",
     "logging", "monitoring", "containers", "regression", "classification", "clustering", "charts",

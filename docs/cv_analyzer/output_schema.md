@@ -52,7 +52,7 @@
     "analyzer_version": "cv-0.2",
 
     "file": {"filename": "cv.pdf", "file_type": "pdf", "size_bytes": 183421, "page_count": 2},
-    "extraction": {"method": "text", "ocr_pages": [], "warnings": [], "extractor_version": "extract-0.2"},
+    "extraction": {"method": "text", "ocr_pages": [], "warnings": [], "ocr_quality": null, "extractor_version": "extract-0.3"},
     "links": ["https://github.com/example", "https://linkedin.com/in/example"],
 
     "sections_found": ["summary", "education", "experience", "projects", "skills"],
@@ -93,15 +93,16 @@
 لو معيار ماتحسبش، **مفيش overall score**: `value` و`display_text` بيبقوا `null` و`evaluation = "partial"`. لكن **كل المعايير بترجع**: اللي اتحسب بنقطه، واللي ماتحسبش بـ `status: "not_evaluated"` ومعاه `reason`. كده الواجهة تعرض "Not evaluated — [reason]".
 
 ```json
-{"criterion": "spelling", "status": "not_evaluated", "points": null, "max": 20, "reason": "text_from_ocr", "details": {}}
+{"criterion": "spelling", "status": "not_evaluated", "points": null, "max": 20, "reason": "ocr_low_quality", "details": {}}
 ```
 
-`reason` ∈ `text_from_ocr` · `spell_checker_not_installed`
+`reason` ∈ `ocr_low_quality` (D21) · `spell_checker_not_installed`
+
+**OCR (D20–D22):** لو الـ CV اتقرا بالـ OCR، `extraction.ocr_quality` بيبقى `{"words": 303, "mean_confidence": 95.1, "uncertain_share": 0.017, "low_quality": false}`، وفي حالة الـ low quality بيتضاف warning اسمه `OCR_LOW_QUALITY`. الكلمات اللي الـ OCR مش متأكد منها **مابتتخزنش**، لأنها من نص الـ CV.
+`cv_score_error` فيه `reason` في الـ top level، زي `{"code": "CV_SCORE_UNAVAILABLE", "reason": "ocr_low_quality", "message": "…", "details": {"criterion": "spelling", "reason": "ocr_low_quality"}}`. ولما الـ reason يبقى `ocr_low_quality`، الواجهة تطلب من الطالب **نسخة أوضح** (Merna، 2026-12-22).
 وفي الحالة دي كمان بيرجع `cv_score_error = {code: "CV_SCORE_UNAVAILABLE", details: {criterion, reason}}`.
 
-> ⚠️ **تعارض لازم Merna تحسمه:** القرار **D2** (Merna، 2026-12-15) بيقول إن الـ analysis في الحالة دي `FAILED`. لكن **RC3-a** والـ design **CD-06** (اللي Nada استشهدت بيهم) بيقولوا `DONE` بـ evaluation `partial`.
-> الاتنين متفقين إن مفيش overall score، والاختلاف في الـ `status` بس. الكود بيدعم الاتنين بإعداد واحد (`analyzer.PARTIAL_POLICY`)، **والـ default دلوقتي `failed` (D2)**.
-> عمليًا الحالة دي نادرة في الـ build ده، لأن الـ OCR مقفول (D3).
+> ✅ **اتحسم (D18، Merna):** الـ analysis اللي مفيهوش overall score بيخلص **`DONE` + `partial`**، و`analyzer.PARTIAL_POLICY = "partial"`. القرار القديم D2 (`FAILED`) اتلغى، وده متطابق مع RC3-a والـ design CD-06.
 
 ### Field notes
 
@@ -140,12 +141,27 @@
 
 | code | HTTP (مقترح) | إمتى | `details` |
 |---|---|---|---|
-| `UNSUPPORTED_FILE_TYPE` | 415 | الامتداد مش `.pdf` أو `.docx` | `extension`، `allowed`، و`reason: "image_file"` لو صورة |
+| `UNSUPPORTED_FILE_TYPE` | 415 | الامتداد مش `.pdf` أو `.docx` أو `.png` أو `.jpg`/`.jpeg` | `extension`، `allowed`، و`reason: "image_file"` لو صورة بنوع تاني (HEIC وWEBP…) |
 | `FILE_EMPTY` | 422 | الملف 0 bytes | — |
 | `FILE_TOO_LARGE` | 413 | أكبر من الحد (5 MB مؤقتًا، ⚠️ Mayada & Nour) | `size_bytes`، `max_bytes`، `max_mb` ← للـ "max size [value]" في الـ design |
-| `FILE_CORRUPTED` | 422 | المحتوى مش مطابق للامتداد، أو الملف بايظ | `reason` |
+| `FILE_CORRUPTED` | 422 | المحتوى مش مطابق للامتداد، أو الملف بايظ | `reason` (للصور: `not_an_image` · `unreadable_image`) |
 | `FILE_PASSWORD_PROTECTED` | 422 | الملف عليه password | — |
-| `NO_TEXT_FOUND` | 422 | مفيش نص كفاية | `reason`: `scanned_pdf` · `too_little_text` |
+| `NO_TEXT_FOUND` | 422 | مفيش نص كفاية | `reason`: `too_little_text` · `ocr_found_no_text` (الـ OCR اشتغل ومالقاش نص) · `scanned_pdf` و`ocr_unavailable` (لو الـ OCR مقفول أو Tesseract مش متسطب) |
 | `CV_NOT_ENGLISH` | 422 | CV مش بالإنجليزي (master §4.1). صياغة السبب الوحيدة المعتمدة دلوقتي: "it isn't written in English" | `arabic_letter_ratio` |
+
+### الواجهة (Nada، D25 — DL-056 وDL-057)
+
+- **سطر الـ helper في رفع الـ CV (B-05 / CD-08):** "PDF, DOCX, PNG or JPG · English · max 5 MB"، وإنجليزي بس دلوقتي.
+- **CD-06 + `cv_score_error.reason = "ocr_low_quality"`:** بتظهر الرسالة المعتمدة اللي تحت، ومعاها زرار **"Upload a clearer CV"**، والـ Spelling بيظهر **"Not evaluated"**. فمش محتاجين صياغة قصيرة للـ reason ده.
+- **`extraction.ocr_quality`** مابيتعرضش كعلامة لوحده، لأن الحالة متغطية بالـ state بتاعة OCR low-quality.
+
+### نصوص معتمدة (Merna، N9، 2026-12-22)
+
+| الحالة | English | العربي |
+|---|---|---|
+| `cv_score_error.reason = "ocr_low_quality"` | We couldn't read this file clearly enough to score it. Please upload a clearer copy of your CV — a text-based PDF works best. | تعذّرت قراءة الملف بوضوح كافٍ لحساب الدرجة. يُرجى رفع نسخة أوضح من السيرة الذاتية، ويُفضَّل ملف PDF نصي. |
+| `UNSUPPORTED_FILE_TYPE` (أي نوع مش مدعوم، صور أو غيرها) | This file type isn't supported. Please upload your CV as a PDF, DOCX, PNG or JPG. | نوع الملف غير مدعوم. يُرجى رفع السيرة الذاتية بصيغة PDF أو DOCX أو PNG أو JPG. |
+
+الإنجليزي ده هو كمان الـ `message` اللي بيرجع من الـ API. والعربي بيتعرض من الواجهة (D-20).
 
 ⚠️ **Merna:** باقي الأسباب محتاجة صياغة قصيرة معتمدة قبل ما تظهر في الواجهة (Nada).
