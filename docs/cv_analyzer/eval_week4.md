@@ -178,3 +178,43 @@
 **اللي لسه فاضل (قرار في الـ analyzer، مش alias):**
 - **A-05 "ReactJS and TS":** الـ level بيطلع 1 بدل 2. "TS" لوحدها غامضة، فمش هنتعامل معاها جوه الجمل.
 - **A-10 "B.Sc. Statistics and Computer Science":** اسم الدرجة مش دليل على المهارة (D31)، فده مقصود.
+
+## 10. أول CVs محدش شافها (held-out): CV-11 وCV-19 (2026-12-25)
+
+الملفين دول من set B. الـ answer key بتاعهم كان عندنا من الأول، بس الملفات نفسها ماوصلتش غير بعد ما كل التعديلات خلصت. يعني **ولا قاعدة ولا alias اتعمل وإحنا شايفينهم**. اتشغّلوا على `cv-0.5` وtaxonomy aliases v4 **من غير أي تعديل**.
+
+- الملفات synthetic (`@example.com`، `+20 100 000 00xx`)، وموجودين في `tests/cv_analyzer/fixtures/eval_week4/heldout/`.
+- التشغيل: `python scripts/evaluate_week4.py --set heldout --details`
+
+> **الرقم الرسمي للـ held-out هو الخام (Merna، 2026-12-25): precision 0.947، recall 1.000، level accuracy 0.611.**
+> الـ key اتصحح **بعد** ما شفنا نتيجة الـ analyzer، فالرقم المعدّل ممكن يبقى متحيّز حتى لو التصحيحات نفسها صح. الرقم بعد المراجعة مكتوب جنبه للتوضيح بس، والتصحيحات بتتراجع مراجعة عمياء (K2).
+
+| المقياس | **الخام (الرسمي)** | بعد المراجعة (للتوضيح) |
+|---|---|---|
+| النتيجة صح | **2/2** | 2/2 |
+| Skill precision | **0.947** | 1.000 |
+| Skill recall | **1.000** | 1.000 |
+| Level accuracy | **0.611** | 0.842 |
+| GitHub · الأقسام · false typos | 2/2 · مفيش حاجة فاتت · 0 | — |
+| `quantified_lines` بالظبط | 1/2 | 2/2 |
+
+**التصحيحات المقترحة على الـ key** (الأصل في `heldout/answer_key.original.json`)، ومستنية مراجعة عمياء من Aya أو Amina (K2)، يعني من غير ما يشوفوا نتيجة الـ analyzer:
+- **CV-19:** Postman اتحطت `unmatched`، وهي alias لـ `rest_api`. فاتضاف `rest_api` level 1، وراحت المهارة "الزيادة" الوحيدة.
+- **CV-11:** Python وPandas/NumPy واخدين level 2، وولا واحدة فيهم اتذكرت في المشاريع، فالصح 1 (D1).
+- **CV-19:** HTTP جاية من قسم Training بس، وده بيدّي level 1 (D1). و"Studied SQL injection" مفهوم أمان، مش استخدام لـ SQL، فالصح 1.
+- **CV-11:** فيه 3 سطور بأرقام مش 2: "5,000 property records" و"18%" و"4 customer segments".
+
+**الـ analyzer فوّت 3 levels**، لأن الجملة بتوصف الشغل من غير اسم المهارة:
+
+| الجملة | المهارة | السبب |
+|---|---|---|
+| "Analyzed network traffic in a lab environment" · "Identified 5 common network protocols" | `networking_basics` | مفيش alias لـ network traffic ولا network protocols |
+| "Compared Linear Regression, Decision Tree, and Random Forest models" | `ml_fundamentals` · `model_evaluation` | linear regression وdecision tree مش aliases. وrandom forest بتروح لـ `scikit_learn` |
+| "Applied clustering techniques to customer purchase data" | `ml_fundamentals` | `clustering` متعلّمة `list_only`، فمابتتحسبش جوه جملة |
+
+اتبعتوا لـ Aya (A11).
+
+**المعنى:**
+- على الرقم الرسمي: الـ analyzer **مافوّتش ولا مهارة** (recall 1.000)، وطلّع مهارة واحدة الـ key ماكانش متوقعها، `rest_api` من Postman (precision 0.947). ده بيأكد إن الـ recall العالي في §9 مش بس نتيجة إننا ضبطنا على العينة.
+- **الضعف الحقيقي في الـ level:** لما الطالب يوصف شغله من غير ما يقول اسم المهارة، الـ level بيطلع 1 بدل 2. ده نفس اللي ظهر في الـ raw بتاع set B (0.851).
+- ⚠️ دول **2 CVs بس**، فده مؤشر مش رقم نهائي. ولو Aya ضافت aliases من الجمل دي، الملفين مش هيفضلوا held-out. فالأرقام اللي في الجدول ده هي رقم "أول تشغيل"، ومتسجلة كده.

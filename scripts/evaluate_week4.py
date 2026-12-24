@@ -22,7 +22,7 @@ from cv_analyzer import CVProcessingError  # noqa: E402
 from cv_analyzer.analyzer import analyze_file  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "cv_analyzer" / "fixtures" / "eval_week4"
-SETS = ("set_a", "set_b")
+SETS = ("set_a", "set_b", "heldout")
 # The key uses a few section names that the analyzer files under another canonical name.
 SECTION_ALIASES = {"courses": "training", "volunteering": "activities"}
 
