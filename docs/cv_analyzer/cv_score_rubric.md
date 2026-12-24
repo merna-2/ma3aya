@@ -107,7 +107,7 @@
 
 | المعيار | الرسالة |
 |---|---|
-| github_link | Add a link to your GitHub profile so reviewers can see your code. |
+| github_link | Add a link to your GitHub, GitLab or Bitbucket profile so reviewers can see your code. (N10) |
 | quantified_achievements | Add numbers to your achievements — how many users, how much faster, what percentage, how many features. |
 | spelling | Check these words — they may be misspelled: *{words}* (N3) |
 | section_completeness | Add the missing CV sections: *{الأقسام}*. |

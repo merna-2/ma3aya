@@ -268,3 +268,10 @@ def test_a_word_split_at_the_end_of_a_line():          # E5: "manage-" / "ment"
     text = ("Ali\n\nSUMMARY\nStudent with experience in competitive programming and network manage-\n"
             "ment and fast decision-\nmaking skills, and good orgnaiz-\nation.\n")
     assert _typos(text) == ["orgnaization"]
+
+
+def test_github_feedback_text_n10():                   # Merna, 2026-12-24
+    from cv_analyzer.scoring import _FEEDBACK, _FEEDBACK_CODES
+    assert _FEEDBACK["github_link"] == ("Add a link to your GitHub, GitLab or Bitbucket profile "
+                                        "so reviewers can see your code.")
+    assert _FEEDBACK_CODES["github_link"] == "GITHUB_LINK_MISSING"

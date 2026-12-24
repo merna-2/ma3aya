@@ -190,3 +190,4 @@
 |---|---|---|
 | `POSSIBLE_MISSPELLINGS` (N3) | Check these words — they may be misspelled: {words} | قد تحتوي هذه الكلمات على أخطاء إملائية: {words} |
 | `unmatched_terms` (N7) | Skills we don't assess yet: {terms} | مهارات لا نقيّمها حاليًا: {terms} |
+| `GITHUB_LINK_MISSING` (N10، 2026-12-24) | Add a link to your GitHub, GitLab or Bitbucket profile so reviewers can see your code. | إضافة رابط حسابك على GitHub أو GitLab أو Bitbucket تساعد مَن يراجع الـ CV على رؤية الكود الخاص بك. |
