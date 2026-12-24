@@ -159,3 +159,22 @@
 | B-09 | "Cleaned and preprocessed a dataset…" | `data_cleaning` | level 2 |
 | B-09 | "Created visualizations to analyze monthly sales trends." | `data_viz` | level 2 |
 | B-09 | "Evaluated models using accuracy, precision, recall, and F1-score." | `ml_fundamentals` | level 2 |
+
+## 9. بعد taxonomy 2026-12-24 (aliases v4، رد Aya على A10)
+
+| المقياس | Set A قبل | Set A بعد | Set B قبل | Set B بعد |
+|---|---|---|---|---|
+| Skill precision | 1.000 | 1.000 | 1.000 | 1.000 |
+| Skill recall | 0.968 | **0.994** | 0.987 | **1.000** |
+| Level accuracy | 0.980 | **0.994** | 0.959 | **1.000** |
+
+> ⚠️ **الأرقام دي متفائلة:** Aya ضافت الـ aliases من جمل في نفس الـ CVs دي، فالتحسّن مش بيقيس CVs جديدة. الرقم الحقيقي هيطلع من عينة جديدة محدش عدّل عليها.
+> وعلى الـ CVs الحقيقية (E4 وE5 والقديمة)، الـ aliases الجديدة **ماطلّعتش ولا مهارة جديدة ولا غيّرت level**، يعني مفيش FP جديد.
+
+**تصحيح في الـ key:**
+- B-09: الـ key كان عاطي `ml_fundamentals` level 2، بس جملة "Evaluated models using accuracy, precision…" بتاعة `model_evaluation`، زي ما Aya قالت. التصنيف في §8 كان غلط مني.
+- مفيش جملة في المشاريع بتذكر ML fundamentals بالاسم، فالـ level اتصحح لـ 1 (D1). الأصل محفوظ في `answer_key.original.json`.
+
+**اللي لسه فاضل (قرار في الـ analyzer، مش alias):**
+- **A-05 "ReactJS and TS":** الـ level بيطلع 1 بدل 2. "TS" لوحدها غامضة، فمش هنتعامل معاها جوه الجمل.
+- **A-10 "B.Sc. Statistics and Computer Science":** اسم الدرجة مش دليل على المهارة (D31)، فده مقصود.

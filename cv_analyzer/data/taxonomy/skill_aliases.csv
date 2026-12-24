@@ -396,3 +396,47 @@ frontend_testing,frontend tests,0
 frontend_testing,front end tests,0
 frontend_testing,front-end tests,0
 statistics,statistics and probability,0
+nodejs_express,express api,0
+nodejs_express,express app,0
+nodejs_express,express server,0
+nodejs_express,express backend,0
+nodejs_express,node api,0
+nodejs_express,node backend,0
+nodejs_express,node server,0
+responsive_design,responsive pages,0
+responsive_design,mobile responsive,0
+responsive_design,responsive on phones,0
+responsive_design,responsive on mobile,0
+statistics,using statistics,0
+statistics,applied statistics,0
+local_storage_offline,works offline,0
+local_storage_offline,work offline,0
+local_storage_offline,offline mode,0
+mobile_state_nav,screen navigation,0
+mobile_state_nav,tab navigation,0
+mobile_state_nav,bottom navigation,0
+mobile_state_nav,tab layout,0
+monitoring_logging,collected logs,0
+monitoring_logging,log collection,0
+monitoring_logging,log aggregation,0
+monitoring_logging,centralized logging,0
+monitoring_logging,server monitoring,0
+db_design,database tables,0
+db_design,postgresql tables,0
+db_design,mysql tables,0
+db_design,sql tables,0
+db_design,table design,0
+data_cleaning,cleaned data,0
+data_cleaning,cleaned dataset,0
+data_cleaning,cleaned datasets,0
+data_cleaning,cleaned a dataset,0
+data_cleaning,preprocessed data,0
+data_cleaning,preprocessed dataset,0
+data_cleaning,preprocessed a dataset,0
+data_cleaning,cleaned and preprocessed,0
+data_viz,created visualizations,0
+data_viz,built visualizations,0
+data_viz,interactive visualizations,0
+data_viz,visualizations of,0
+model_evaluation,evaluated models,0
+model_evaluation,evaluating models,0
