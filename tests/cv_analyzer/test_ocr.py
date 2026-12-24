@@ -137,3 +137,23 @@ def test_a_decorative_page_does_not_make_a_text_cv_low_quality(text_pdf_with_dec
 
 def test_blank_page_constant():
     assert C.OCR_BLANK_PAGE_MAX_WORDS == 5
+
+
+@needs_tesseract
+def test_coloured_headings_and_a_white_on_blue_banner_are_read():
+    # E4: a phone photo of a template CV lost its light-blue headings and its white-on-blue name
+    # banner when the page went to Tesseract as RGB. Grayscale keeps them.
+    from PIL import Image, ImageDraw
+    from cv_images import _font, image_bytes
+    img = Image.new("RGB", (1654, 900), "white")
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((0, 0, 1654, 260), fill=(33, 110, 170))
+    draw.text((80, 60), "Test Student", fill="white", font=_font(64))
+    y = 320
+    for heading in ("Education", "Courses", "Volunteering"):
+        draw.text((80, y), heading, fill=(100, 180, 230), font=_font(40))     # light blue: lost as RGB
+        draw.text((120, y + 70), "Python for Everybody 2025", fill=(40, 40, 40), font=_font(34))
+        y += 170
+    result = extract_text(image_bytes(img, "PNG"), "cv.png")
+    for word in ("Education", "Courses", "Volunteering", "Student"):
+        assert word in result.text

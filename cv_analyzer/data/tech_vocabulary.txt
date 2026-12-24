@@ -82,3 +82,9 @@ cyber
 cybersecurity
 screenshot
 screenshots
+hyperparameters
+gameplay
+immersive
+datacamp
+figma
+canva

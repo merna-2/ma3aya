@@ -32,7 +32,7 @@ from cv_analyzer import errors
 from cv_analyzer.config import (DEFAULT_CONFIG, IMAGE_FILE_EXTENSIONS, OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE,
                                 OCR_BLANK_PAGE_MAX_WORDS, OCR_MIN_CONFIDENCE, SUPPORTED_EXTENSIONS, ExtractionConfig)
 
-EXTRACTOR_VERSION = "extract-0.3"
+EXTRACTOR_VERSION = "extract-0.4"
 
 PDF_MAGIC = b"%PDF-"
 ZIP_MAGIC = b"PK\x03\x04"
@@ -347,7 +347,9 @@ def _ocr_image(image, config: ExtractionConfig) -> tuple[str, list[tuple[str, fl
     """Text and (word, confidence) pairs from Tesseract's TSV output, in one run.
     Lines keep their breaks (section detection needs them); blocks are split by a blank line."""
     buf = io.BytesIO()
-    image.convert("RGB").save(buf, format="PNG")
+    # Grayscale before Tesseract: coloured headings and white-on-blue banners were dropped when the
+    # page went in as RGB (eval week 4, E4: a phone photo lost all its headings and contact line).
+    image.convert("L").save(buf, format="PNG")
     try:
         result = subprocess.run(
             ["tesseract", "stdin", "stdout", "-l", "eng", "tsv"],

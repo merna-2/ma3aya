@@ -13,15 +13,16 @@ Whether such an analysis counts as FAILED (D2) or DONE/partial (RC3-a) is decide
 from __future__ import annotations
 
 import re
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from cv_analyzer.sections import HEADER, Section, split_sections
+from cv_analyzer.sections import HEADER, Section, fuzzy_heading, split_sections
 from cv_analyzer.taxonomy import Taxonomy
 
-SCORING_VERSION = "cv-score-0.3-draft"
+SCORING_VERSION = "cv-score-0.4-draft"
 
 WEIGHTS = {  # master spec §4.1 — fixed
     "github_link": 20,
@@ -72,6 +73,10 @@ _RANK_BEFORE = re.compile(r"\b(?:ranked|placed|finished|won|came|winning)\s*$", 
 _WORD = re.compile(r"[A-Za-z]+(?:'[a-z]+)?")
 _PREFIXES = {"multi", "non", "pre", "self", "cross", "inter", "semi", "anti", "sub", "post", "mid"}
 _TOKEN = re.compile(r"[A-Za-z]+(?:[-'][A-Za-z]+)*")
+# A word with an accented letter ("Française", "d'Égypte") is not English: drop it whole, so its
+# ASCII pieces ("aise", "gypte") are not read as typos (eval week 4, E4).
+_NON_ENGLISH_WORD = re.compile(r"[\w'’]*[\u00C0-\u024F][\w'’]*")
+_BULLET_START = re.compile(r"^\s*(?:[-•*▪➢►●◦‣–]\s*)+")
 
 
 class CVScoreError(Exception):
@@ -228,13 +233,38 @@ def misspelled_words(sections: list[Section], skip: Iterable[str] = ()) -> list[
     names = {t.lower() for s in sections for line in s.lines
              for t in _TOKEN.findall(_URLISH.sub(" ", line)) if not t.islower()}
 
+    # How often each capitalised word appears anywhere but as the first word of a bullet: a word
+    # that the CV also writes elsewhere ("Figma" in Skills) is a name, not a misspelled verb.
+    names_elsewhere: Counter[str] = Counter()
+    for section in sections:
+        for line in section.lines:
+            tokens = _TOKEN.findall(_NON_ENGLISH_WORD.sub(" ", _URLISH.sub(" ", line)))
+            first = 1 if _BULLET_START.match(line) else 0
+            names_elsewhere.update(t for t in tokens[first:] if not t.islower())
+
     typos: list[str] = []
     for section in sections:
+        if section.heading:                           # "EDUCTION" was read as Education: its typo counts
+            fuzzy = fuzzy_heading(section.heading)
+            if fuzzy:
+                typos.extend(fuzzy[1])
         if section.name in (HEADER, "contact"):
             continue
+        previous = ""
         for line in section.lines:
-            tokens = _TOKEN.findall(_URLISH.sub(" ", line))
+            clean = _NON_ENGLISH_WORD.sub(" ", _URLISH.sub(" ", line))
+            if _URLISH.search(previous) and previous.rstrip().endswith("/"):
+                clean = re.sub(r"^\s*\S+", " ", clean)     # rest of a link broken over two lines (E4)
+            previous = line
+            tokens = _TOKEN.findall(clean)
+            starts_bullet = bool(_BULLET_START.match(line))
             for i, token in enumerate(tokens):
+                if (i == 0 and starts_bullet and len(token) >= 4 and token[0].isupper() and token[1:].islower()
+                        and token.lower() not in skip and not known(token.lower())
+                        and names_elsewhere[token] == 0
+                        and speller.correction(token.lower()) not in (None, token.lower())):
+                    typos.append(token.lower())       # "- Compleated training…": the first word of a bullet
+                    continue                          # is a verb more than a name (eval week 4, E4)
                 if not token.islower():
                     continue
                 parts = [p for p in token.split("-") if p]

@@ -52,7 +52,7 @@
     "analyzer_version": "cv-0.2",
 
     "file": {"filename": "cv.pdf", "file_type": "pdf", "size_bytes": 183421, "page_count": 2},
-    "extraction": {"method": "text", "ocr_pages": [], "warnings": [], "ocr_quality": null, "extractor_version": "extract-0.3"},
+    "extraction": {"method": "text", "ocr_pages": [], "warnings": [], "ocr_quality": null, "extractor_version": "extract-0.4"},
     "links": ["https://github.com/example", "https://linkedin.com/in/example"],
 
     "sections_found": ["summary", "education", "experience", "projects", "skills"],

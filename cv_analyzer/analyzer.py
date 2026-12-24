@@ -21,7 +21,7 @@ from cv_analyzer.scoring import score_cv
 from cv_analyzer.sections import HEADER, Section, split_sections
 from cv_analyzer.taxonomy import Taxonomy
 
-ANALYZER_VERSION = "cv-0.3"
+ANALYZER_VERSION = "cv-0.4"
 
 # Status names follow the approved sequence diagram (SEQ 2) and design B-06: PROCESSING -> DONE | FAILED.
 STATUS_DONE = "DONE"

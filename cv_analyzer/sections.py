@@ -42,6 +42,56 @@ for _name, _variants in _GROUPS.items():
 
 MAX_HEADING_CHARS = 50
 MAX_HEADING_WORDS = 6
+# A misspelled heading in capitals ("EDUCTION", "WORK HISTROY") is still a heading (eval week 4, E4).
+FUZZY_HEADING_MAX_WORDS = 4
+_HEADING_WORDS = sorted({w for v in HEADINGS for w in v.split() if len(w) >= 4 and w != "and"})
+
+
+def _edit_distance(a: str, b: str) -> int:
+    """Damerau-Levenshtein distance (adjacent swaps count as one edit)."""
+    d = [[i + j if i * j == 0 else 0 for j in range(len(b) + 1)] for i in range(len(a) + 1)]
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return d[len(a)][len(b)]
+
+
+def _closest_heading_word(word: str) -> str | None:
+    if word in _HEADING_WORDS or word == "and":
+        return word
+    limit = 2 if len(word) >= 8 else 1
+    if len(word) < 4:
+        return None
+    scored = [(_edit_distance(word, w), w) for w in _HEADING_WORDS
+              if w[0] == word[0] and abs(len(w) - len(word)) <= limit]
+    scored = [(d, w) for d, w in scored if d <= limit]
+    if not scored:
+        return None
+    best = min(d for d, _ in scored)
+    closest = [w for d, w in scored if d == best]
+    return closest[0] if len(closest) == 1 else None        # a tie is too unsure to call
+
+
+def fuzzy_heading(line: str) -> tuple[str, list[str]] | None:
+    """(canonical name, misspelled words) for a heading in capitals with small typos, else None.
+    Only all-capital lines of up to FUZZY_HEADING_MAX_WORDS words, and every word must be close to
+    exactly one heading word, so names and content lines never match."""
+    raw = line.strip().rstrip(":").strip()
+    letters = re.sub(r"[^A-Za-z]", "", raw)
+    if not letters or not letters.isupper() or len(raw) > MAX_HEADING_CHARS:
+        return None
+    words = re.sub(r"[^a-z ]", " ", raw.lower().replace("&", " and ")).split()
+    if not words or len(words) > FUZZY_HEADING_MAX_WORDS:
+        return None
+    fixed = [_closest_heading_word(w) for w in words]
+    if None in fixed:
+        return None
+    phrase = " ".join(fixed)
+    name = HEADINGS.get(phrase) or HEADINGS.get(phrase.split(" and ")[0].strip())
+    typos = [w for w, f in zip(words, fixed) if w != f]
+    return (name, typos) if name and typos else None
 
 
 @dataclass
@@ -73,7 +123,10 @@ def heading_name(line: str) -> str | None:
     if text in HEADINGS:
         return HEADINGS[text]
     first = text.split(" and ")[0].strip()            # "Certification and Courses" -> "certification"
-    return HEADINGS.get(first)
+    if first in HEADINGS:
+        return HEADINGS[first]
+    fuzzy = fuzzy_heading(raw)
+    return fuzzy[0] if fuzzy else None
 
 
 def split_sections(text: str) -> list[Section]:

@@ -52,6 +52,11 @@
 | F-04 | `GitHub: github.com/x` في الـ header كان بيطلّع `git`. الكلمة اللي قبل link على طول بقت اسم للـ link مش مهارة (`eval_week4.md`) | eval week 4 · 2026-12-23 | `analyzer.py`: `_LINK_LABEL` |
 | F-05 | "screenshots" كانت بتتحسب غلطة إملائية | eval week 4 · 2026-12-23 | `data/tech_vocabulary.txt` |
 | F-06 | صفحة template فاضية في PDF نصي كانت بتخلي الـ CV كله `ocr_low_quality`. الصفحة اللي الـ OCR يلاقي فيها أقل من 5 كلمات بتعتبر فاضية. ثابت مؤقت `OCR_BLANK_PAGE_MAX_WORDS = 5`، ✅ Merna وافقت (M10، 2026-12-23) | eval week 4 · 2026-12-23 | `config.py` · `extraction.py`: `_extract_pdf` |
+| F-07 | الـ OCR ماكانش بيقرا العناوين الملوّنة، ولا النص الأبيض على خلفية ملوّنة، في صور الـ templates. الصورة بتتحوّل grayscale قبل Tesseract (`ocr_eval.md` §4) | E4 · 2026-12-24 | `extraction.py`: `_ocr_image` |
+| F-08 | ⚠️ **بيغيّر الـ rubric، ومحتاج موافقة Merna (M11):** العنوان المكتوب capital واللي فيه غلطة صغيرة ("EDUCTION") بيتقرا كعنوان، والغلطة بتتحسب في الـ Spelling | E4 · 2026-12-24 | `sections.py`: `fuzzy_heading` · `scoring.py`: `misspelled_words` |
+| F-09 | ⚠️ **بيغيّر الـ rubric، ومحتاج موافقة Merna (M11):** أول كلمة في الـ bullet بتتفحص حتى لو capital، إلا لو نفس الكلمة مكتوبة capital في مكان تاني في الـ CV | E4 · 2026-12-24 | `scoring.py`: `misspelled_words` |
+| F-10 | الكلمات اللي فيها حروف accented ("Française") كانت بتتقسم أجزاء وتطلع أخطاء | E4 · 2026-12-24 | `scoring.py`: `_NON_ENGLISH_WORD` |
+| F-11 | باقي link اتكسر على سطرين كان بيتحسب غلطة إملائية | E4 · 2026-12-24 | `scoring.py`: `misspelled_words` |
 
 ## ⏸️ متأجل
 
