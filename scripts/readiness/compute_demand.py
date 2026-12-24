@@ -9,6 +9,8 @@ Postings are filtered first (D-C13): only experience levels entry / junior / mid
 graduates; a title that says Senior / Sr. / Lead / Principal / Staff counts as senior whatever
 `experience_level` says, D-C14 as amended 2026-12-21), then at most 3 postings per company per track (the most recent ones,
 by posted_at, else date_collected, then posting_id). Both limits are options.
+A posting whose `required_skills` is empty is dropped before both (D-C18): it carries no skill
+evidence, so counting it would only lower every ratio of its track.
 
 A track is filled only when it has at least --min-postings postings AFTER the
 filters (default 30, D-C9); otherwise every row of that track stays empty with source "default", so
@@ -51,6 +53,11 @@ def effective_level(row: dict[str, str]) -> str:
     return row["experience_level"].strip().lower()
 
 
+def has_skills(row: dict[str, str]) -> bool:
+    """D-C18: a posting with an empty `required_skills` is not evidence for any skill."""
+    return any(c.strip() for c in (row.get("required_skills") or "").split(";"))
+
+
 def read_csv(path: Path) -> list[dict[str, str]]:
     with open(path, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
@@ -67,10 +74,11 @@ def _recency(row: dict[str, str]) -> str:
 def filter_postings(
     postings: list[dict[str, str]], levels: tuple[str, ...] = LEVELS, max_per_company: int = MAX_PER_COMPANY
 ) -> list[dict[str, str]]:
-    """D-C13: keep the given experience levels, then at most max_per_company postings per
-    (track, company), most recent first. max_per_company = 0 means no cap."""
+    """D-C18: drop postings with no required skills. D-C13: keep the given experience levels,
+    then at most max_per_company postings per (track, company), most recent first.
+    max_per_company = 0 means no cap."""
     wanted = {lv.strip().lower() for lv in levels}
-    kept = [r for r in postings if effective_level(r) in wanted]
+    kept = [r for r in postings if has_skills(r) and effective_level(r) in wanted]
     if max_per_company <= 0:
         return kept
     kept.sort(key=lambda r: r["posting_id"])
