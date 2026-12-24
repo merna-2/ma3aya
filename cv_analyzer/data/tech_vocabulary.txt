@@ -88,3 +88,5 @@ immersive
 datacamp
 figma
 canva
+dev
+platformer

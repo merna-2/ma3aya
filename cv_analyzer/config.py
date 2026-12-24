@@ -25,6 +25,9 @@ OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE = 0.30
 # words than this is a blank or decorative page (a template background, icons): its OCR output is
 # dropped, so a few noise words cannot mark a whole text CV as low quality.
 OCR_BLANK_PAGE_MAX_WORDS = 5
+# PROVISIONAL — needs Merna's approval (M13, E5). An OCR'd CV with fewer words than this lost most of
+# its text (small grey print in a dark photo kept only the headings): it is low quality, not scored.
+OCR_LOW_QUALITY_MIN_WORDS = 30
 
 
 @dataclass(frozen=True)

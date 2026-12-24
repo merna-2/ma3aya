@@ -22,7 +22,7 @@ from pathlib import Path
 from cv_analyzer.sections import HEADER, Section, fuzzy_heading, split_sections
 from cv_analyzer.taxonomy import Taxonomy
 
-SCORING_VERSION = "cv-score-0.4-draft"
+SCORING_VERSION = "cv-score-0.5-draft"
 
 WEIGHTS = {  # master spec §4.1 — fixed
     "github_link": 20,
@@ -76,6 +76,7 @@ _TOKEN = re.compile(r"[A-Za-z]+(?:[-'][A-Za-z]+)*")
 # A word with an accented letter ("Française", "d'Égypte") is not English: drop it whole, so its
 # ASCII pieces ("aise", "gypte") are not read as typos (eval week 4, E4).
 _NON_ENGLISH_WORD = re.compile(r"[\w'’]*[\u00C0-\u024F][\w'’]*")
+HEADER_PROSE_MIN_WORDS = 8          # a header line this long is prose (a summary), not a name or contacts
 _BULLET_START = re.compile(r"^\s*(?:[-•*▪➢►●◦‣–]\s*)+")
 
 
@@ -248,13 +249,31 @@ def misspelled_words(sections: list[Section], skip: Iterable[str] = ()) -> list[
             fuzzy = fuzzy_heading(section.heading)
             if fuzzy:
                 typos.extend(fuzzy[1])
-        if section.name in (HEADER, "contact"):
+        if section.name == "contact":
             continue
+        lines = section.lines
+        if section.name == HEADER:                    # a summary with no heading sits in the header:
+            lines = [l for l in lines if len(_URLISH.sub(" ", l).split()) >= HEADER_PROSE_MIN_WORDS
+                     and not re.search(r"[\d|@]", l)]           # contact lines have numbers, "|" or "@"
         previous = ""
-        for line in section.lines:
+        carry = ""                                    # "manage-" at the end of a line + "ment" on the next
+        for line in lines:
             clean = _NON_ENGLISH_WORD.sub(" ", _URLISH.sub(" ", line))
             if _URLISH.search(previous) and previous.rstrip().endswith("/"):
                 clean = re.sub(r"^\s*\S+", " ", clean)     # rest of a link broken over two lines (E4)
+            if carry:
+                m = re.match(r"\s*([a-z]+)", clean)
+                if m:
+                    joined = carry + m.group(1)
+                    compound = known(carry) and known(m.group(1))    # "decision-" + "making"
+                    if not (known(joined) or compound) and joined not in skip and joined not in names:
+                        typos.append(joined)
+                    clean = clean[m.end():]
+                carry = ""
+            m = re.search(r"([A-Za-z]+)-\s*$", clean)
+            if m:
+                carry = m.group(1).lower()
+                clean = clean[:m.start()]
             previous = line
             tokens = _TOKEN.findall(clean)
             starts_bullet = bool(_BULLET_START.match(line))

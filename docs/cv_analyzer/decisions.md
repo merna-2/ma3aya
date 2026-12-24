@@ -57,6 +57,9 @@
 | F-09 | ⚠️ **بيغيّر الـ rubric، ومحتاج موافقة Merna (M11):** أول كلمة في الـ bullet بتتفحص حتى لو capital، إلا لو نفس الكلمة مكتوبة capital في مكان تاني في الـ CV | E4 · 2026-12-24 | `scoring.py`: `misspelled_words` |
 | F-10 | الكلمات اللي فيها حروف accented ("Française") كانت بتتقسم أجزاء وتطلع أخطاء | E4 · 2026-12-24 | `scoring.py`: `_NON_ENGLISH_WORD` |
 | F-11 | باقي link اتكسر على سطرين كان بيتحسب غلطة إملائية | E4 · 2026-12-24 | `scoring.py`: `misspelled_words` |
+| F-12 | Summary من غير عنوان في الـ header مكانش بيتفحص. سطر الـ header اللي فيه 8 كلمات أو أكتر، ومفيهوش أرقام ولا "\|" ولا "@"، بيتفحص (`ocr_eval.md` §5) | E5 · 2026-12-24 | `scoring.py`: `HEADER_PROSE_MIN_WORDS` |
+| F-13 | كلمة اتقسمت بـ "-" في آخر السطر بتتجمع قبل الفحص، والـ compound ("decision-making") مش غلطة | E5 · 2026-12-24 | `scoring.py`: `misspelled_words` |
+| F-14 | ⚠️ **ثابت جديد مؤقت، ومحتاج موافقة Merna (M13):** الـ CV اللي اتقرا بـ OCR وطلع منه أقل من 30 كلمة يعتبر low quality (`OCR_LOW_QUALITY_MIN_WORDS = 30`) | E5 · 2026-12-24 | `config.py` · `extraction.py`: `_ocr_quality` |
 
 ## ⏸️ متأجل
 

@@ -110,7 +110,10 @@ def scanned_pdf() -> bytes:
     font = _font(40)
     img = Image.new("RGB", (1654, 1100), "white")
     draw = ImageDraw.Draw(img)
-    for i, line in enumerate(["EDUCATION", "Computer Science student", "SKILLS", "Python Docker Git"]):
+    lines = ["EDUCATION", "Computer Science student at Benha University", "SKILLS", "Python Docker Git",
+             "PROJECTS", "Built a REST API with FastAPI and PostgreSQL", "Wrote unit tests for the payment service",
+             "EXPERIENCE", "Backend intern at a software company in Cairo", "Fixed bugs and reviewed pull requests"]
+    for i, line in enumerate(lines):
         draw.text((80, 80 + i * 90), line, fill="black", font=font)
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=A4)

@@ -32,10 +32,12 @@ def test_quality_summary_and_uncertain_words():
     assert uncertain == ["acommitted", "jin"]                # "docker" was also read clearly once
 
 
-@pytest.mark.parametrize("uncertain, total, low", [(3, 10, False), (31, 100, True), (0, 5, False), (5, 5, True)])
+@pytest.mark.parametrize("uncertain, total, low", [(3, 40, False), (31, 100, True), (0, 40, False), (13, 40, True),
+                                                   (0, 30, False), (0, 29, True)])
 def test_low_quality_threshold(uncertain, total, low):
+    # more than 30% uncertain -> low quality (D21); fewer than 30 words -> low quality (M13, E5)
     words = [("bad", 50.0)] * uncertain + [("good", 95.0)] * (total - uncertain)
-    assert _ocr_quality(words)[0]["low_quality"] is low       # more than 30% uncertain -> low quality
+    assert _ocr_quality(words)[0]["low_quality"] is low
 
 
 def test_no_words_no_summary():
@@ -157,3 +159,7 @@ def test_coloured_headings_and_a_white_on_blue_banner_are_read():
     result = extract_text(image_bytes(img, "PNG"), "cv.png")
     for word in ("Education", "Courses", "Volunteering", "Student"):
         assert word in result.text
+
+
+def test_min_words_constant():
+    assert C.OCR_LOW_QUALITY_MIN_WORDS == 30

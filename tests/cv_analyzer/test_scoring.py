@@ -249,3 +249,21 @@ def test_accented_words_are_not_split_into_typos():    # E4: "Université Franç
 def test_the_rest_of_a_link_on_the_next_line_is_not_a_typo():     # E4
     text = "Ali\n\nTRAINING\nPolymer clay course\nhttps://www.example.gov.eg/ar-eg/Pages/\nexample-initiative initiative\n"
     assert _typos(text) == []
+
+
+def test_a_summary_with_no_heading_is_checked():       # E5: the summary sat in the header
+    text = ("Sara Ali\nsara@example.com | +20 100 000 0001\n"
+            "I am a computer science student who likes to unocver insights in data and build models.\n"
+            "\nSKILLS\nPython\n")
+    assert _typos(text) == ["unocver"]
+
+
+def test_a_contact_line_in_the_header_is_not_checked():
+    text = "Sara Ali\nEl shorouk city, Cairo % 01000000001 @ sara@example.com\n\nSKILLS\nPython\n"
+    assert _typos(text) == []
+
+
+def test_a_word_split_at_the_end_of_a_line():          # E5: "manage-" / "ment"
+    text = ("Ali\n\nSUMMARY\nStudent with experience in competitive programming and network manage-\n"
+            "ment and fast decision-\nmaking skills, and good orgnaiz-\nation.\n")
+    assert _typos(text) == ["orgnaization"]

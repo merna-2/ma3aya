@@ -1,6 +1,6 @@
 # Ma3aya — CV Analyzer (NLP & CV)
 
-**Owner:** Nayera · **Stages done:** 1 (Text Extraction) + 2 (Sections & Skills) + 3 (CV Score — draft) من 5 · **Versions:** `extract-0.4` · `cv-0.4` · `cv-score-0.4-draft` · Taxonomy v2
+**Owner:** Nayera · **Stages done:** 1 (Text Extraction) + 2 (Sections & Skills) + 3 (CV Score — draft) من 5 · **Versions:** `extract-0.5` · `cv-0.5` · `cv-score-0.5-draft` · Taxonomy v2
 
 الـ module ده بياخد ملف CV (PDF أو DOCX أو صورة PNG/JPG)، ويطلّع منه النص، ويقسّمه لأقسام، ويستخرج المهارات كـ **Canonical Skill IDs** من الـ Taxonomy بتاعة Aya، ويطلّع كمان قايمة بالمصطلحات اللي مالقاش ليها مقابل (`unmatched_terms`). الـ extraction (Stage 1) مكتوب كجزء من الـ **Central Document Processing Service** (master spec §9)، فمابيعرفش حاجة عن المهارات، وينفع يتستخدم بعد كده في رفع الـ curriculum.
 

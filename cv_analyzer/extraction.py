@@ -30,9 +30,9 @@ from pdfplumber.utils.exceptions import PdfminerException
 
 from cv_analyzer import errors
 from cv_analyzer.config import (DEFAULT_CONFIG, IMAGE_FILE_EXTENSIONS, OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE,
-                                OCR_BLANK_PAGE_MAX_WORDS, OCR_MIN_CONFIDENCE, SUPPORTED_EXTENSIONS, ExtractionConfig)
+                                OCR_BLANK_PAGE_MAX_WORDS, OCR_LOW_QUALITY_MIN_WORDS, OCR_MIN_CONFIDENCE, SUPPORTED_EXTENSIONS, ExtractionConfig)
 
-EXTRACTOR_VERSION = "extract-0.4"
+EXTRACTOR_VERSION = "extract-0.5"
 
 PDF_MAGIC = b"%PDF-"
 ZIP_MAGIC = b"PK\x03\x04"
@@ -419,7 +419,8 @@ def _ocr_quality(words: list[tuple[str, float]]) -> tuple[dict | None, list[str]
         "words": len(confidences),
         "mean_confidence": round(sum(confidences) / len(confidences), 1),
         "uncertain_share": round(uncertain_share, 3),
-        "low_quality": uncertain_share > OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE,
+        "low_quality": (uncertain_share > OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE
+                        or len(confidences) < OCR_LOW_QUALITY_MIN_WORDS),
     }
     return quality, sorted(w for w, c in best.items() if c < OCR_MIN_CONFIDENCE)
 
