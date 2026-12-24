@@ -39,7 +39,7 @@
 |---|---|---|---|
 | F-04 | `GitHub: github.com/x` في الـ header كان بيطلّع مهارة `git`، لأن الـ URL كان بيتشال وكلمة "GitHub" بتفضل | الكلمة اللي قبل link على طول (GitHub وGitLab وLinkedIn وKaggle وPortfolio وWebsite) بقت اسم للـ link، ومش مهارة. وكلمة "GitHub" في جملة أو في قايمة Skills لسه بتتحسب | 3 FP راحوا في set B (CV-04 وCV-05 وCV-09) |
 | F-05 | "screenshots" كانت بتتحسب غلطة إملائية | اتضافت `screenshot` و`screenshots` لـ `tech_vocabulary.txt` | false typo راح في set A (CV-01) |
-| F-06 | **CV نصي معمول من template صفحته الأخيرة أشكال بس** (set B CV-08). الـ OCR على الصفحة دي لقى كلمة واحدة "noise" بثقة 35، فالـ uncertain share بقى 100%، والـ CV كله بقى `ocr_low_quality` وخسر الـ score | الصفحة اللي الـ OCR يلاقي فيها **أقل من 5 كلمات** (`OCR_BLANK_PAGE_MAX_WORDS`) تعتبر فاضية، والـ OCR بتاعها بيتشال. الصفحة لسه بتتسجل في `ocr_pages` | الـ CV بقى بياخد score (50) بدل ما يبقى من غير score. **⚠️ ثابت جديد مؤقت ومحتاج موافقة Merna (M10)** |
+| F-06 | **CV نصي معمول من template صفحته الأخيرة أشكال بس** (set B CV-08). الـ OCR على الصفحة دي لقى كلمة واحدة "noise" بثقة 35، فالـ uncertain share بقى 100%، والـ CV كله بقى `ocr_low_quality` وخسر الـ score | الصفحة اللي الـ OCR يلاقي فيها **أقل من 5 كلمات** (`OCR_BLANK_PAGE_MAX_WORDS`) تعتبر فاضية، والـ OCR بتاعها بيتشال. الصفحة لسه بتتسجل في `ocr_pages` | الـ CV بقى بياخد score (50) بدل ما يبقى من غير score. ✅ ثابت مؤقت، Merna وافقت (M10) |
 
 **الـ tests:**
 - قبل الإصلاحات: 372.
@@ -125,4 +125,37 @@
 ## 7. الثوابت المؤقتة
 
 - **`OCR_MIN_CONFIDENCE = 85` و`OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE = 0.30`:** العينة دي مافيهاش CVs متصورة أو scanned، غير صفحة الـ template في B-08. يعني مفيش دليل جديد، **ومش بقترح تغيير**. والتأكيد محتاج صور CVs حقيقية (E4 لسه مفتوح).
-- **`OCR_BLANK_PAGE_MAX_WORDS = 5`:** جديد (F-06) ومحتاج موافقة Merna (M10).
+- **`OCR_BLANK_PAGE_MAX_WORDS = 5`:** جديد (F-06)، ✅ Merna وافقت عليه كثابت مؤقت (M10).
+
+## 8. بعد taxonomy 2026-12-23 (رد Aya على A8 وA9)
+
+| المقياس | Set A قبل | Set A بعد | Set B قبل | Set B بعد |
+|---|---|---|---|---|
+| Skill precision | 1.000 | 1.000 | 0.987 | **1.000** |
+| Skill recall | 0.936 | **0.968** | 0.987 | 0.987 |
+| Level accuracy | 0.973 | **0.980** | 0.932 | **0.959** |
+
+**اللي اتحسّن:**
+- 5 مهارات بقت بتتمسك في set A، من aliases `responsive layouts` و`offline support` و`scripts for automation`، ومن نقل `shell scripting`.
+- الـ FP بتاع "command-line task tracker" راح، لأن `command line` بقت `list_only`.
+
+**اللي اتأثر بتعليمات `list_only` الجديدة:**
+- A-14 "Saved entries in local storage" بقت مابتتمسكش، لأن `local storage` بقت `list_only`.
+- B-09 "Created visualizations": الـ level نزل لـ 1، لأن `visualization` بقت `list_only`.
+
+**الجمل اللي لسه فايتة (A10، لـ Aya عشان aliases من كلمتين):**
+
+| الـ CV | الجملة | المهارة المتوقعة | اللي فات |
+|---|---|---|---|
+| A-02 | "Wrote RESTful services in Node for a parcel tracking screen." · "Built an Express API with MongoDB…" | `nodejs_express` | level 2 |
+| A-05 | "…using ReactJS and TS" | `typescript` | level 2 |
+| A-06 | "Made every page responsive on phones and tablets." | `responsive_design` | المهارة |
+| A-09 | "…explained seasonal patterns using statistics." | `statistics` | level 2 |
+| A-10 | "B.Sc. Statistics and Computer Science" (Education) | `statistics` | المهارة |
+| A-14 | "Saved entries in local storage so the app works offline." | `local_storage_offline` | المهارة |
+| A-14 | "Organized screen navigation with a tab layout." | `mobile_state_nav` | المهارة |
+| A-17 | "Collected logs from 12 servers into one place for monitoring." | `monitoring_logging` | المهارة |
+| B-01 | "Designed PostgreSQL tables…" | `db_design` | المهارة |
+| B-09 | "Cleaned and preprocessed a dataset…" | `data_cleaning` | level 2 |
+| B-09 | "Created visualizations to analyze monthly sales trends." | `data_viz` | level 2 |
+| B-09 | "Evaluated models using accuracy, precision, recall, and F1-score." | `ml_fundamentals` | level 2 |

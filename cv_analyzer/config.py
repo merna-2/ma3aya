@@ -21,7 +21,7 @@ OCR_MIN_CONFIDENCE = 85
 # of its OCR words have confidence below OCR_MIN_CONFIDENCE. Measured: readable CVs 2%–14%,
 # blurred or heavily compressed copies 40%–100% (docs/cv_analyzer/ocr_eval.md).
 OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE = 0.30
-# PROVISIONAL — needs Merna's approval (eval week 4, set B CV-08). A PDF page whose OCR finds fewer
+# PROVISIONAL like the two above — approved by Merna 2026-12-23 (M10; eval week 4, set B CV-08). A PDF page whose OCR finds fewer
 # words than this is a blank or decorative page (a template background, icons): its OCR output is
 # dropped, so a few noise words cannot mark a whole text CV as low quality.
 OCR_BLANK_PAGE_MAX_WORDS = 5

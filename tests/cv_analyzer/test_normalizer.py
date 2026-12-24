@@ -87,7 +87,7 @@ def test_taxonomy_v3_aliases():
 
 def test_list_only_comes_from_the_data():
     taxonomy = Taxonomy.load()
-    assert taxonomy.list_only is not None and len(taxonomy.list_only) == 40
+    assert taxonomy.list_only is not None and len(taxonomy.list_only) == 54     # taxonomy 2026-12-23 (aliases v3)
     assert {"rest", "statistics", "algorithms", "ml", "rag"} <= taxonomy.list_only
 
 
@@ -95,5 +95,5 @@ def test_data_list_only_replaces_the_code_list(normalizer):
     # "statistics" is list_only in Aya's file: a sentence does not count it, a skill list does
     assert codes(normalizer, "I enjoy statistics a lot") == []
     assert codes(normalizer, "Statistics", list_context=True) == ["statistics"]
-    # "data science" was only in the old code list; the data does not mark it, so it counts in a sentence
-    assert "data science" not in normalizer.taxonomy.list_only
+    # "feature extraction" was only in the old code list; Aya kept it 0, so it counts in a sentence
+    assert "feature extraction" not in normalizer.taxonomy.list_only

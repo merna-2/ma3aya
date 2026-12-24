@@ -25,9 +25,9 @@ rest_api,api development,0
 rest_api,web apis,0
 linux_cli,linux,0
 linux_cli,bash,0
-linux_cli,shell scripting,0
+scripting_automation,shell scripting,0
 linux_cli,unix,0
-linux_cli,command line,0
+linux_cli,command line,1
 linux_cli,terminal,1
 linux_cli,ubuntu,0
 dsa,data structures,0
@@ -43,7 +43,7 @@ oop,design patterns,0
 http_web,http,0
 http_web,https,0
 http_web,web fundamentals,0
-http_web,web basics,0
+http_web,web basics,1
 unit_testing,pytest,0
 unit_testing,unittest,0
 unit_testing,junit,0
@@ -76,7 +76,7 @@ db_design,schema design,0
 db_design,database modeling,0
 db_design,normalization,1
 db_design,erd,0
-db_design,data modeling,0
+db_design,data modeling,1
 orm,sqlalchemy,0
 orm,django orm,0
 orm,hibernate,0
@@ -188,7 +188,7 @@ pandas_numpy,data manipulation,0
 pandas_numpy,data wrangling,0
 pandas_numpy,scipy,0
 data_cleaning,data preprocessing,0
-data_cleaning,data preparation,0
+data_cleaning,data preparation,1
 data_cleaning,preprocessing,1
 data_cleaning,data cleansing,0
 data_cleaning,etl,0
@@ -197,7 +197,7 @@ data_viz,data visualisation,0
 data_viz,matplotlib,0
 data_viz,seaborn,0
 data_viz,plotly,0
-data_viz,visualization,0
+data_viz,visualization,1
 dashboards_bi,power bi,0
 dashboards_bi,powerbi,0
 dashboards_bi,tableau,0
@@ -218,7 +218,7 @@ ml_fundamentals,unsupervised learning,0
 ml_fundamentals,classification,1
 ml_fundamentals,regression,1
 ml_fundamentals,clustering,1
-ml_fundamentals,data science,0
+ml_fundamentals,data science,1
 scikit_learn,sklearn,0
 scikit_learn,scikit-learn,0
 scikit_learn,scikit learn,0
@@ -238,7 +238,7 @@ deep_learning,neural networks,0
 deep_learning,pytorch,0
 deep_learning,tensorflow,0
 deep_learning,keras,0
-deep_learning,cnn,0
+deep_learning,cnn,1
 deep_learning,rnn,0
 deep_learning,lstm,0
 deep_learning,computer vision,0
@@ -249,14 +249,14 @@ nlp_basics,spacy,0
 nlp_basics,nltk,0
 nlp_basics,text mining,0
 nlp_basics,word embeddings,0
-nlp_basics,transformers,0
+nlp_basics,transformers,1
 nlp_basics,hugging face,0
 nlp_basics,llm,0
 nlp_basics,sentence transformers,0
 mobile_fundamentals,mobile development,0
 mobile_fundamentals,mobile app development,0
-mobile_fundamentals,mobile apps,0
-mobile_fundamentals,app development,0
+mobile_fundamentals,mobile apps,1
+mobile_fundamentals,app development,1
 mobile_fundamentals,ios development,0
 mobile_fundamentals,swift,1
 mobile_fundamentals,swiftui,0
@@ -276,8 +276,8 @@ react_native,expo go,0
 mobile_ui_guidelines,material design,0
 mobile_ui_guidelines,human interface guidelines,0
 mobile_ui_guidelines,hig,1
-mobile_ui_guidelines,mobile ui,0
-mobile_ui_guidelines,mobile ux,0
+mobile_ui_guidelines,mobile ui,1
+mobile_ui_guidelines,mobile ux,1
 mobile_state_nav,bloc,0
 mobile_state_nav,riverpod,0
 mobile_state_nav,getx,0
@@ -290,8 +290,8 @@ local_storage_offline,async storage,0
 local_storage_offline,room database,0
 local_storage_offline,core data,0
 local_storage_offline,offline first,0
-local_storage_offline,local storage,0
-local_storage_offline,secure storage,0
+local_storage_offline,local storage,1
+local_storage_offline,secure storage,1
 push_notifications,firebase cloud messaging,0
 push_notifications,fcm,0
 push_notifications,apns,0
@@ -387,3 +387,12 @@ nlp_basics,prompt engineering,0
 mobile_state_nav,provider package,0
 mobile_state_nav,flutter provider,0
 nodejs_express,node js,0
+responsive_design,responsive layout,0
+responsive_design,responsive layouts,0
+responsive_design,responsive styling,0
+local_storage_offline,offline support,0
+scripting_automation,scripts for automation,0
+frontend_testing,frontend tests,0
+frontend_testing,front end tests,0
+frontend_testing,front-end tests,0
+statistics,statistics and probability,0

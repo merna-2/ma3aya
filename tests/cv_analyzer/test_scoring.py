@@ -43,7 +43,10 @@ def test_complete_cv_scores_100():
     ("github.com/test-student", 20),
     ("https://www.github.com/Test-Student/repo", 20),
     ("GitHub: github.com/features", 0),      # a GitHub page, not a profile
-    ("gitlab.com/test-student", 0),          # spec says GitHub
+    ("gitlab.com/test-student", 20),         # R1: GitLab and Bitbucket count
+    ("https://bitbucket.org/test_student/app", 20),
+    ("gitlab.com/explore", 0),
+    ("bitbucket.org/product", 0),
     ("I use GitHub every day", 0),           # the word is not a link
 ])
 def test_github(text, points):

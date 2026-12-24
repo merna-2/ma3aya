@@ -44,8 +44,17 @@ SECTION_ITEMS = ("contact", "summary", "education", "skills", "experience_or_pro
 REASON_OCR_LOW_QUALITY = "ocr_low_quality"
 
 _DATA = Path(__file__).parent / "data"
-_GITHUB = re.compile(r"(?:https?://)?(?:www\.)?github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))(?:/[\w.-]+)?", re.I)
-_GITHUB_RESERVED = {"features", "about", "pricing", "login", "join", "topics", "explore", "settings", "orgs"}
+# R1 (Merna, 2026-12-23): a public code profile on GitHub, GitLab or Bitbucket counts.
+# The criterion keeps its contract name `github_link`.
+_CODE_PROFILE = re.compile(
+    r"(?:https?://)?(?:www\.)?(github\.com|gitlab\.com|bitbucket\.org)/([A-Za-z0-9](?:[A-Za-z0-9_.-]{0,38}))(?:/[\w.-]+)?",
+    re.I)
+_CODE_HOST_RESERVED = {
+    "github.com": {"features", "about", "pricing", "login", "join", "topics", "explore", "settings", "orgs",
+                   "marketplace", "enterprise", "sponsors"},
+    "gitlab.com": {"explore", "users", "help", "dashboard", "-", "projects", "groups", "search", "admin"},
+    "bitbucket.org": {"product", "account", "dashboard", "site", "repo", "workspace"},
+}
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PHONE = re.compile(r"(?:\+?\d[\d\s().-]{7,}\d)")
 _URLISH = re.compile(r"\S+@\S+|(?:https?://|www\.)\S+|\b[\w.-]+\.(?:com|io|dev|net|org|co|ai)(?![A-Za-z])(?:/\S*)?"
@@ -148,12 +157,12 @@ def score_cv(text: str, links: list[str] | None = None, extraction_method: str =
     return CVScore(value=value, breakdown=breakdown, feedback=_feedback(breakdown))
 
 
-# ------------------------------------------------------------------ 1. GitHub link (20)
+# ------------------------------------------------------------------ 1. GitHub / GitLab / Bitbucket link (20)
 
 def _github(text: str, links: list[str]) -> CriterionResult:
     for candidate in [*links, text]:
-        for m in _GITHUB.finditer(candidate):
-            if m.group(1).lower() not in _GITHUB_RESERVED:
+        for m in _CODE_PROFILE.finditer(candidate):
+            if m.group(2).lower() not in _CODE_HOST_RESERVED[m.group(1).lower()]:
                 url = m.group(0)
                 return CriterionResult("github_link", WEIGHTS["github_link"], WEIGHTS["github_link"], {"url": url})
     return CriterionResult("github_link", 0, WEIGHTS["github_link"], {"url": None})
@@ -283,7 +292,7 @@ _FEEDBACK = {
     "github_link": "Add a link to your GitHub profile so reviewers can see your code.",
     "quantified_achievements": "Add numbers to your achievements — how many users, how much faster, "
                                "what percentage, how many features.",
-    "spelling": "Fix the spelling mistakes we found: {words}.",
+    "spelling": "Check these words — they may be misspelled: {words}",   # N3, Merna 2026-12-23
     "section_completeness": "Add the missing CV sections: {missing}.",
 }
 _SECTION_LABELS = {"contact": "contact details", "summary": "Summary", "education": "Education",
