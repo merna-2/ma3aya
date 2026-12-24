@@ -62,6 +62,15 @@ class DemandTable:
 
 
 @dataclass(frozen=True)
+class CvSource:
+    """Which CV analysis the cv_score came from (D-C15), so the interface can say
+    "from your CV analyzed on <date>" without computing anything."""
+
+    cv_id: str | int
+    analyzed_at: datetime  # timezone-aware
+
+
+@dataclass(frozen=True)
 class ReadinessInput:
     """Everything the engine needs, already fetched by the caller.
 
@@ -77,6 +86,7 @@ class ReadinessInput:
     student_skills: Sequence[StudentSkill]
     skill_names: Mapping[str, str]  # skill catalog: code -> display name
     skill_demand: DemandTable | None = None
+    cv_source: CvSource | None = None  # None -> "cv_source": null in the response
 
 
 # ---------------------------------------------------------------- internals
@@ -145,3 +155,4 @@ class ReadinessResult:
     demand_source: str
     generated_at: datetime
     warnings: Sequence[str] = field(default_factory=tuple)
+    cv_source: CvSource | None = None

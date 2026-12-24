@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-SOURCE = ROOT / "app/api_examples.json"
+SOURCE = ROOT / "app"
 
 TOKENS = """
 pm.expect(data.access_token).to.be.a('string').and.not.empty;
@@ -218,6 +218,7 @@ def export_collection(release, entries):
 
 
 if __name__ == "__main__":
-    loaded_entries = json.loads(SOURCE.read_text(encoding="utf-8"))
     for version in (1, 2, 3):
+        filename = "api_examples.json" if version >= 3 else "api_examples_v2.json"
+        loaded_entries = json.loads((SOURCE / filename).read_text(encoding="utf-8"))
         export_collection(version, loaded_entries)

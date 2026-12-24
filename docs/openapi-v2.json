@@ -2042,7 +2042,14 @@
             "title": "Gap"
           },
           "market_demand": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Market Demand"
           },
           "dependency_importance": {
@@ -2061,6 +2068,35 @@
               "met"
             ],
             "title": "Status"
+          },
+          "requirement_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requirement Type"
+          },
+          "alternative_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternative Group"
+          },
+          "alternative_skill_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Alternative Skill Ids"
           }
         },
         "type": "object",
@@ -2395,10 +2431,15 @@
             "title": "Mode"
           },
           "demand_source": {
-            "type": "string",
-            "const": "academic_demo_seed",
-            "title": "Demand Source",
-            "default": "academic_demo_seed"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demand Source"
           },
           "items": {
             "items": {

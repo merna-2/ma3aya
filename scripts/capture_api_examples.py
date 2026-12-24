@@ -9,8 +9,10 @@ from tempfile import TemporaryDirectory
 from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 
 from app.main import create_app
+from app.models import Question
 from app.roadmap import today
 from app.settings import Settings
 
@@ -103,8 +105,8 @@ def run_walkthrough(client: TestClient):
     api("GET", "/assessments/{assessment_id}", "عرض أسئلة محاولة موجودة",
         "حط id اللي رجع من إنشاء الـ Assessment في الـ URL. مفيش body. الخيارات بتظهر من غير مفاتيح الإجابات.",
         parameters=attempt_vars)
-    catalog = json.loads((ROOT / "migrations/data/0002_catalog.json").read_text(encoding="utf-8"))
-    answer_keys = {row["id"]: row["correct_index"] for row in catalog["question_bank"]}
+    with client.app.state.session_factory() as db:
+        answer_keys = dict(db.execute(select(Question.id, Question.correct_index)).all())
     answers = {"answers": [
         {"question_id": question["id"], "option_index": (answer_keys[question["id"]] + 1) % len(question["options"])}
         for question in attempt["questions"]

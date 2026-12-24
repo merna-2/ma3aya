@@ -1,6 +1,6 @@
 from typing import Literal
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 
@@ -63,24 +63,33 @@ def profile_response(profile: StudentProfile):
 
 
 @router.get("/careers", tags=["Catalog"])
-def list_careers(db: DB, _student: CurrentStudent) -> CareersOut:
-    careers = db.scalars(select(Career).order_by(Career.name))
+def list_careers(request: Request, db: DB, _student: CurrentStudent) -> CareersOut:
+    query = select(Career).order_by(Career.name, Career.id)
+    if request.app.state.settings.release >= 3:
+        query = query.where(Career.is_active)
+    careers = db.scalars(query)
     return CareersOut(items=[CareerOut.model_validate(career) for career in careers])
 
 
 @router.get("/skills", tags=["Catalog"])
-def list_skills(db: DB, _student: CurrentStudent) -> list[SkillOut]:
-    return [SkillOut.model_validate(skill) for skill in db.scalars(select(Skill).order_by(Skill.name))]
+def list_skills(request: Request, db: DB, _student: CurrentStudent) -> list[SkillOut]:
+    query = select(Skill).order_by(Skill.name, Skill.id)
+    if request.app.state.settings.release >= 3:
+        query = query.where(Skill.is_current)
+    return [SkillOut.model_validate(skill) for skill in db.scalars(query)]
 
 
 @router.get("/skills/resolve", tags=["Catalog"], responses=errors(404))
-def resolve_skill(name: str, db: DB, _student: CurrentStudent) -> SkillOut:
+def resolve_skill(name: str, request: Request, db: DB, _student: CurrentStudent) -> SkillOut:
     key = name.strip().casefold()
+    current_only = request.app.state.settings.release >= 3
     skill = db.get(Skill, key)
-    if skill is None:
+    if skill is None or (current_only and not skill.is_current):
         alias = db.get(SkillAlias, key)
         skill = db.get(Skill, alias.skill_id) if alias else None
-    if skill is None:
+    if skill is None and current_only and "-" in key:
+        skill = db.get(Skill, key.replace("-", "_"))
+    if skill is None or (current_only and not skill.is_current):
         raise APIError(404, "skill_not_found", "No canonical skill matches this name.")
     return SkillOut.model_validate(skill)
 
@@ -91,15 +100,18 @@ def read_onboarding(db: DB, student: CurrentStudent) -> OnboardingOut:
 
 
 @router.put("/onboarding", tags=["Onboarding"], responses=errors(404))
-def update_onboarding(data: OnboardingInput, db: DB, student: CurrentStudent) -> OnboardingOut:
+def update_onboarding(data: OnboardingInput, request: Request, db: DB, student: CurrentStudent) -> OnboardingOut:
     lock_student(db, student)
-    if data.career_id is not None and db.get(Career, data.career_id) is None:
-        raise APIError(404, "career_not_found", "Choose a career from the catalog.")
+    profile = db.get(StudentProfile, student.id)
+    if data.career_id is not None:
+        career = db.get(Career, data.career_id)
+        keeping_current = profile is not None and profile.career_id == data.career_id
+        if career is None or (request.app.state.settings.release >= 3 and not career.is_active and not keeping_current):
+            raise APIError(404, "career_not_found", "Choose a career from the active catalog.")
     values = data.model_dump()
     values["goal"] = data.goal.strip()
     if not values["goal"]:
         raise APIError(422, "invalid_goal", "Goal cannot be blank.")
-    profile = db.get(StudentProfile, student.id)
     if profile is None:
         profile = StudentProfile(student_id=student.id, **values)
         db.add(profile)

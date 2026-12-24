@@ -75,4 +75,5 @@ class EmployabilityEngine:
             demand_source=inp.skill_demand.source if inp.skill_demand else DEFAULT_DEMAND_SOURCE,
             generated_at=self._clock(),
             warnings=tuple(warnings),
+            cv_source=inp.cv_source,
         )

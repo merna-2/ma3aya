@@ -11,7 +11,7 @@ import copy
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import timezone
+from datetime import datetime, timezone
 from typing import Any
 
 from .bias import bias_statement
@@ -68,9 +68,19 @@ def _gap(s: SkillItem) -> Body:
 
 def _generated_at(r: ReadinessResult) -> str:
     """ISO-8601 UTC with 'Z' (spec §5.2). Naive datetimes are rejected."""
-    if r.generated_at.tzinfo is None:
-        raise InvalidDataError("generated_at must be timezone-aware")
-    return r.generated_at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return _utc(r.generated_at, "generated_at")
+
+
+def _utc(dt: datetime, name: str) -> str:
+    if dt.tzinfo is None:
+        raise InvalidDataError(f"{name} must be timezone-aware")
+    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _cv_source(r: ReadinessResult) -> Body | None:
+    if r.cv_source is None:
+        return None
+    return {"cv_id": r.cv_source.cv_id, "analyzed_at": _utc(r.cv_source.analyzed_at, "cv_source.analyzed_at")}
 
 
 def success_body(r: ReadinessResult, *, is_stale: bool = False) -> Body:
@@ -103,6 +113,7 @@ def success_body(r: ReadinessResult, *, is_stale: bool = False) -> Body:
                 "assessment_score": _c(r.raw.assessment_score),
                 "role_fit": _c(r.raw.role_fit),
             },
+            "cv_source": _cv_source(r),
             "general_model": {"method": SCORE_TYPE, "ml_component": ML_COMPONENT_STATUS},
             "role_fit_method": ROLE_FIT_METHOD,
             "demand_source": r.demand_source,
@@ -165,4 +176,10 @@ def get_readiness(
         if previous is None:
             return UNAVAILABLE
         return ReadinessOutcome(200, stale_body(previous))
-    return ReadinessOutcome(200, success_body(result))
+    try:
+        body = success_body(result)
+    except InvalidDataError:
+        # Same rule for fields only needed to build the body (generated_at, cv_source): 500, never a crash.
+        log.exception("readiness response contract violation")
+        return INTERNAL
+    return ReadinessOutcome(200, body)

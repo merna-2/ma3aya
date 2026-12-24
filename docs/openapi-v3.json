@@ -128,7 +128,7 @@
                       "error": {
                         "code": "email_taken",
                         "message": "An account already uses this email.",
-                        "details": null
+                        "details": {}
                       }
                     }
                   }
@@ -210,7 +210,7 @@
                       "error": {
                         "code": "unauthorized",
                         "message": "Invalid email or password.",
-                        "details": null
+                        "details": {}
                       }
                     }
                   }
@@ -411,48 +411,20 @@
                           "name": "Backend Development"
                         },
                         {
-                          "id": "cybersecurity",
-                          "name": "Cybersecurity"
+                          "id": "data_ai",
+                          "name": "Data / AI"
                         },
                         {
-                          "id": "data-science",
-                          "name": "Data Science / Analytics"
-                        },
-                        {
-                          "id": "devops",
+                          "id": "devops_cloud",
                           "name": "DevOps / Cloud"
-                        },
-                        {
-                          "id": "embedded-iot",
-                          "name": "Embedded / IoT"
                         },
                         {
                           "id": "frontend",
                           "name": "Frontend Development"
                         },
                         {
-                          "id": "full-stack",
-                          "name": "Full-Stack Development"
-                        },
-                        {
-                          "id": "game-development",
-                          "name": "Game Development"
-                        },
-                        {
-                          "id": "ml-ai",
-                          "name": "Machine Learning / AI"
-                        },
-                        {
                           "id": "mobile",
                           "name": "Mobile Development"
-                        },
-                        {
-                          "id": "qa-testing",
-                          "name": "QA / Testing"
-                        },
-                        {
-                          "id": "ui-ux",
-                          "name": "UI / UX Engineering"
                         }
                       ],
                       "exploration_available": true
@@ -514,112 +486,228 @@
                   "Success": {
                     "value": [
                       {
-                        "id": "api-testing",
-                        "name": "API Testing"
+                        "id": "android_kotlin",
+                        "name": "Android & Kotlin"
                       },
                       {
-                        "id": "ci-cd",
-                        "name": "CI/CD"
+                        "id": "app_release",
+                        "name": "App Signing & Store Release"
                       },
                       {
-                        "id": "containers",
-                        "name": "Containers and Docker"
+                        "id": "auth_jwt",
+                        "name": "Authentication & JWT"
                       },
                       {
-                        "id": "data-analysis",
-                        "name": "Data Analysis"
+                        "id": "ci_cd",
+                        "name": "CI/CD Pipelines"
                       },
                       {
-                        "id": "deployment",
-                        "name": "Deployment"
+                        "id": "css_frameworks",
+                        "name": "CSS Frameworks (Tailwind / Bootstrap)"
                       },
                       {
-                        "id": "electronics",
-                        "name": "Digital Electronics"
+                        "id": "redis_caching",
+                        "name": "Caching & Redis"
                       },
                       {
-                        "id": "embedded-c",
-                        "name": "Embedded C"
+                        "id": "cloud_basics",
+                        "name": "Cloud Fundamentals (AWS/Azure/GCP)"
+                      },
+                      {
+                        "id": "cloud_security_iam",
+                        "name": "Cloud Security & IAM"
+                      },
+                      {
+                        "id": "dashboards_bi",
+                        "name": "Dashboards & BI Tools"
+                      },
+                      {
+                        "id": "data_cleaning",
+                        "name": "Data Cleaning & Preprocessing"
+                      },
+                      {
+                        "id": "dsa",
+                        "name": "Data Structures & Algorithms"
+                      },
+                      {
+                        "id": "data_viz",
+                        "name": "Data Visualization"
+                      },
+                      {
+                        "id": "db_design",
+                        "name": "Database Design"
+                      },
+                      {
+                        "id": "deep_learning",
+                        "name": "Deep Learning"
+                      },
+                      {
+                        "id": "docker",
+                        "name": "Docker & Containers"
                       },
                       {
                         "id": "fastapi",
-                        "name": "FastAPI"
+                        "name": "FastAPI / Python Web Frameworks"
                       },
                       {
-                        "id": "game-loop",
-                        "name": "Game Loop Design"
+                        "id": "feature_engineering",
+                        "name": "Feature Engineering"
+                      },
+                      {
+                        "id": "flutter_dart",
+                        "name": "Flutter & Dart"
+                      },
+                      {
+                        "id": "frontend_testing",
+                        "name": "Frontend Testing"
                       },
                       {
                         "id": "git",
-                        "name": "Git"
+                        "name": "Git & GitHub"
                       },
                       {
-                        "id": "html-css",
-                        "name": "HTML and CSS"
+                        "id": "html_css",
+                        "name": "HTML & CSS"
                       },
                       {
-                        "id": "http",
-                        "name": "HTTP and REST"
+                        "id": "http_web",
+                        "name": "HTTP & Web Fundamentals"
+                      },
+                      {
+                        "id": "iac_terraform",
+                        "name": "Infrastructure as Code (Terraform)"
                       },
                       {
                         "id": "javascript",
                         "name": "JavaScript"
                       },
                       {
-                        "id": "linux",
-                        "name": "Linux Fundamentals"
+                        "id": "kubernetes",
+                        "name": "Kubernetes"
                       },
                       {
-                        "id": "machine-learning",
-                        "name": "Machine Learning"
+                        "id": "linux_cli",
+                        "name": "Linux & Command Line"
                       },
                       {
-                        "id": "mobile-ui",
-                        "name": "Mobile UI Development"
+                        "id": "local_storage_offline",
+                        "name": "Local Storage & Offline Support"
                       },
                       {
-                        "id": "networking",
-                        "name": "Networking"
+                        "id": "ml_fundamentals",
+                        "name": "Machine Learning Fundamentals"
+                      },
+                      {
+                        "id": "mobile_fundamentals",
+                        "name": "Mobile Development Fundamentals"
+                      },
+                      {
+                        "id": "mobile_state_nav",
+                        "name": "Mobile State & Navigation"
+                      },
+                      {
+                        "id": "mobile_ui_guidelines",
+                        "name": "Mobile UI Guidelines"
+                      },
+                      {
+                        "id": "model_evaluation",
+                        "name": "Model Evaluation"
+                      },
+                      {
+                        "id": "monitoring_logging",
+                        "name": "Monitoring & Logging"
+                      },
+                      {
+                        "id": "nlp_basics",
+                        "name": "NLP Basics"
+                      },
+                      {
+                        "id": "networking_basics",
+                        "name": "Networking Basics"
+                      },
+                      {
+                        "id": "mongodb_nosql",
+                        "name": "NoSQL & MongoDB"
+                      },
+                      {
+                        "id": "nodejs_express",
+                        "name": "Node.js & Express"
+                      },
+                      {
+                        "id": "orm",
+                        "name": "ORM (SQLAlchemy / Prisma)"
                       },
                       {
                         "id": "oop",
                         "name": "Object-Oriented Programming"
                       },
                       {
-                        "id": "problem-solving",
-                        "name": "Problem Solving"
+                        "id": "pandas_numpy",
+                        "name": "Pandas & NumPy"
                       },
                       {
-                        "id": "programming",
-                        "name": "Programming Basics"
+                        "id": "push_notifications",
+                        "name": "Push Notifications"
                       },
                       {
                         "id": "python",
                         "name": "Python"
                       },
                       {
+                        "id": "rest_api",
+                        "name": "REST APIs"
+                      },
+                      {
                         "id": "react",
                         "name": "React"
+                      },
+                      {
+                        "id": "react_native",
+                        "name": "React Native"
+                      },
+                      {
+                        "id": "responsive_design",
+                        "name": "Responsive Design"
                       },
                       {
                         "id": "sql",
                         "name": "SQL"
                       },
                       {
-                        "id": "secure-design",
-                        "name": "Secure Design"
+                        "id": "scikit_learn",
+                        "name": "Scikit-learn"
                       },
                       {
-                        "id": "testing",
-                        "name": "Software Testing"
+                        "id": "scripting_automation",
+                        "name": "Scripting & Automation"
+                      },
+                      {
+                        "id": "state_management",
+                        "name": "State Management & Data Fetching"
                       },
                       {
                         "id": "statistics",
-                        "name": "Statistics"
+                        "name": "Statistics & Probability"
                       },
                       {
-                        "id": "ux-design",
-                        "name": "UX Design"
+                        "id": "system_design_basics",
+                        "name": "System Design Basics"
+                      },
+                      {
+                        "id": "typescript",
+                        "name": "TypeScript"
+                      },
+                      {
+                        "id": "unit_testing",
+                        "name": "Unit Testing"
+                      },
+                      {
+                        "id": "web_performance",
+                        "name": "Web Performance"
+                      },
+                      {
+                        "id": "web_security_basics",
+                        "name": "Web Security Basics"
                       }
                     ]
                   }
@@ -732,7 +820,7 @@
                       "error": {
                         "code": "skill_not_found",
                         "message": "No canonical skill matches this name.",
-                        "details": null
+                        "details": {}
                       }
                     }
                   }
@@ -949,153 +1037,113 @@
                       "career_id": "backend",
                       "questions": [
                         {
-                          "id": "deployment-1",
-                          "skill_id": "deployment",
-                          "prompt": "What checks if a newly deployed app can serve traffic?",
+                          "id": "BE-01",
+                          "skill_id": "http_web",
+                          "prompt": "Which HTTP status code should an API return after successfully creating a new resource?",
                           "options": [
-                            "A CSS change",
-                            "A database reset",
-                            "A readiness check"
+                            "200 OK",
+                            "201 Created",
+                            "204 No Content",
+                            "301 Moved Permanently"
                           ]
                         },
                         {
-                          "id": "fastapi-1",
-                          "skill_id": "fastapi",
-                          "prompt": "What validates request fields in a FastAPI endpoint?",
-                          "options": [
-                            "A CSS rule",
-                            "A Pydantic model",
-                            "A Docker volume"
-                          ]
-                        },
-                        {
-                          "id": "fastapi-2",
-                          "skill_id": "fastapi",
-                          "prompt": "How can a request-scoped database session be provided?",
-                          "options": [
-                            "A module-global Session",
-                            "A dependency with yield",
-                            "A static template"
-                          ]
-                        },
-                        {
-                          "id": "git-1",
-                          "skill_id": "git",
-                          "prompt": "What does a Git commit capture?",
-                          "options": [
-                            "A running server",
-                            "An API response",
-                            "A snapshot of staged changes"
-                          ]
-                        },
-                        {
-                          "id": "http-1",
-                          "skill_id": "http",
-                          "prompt": "Which HTTP method reads a resource?",
+                          "id": "BE-02",
+                          "skill_id": "rest_api",
+                          "prompt": "Which HTTP method should be used to retrieve data without changing server state?",
                           "options": [
                             "GET",
                             "POST",
-                            "PATCH"
+                            "DELETE",
+                            "PUT"
                           ]
                         },
                         {
-                          "id": "http-2",
-                          "skill_id": "http",
-                          "prompt": "Which property allows identical PUT requests to have the same intended effect?",
-                          "options": [
-                            "Idempotence",
-                            "Compression",
-                            "Caching"
-                          ]
-                        },
-                        {
-                          "id": "oop-1",
-                          "skill_id": "oop",
-                          "prompt": "Which concept hides object state behind a public interface?",
-                          "options": [
-                            "Sorting",
-                            "Encapsulation",
-                            "Recursion"
-                          ]
-                        },
-                        {
-                          "id": "problem-solving-1",
-                          "skill_id": "problem-solving",
-                          "prompt": "How do you start when a problem feels too large?",
-                          "options": [
-                            "Skip the inputs",
-                            "Break it into smaller cases",
-                            "Optimize the final result"
-                          ]
-                        },
-                        {
-                          "id": "programming-1",
-                          "skill_id": "programming",
-                          "prompt": "Which structure repeats work for each item?",
-                          "options": [
-                            "A loop",
-                            "A comment",
-                            "A filename"
-                          ]
-                        },
-                        {
-                          "id": "python-1",
-                          "skill_id": "python",
-                          "prompt": "Which type maps keys to values?",
-                          "options": [
-                            "Dictionary",
-                            "List",
-                            "Set"
-                          ]
-                        },
-                        {
-                          "id": "python-2",
-                          "skill_id": "python",
-                          "prompt": "What does a context manager handle on exit?",
-                          "options": [
-                            "A Git clone",
-                            "Resource cleanup",
-                            "Syntax highlighting"
-                          ]
-                        },
-                        {
-                          "id": "sql-1",
+                          "id": "BE-03",
                           "skill_id": "sql",
-                          "prompt": "Which clause filters rows before grouping?",
+                          "prompt": "Which SQL clause filters groups after a GROUP BY has been applied?",
                           "options": [
-                            "GROUP BY",
+                            "WHERE",
                             "ORDER BY",
-                            "WHERE"
+                            "HAVING",
+                            "LIMIT"
                           ]
                         },
                         {
-                          "id": "sql-2",
-                          "skill_id": "sql",
-                          "prompt": "Which join keeps all left rows even without a right match?",
+                          "id": "BE-04",
+                          "skill_id": "git",
+                          "prompt": "Which command creates a new branch and switches to it in one step?",
                           "options": [
-                            "INNER JOIN",
-                            "CROSS JOIN",
-                            "LEFT JOIN"
+                            "git branch -d feature",
+                            "git checkout -b feature",
+                            "git merge feature",
+                            "git clone feature"
                           ]
                         },
                         {
-                          "id": "testing-1",
-                          "skill_id": "testing",
-                          "prompt": "What should a unit test target?",
+                          "id": "BE-05",
+                          "skill_id": "db_design",
+                          "prompt": "What is the main purpose of a foreign key in a relational database?",
                           "options": [
-                            "One behavior with an expected result",
-                            "Every system in one test",
-                            "Only the production database"
+                            "To speed up all queries automatically",
+                            "To encrypt a column",
+                            "To enforce referential integrity between two tables",
+                            "To store large binary files"
                           ]
                         },
                         {
-                          "id": "testing-2",
-                          "skill_id": "testing",
-                          "prompt": "What makes a time-dependent test deterministic?",
+                          "id": "BE-06",
+                          "skill_id": "auth_jwt",
+                          "prompt": "Where should the secret key used to sign JWTs be stored?",
                           "options": [
-                            "Sleep a random time",
-                            "Inject a clock",
-                            "Use the local timezone"
+                            "Hard-coded in the source code",
+                            "In an environment variable that is excluded from version control",
+                            "In the frontend JavaScript bundle",
+                            "In a public README"
+                          ]
+                        },
+                        {
+                          "id": "BE-07",
+                          "skill_id": "orm",
+                          "prompt": "What is the 'N+1 query problem' in ORM usage?",
+                          "options": [
+                            "One query fetches a list and then one extra query runs for each item in it",
+                            "A query that returns N+1 columns",
+                            "Running N migrations at once",
+                            "Having N+1 database connections open"
+                          ]
+                        },
+                        {
+                          "id": "BE-08",
+                          "skill_id": "fastapi",
+                          "prompt": "In FastAPI, which tool is mainly used to validate and parse request bodies?",
+                          "options": [
+                            "Jinja2 templates",
+                            "Pydantic models",
+                            "Alembic",
+                            "Celery"
+                          ]
+                        },
+                        {
+                          "id": "BE-09",
+                          "skill_id": "db_design",
+                          "prompt": "Which ACID property guarantees that a committed transaction survives a system crash?",
+                          "options": [
+                            "Atomicity",
+                            "Consistency",
+                            "Isolation",
+                            "Durability"
+                          ]
+                        },
+                        {
+                          "id": "BE-10",
+                          "skill_id": "redis_caching",
+                          "prompt": "An endpoint returns rarely changing data and is read thousands of times per minute. What is the best first optimization?",
+                          "options": [
+                            "Add more fields to the response",
+                            "Cache the response with a sensible TTL",
+                            "Switch from JSON to XML",
+                            "Disable logging"
                           ]
                         }
                       ],
@@ -1184,153 +1232,113 @@
                       "career_id": "backend",
                       "questions": [
                         {
-                          "id": "deployment-1",
-                          "skill_id": "deployment",
-                          "prompt": "What checks if a newly deployed app can serve traffic?",
+                          "id": "BE-01",
+                          "skill_id": "http_web",
+                          "prompt": "Which HTTP status code should an API return after successfully creating a new resource?",
                           "options": [
-                            "A CSS change",
-                            "A database reset",
-                            "A readiness check"
+                            "200 OK",
+                            "201 Created",
+                            "204 No Content",
+                            "301 Moved Permanently"
                           ]
                         },
                         {
-                          "id": "fastapi-1",
-                          "skill_id": "fastapi",
-                          "prompt": "What validates request fields in a FastAPI endpoint?",
-                          "options": [
-                            "A CSS rule",
-                            "A Pydantic model",
-                            "A Docker volume"
-                          ]
-                        },
-                        {
-                          "id": "fastapi-2",
-                          "skill_id": "fastapi",
-                          "prompt": "How can a request-scoped database session be provided?",
-                          "options": [
-                            "A module-global Session",
-                            "A dependency with yield",
-                            "A static template"
-                          ]
-                        },
-                        {
-                          "id": "git-1",
-                          "skill_id": "git",
-                          "prompt": "What does a Git commit capture?",
-                          "options": [
-                            "A running server",
-                            "An API response",
-                            "A snapshot of staged changes"
-                          ]
-                        },
-                        {
-                          "id": "http-1",
-                          "skill_id": "http",
-                          "prompt": "Which HTTP method reads a resource?",
+                          "id": "BE-02",
+                          "skill_id": "rest_api",
+                          "prompt": "Which HTTP method should be used to retrieve data without changing server state?",
                           "options": [
                             "GET",
                             "POST",
-                            "PATCH"
+                            "DELETE",
+                            "PUT"
                           ]
                         },
                         {
-                          "id": "http-2",
-                          "skill_id": "http",
-                          "prompt": "Which property allows identical PUT requests to have the same intended effect?",
-                          "options": [
-                            "Idempotence",
-                            "Compression",
-                            "Caching"
-                          ]
-                        },
-                        {
-                          "id": "oop-1",
-                          "skill_id": "oop",
-                          "prompt": "Which concept hides object state behind a public interface?",
-                          "options": [
-                            "Sorting",
-                            "Encapsulation",
-                            "Recursion"
-                          ]
-                        },
-                        {
-                          "id": "problem-solving-1",
-                          "skill_id": "problem-solving",
-                          "prompt": "How do you start when a problem feels too large?",
-                          "options": [
-                            "Skip the inputs",
-                            "Break it into smaller cases",
-                            "Optimize the final result"
-                          ]
-                        },
-                        {
-                          "id": "programming-1",
-                          "skill_id": "programming",
-                          "prompt": "Which structure repeats work for each item?",
-                          "options": [
-                            "A loop",
-                            "A comment",
-                            "A filename"
-                          ]
-                        },
-                        {
-                          "id": "python-1",
-                          "skill_id": "python",
-                          "prompt": "Which type maps keys to values?",
-                          "options": [
-                            "Dictionary",
-                            "List",
-                            "Set"
-                          ]
-                        },
-                        {
-                          "id": "python-2",
-                          "skill_id": "python",
-                          "prompt": "What does a context manager handle on exit?",
-                          "options": [
-                            "A Git clone",
-                            "Resource cleanup",
-                            "Syntax highlighting"
-                          ]
-                        },
-                        {
-                          "id": "sql-1",
+                          "id": "BE-03",
                           "skill_id": "sql",
-                          "prompt": "Which clause filters rows before grouping?",
+                          "prompt": "Which SQL clause filters groups after a GROUP BY has been applied?",
                           "options": [
-                            "GROUP BY",
+                            "WHERE",
                             "ORDER BY",
-                            "WHERE"
+                            "HAVING",
+                            "LIMIT"
                           ]
                         },
                         {
-                          "id": "sql-2",
-                          "skill_id": "sql",
-                          "prompt": "Which join keeps all left rows even without a right match?",
+                          "id": "BE-04",
+                          "skill_id": "git",
+                          "prompt": "Which command creates a new branch and switches to it in one step?",
                           "options": [
-                            "INNER JOIN",
-                            "CROSS JOIN",
-                            "LEFT JOIN"
+                            "git branch -d feature",
+                            "git checkout -b feature",
+                            "git merge feature",
+                            "git clone feature"
                           ]
                         },
                         {
-                          "id": "testing-1",
-                          "skill_id": "testing",
-                          "prompt": "What should a unit test target?",
+                          "id": "BE-05",
+                          "skill_id": "db_design",
+                          "prompt": "What is the main purpose of a foreign key in a relational database?",
                           "options": [
-                            "One behavior with an expected result",
-                            "Every system in one test",
-                            "Only the production database"
+                            "To speed up all queries automatically",
+                            "To encrypt a column",
+                            "To enforce referential integrity between two tables",
+                            "To store large binary files"
                           ]
                         },
                         {
-                          "id": "testing-2",
-                          "skill_id": "testing",
-                          "prompt": "What makes a time-dependent test deterministic?",
+                          "id": "BE-06",
+                          "skill_id": "auth_jwt",
+                          "prompt": "Where should the secret key used to sign JWTs be stored?",
                           "options": [
-                            "Sleep a random time",
-                            "Inject a clock",
-                            "Use the local timezone"
+                            "Hard-coded in the source code",
+                            "In an environment variable that is excluded from version control",
+                            "In the frontend JavaScript bundle",
+                            "In a public README"
+                          ]
+                        },
+                        {
+                          "id": "BE-07",
+                          "skill_id": "orm",
+                          "prompt": "What is the 'N+1 query problem' in ORM usage?",
+                          "options": [
+                            "One query fetches a list and then one extra query runs for each item in it",
+                            "A query that returns N+1 columns",
+                            "Running N migrations at once",
+                            "Having N+1 database connections open"
+                          ]
+                        },
+                        {
+                          "id": "BE-08",
+                          "skill_id": "fastapi",
+                          "prompt": "In FastAPI, which tool is mainly used to validate and parse request bodies?",
+                          "options": [
+                            "Jinja2 templates",
+                            "Pydantic models",
+                            "Alembic",
+                            "Celery"
+                          ]
+                        },
+                        {
+                          "id": "BE-09",
+                          "skill_id": "db_design",
+                          "prompt": "Which ACID property guarantees that a committed transaction survives a system crash?",
+                          "options": [
+                            "Atomicity",
+                            "Consistency",
+                            "Isolation",
+                            "Durability"
+                          ]
+                        },
+                        {
+                          "id": "BE-10",
+                          "skill_id": "redis_caching",
+                          "prompt": "An endpoint returns rarely changing data and is read thousands of times per minute. What is the best first optimization?",
+                          "options": [
+                            "Add more fields to the response",
+                            "Cache the response with a sensible TTL",
+                            "Switch from JSON to XML",
+                            "Disable logging"
                           ]
                         }
                       ],
@@ -1411,63 +1419,43 @@
                   "value": {
                     "answers": [
                       {
-                        "question_id": "deployment-1",
+                        "question_id": "BE-01",
+                        "option_index": 2
+                      },
+                      {
+                        "question_id": "BE-02",
+                        "option_index": 1
+                      },
+                      {
+                        "question_id": "BE-03",
+                        "option_index": 3
+                      },
+                      {
+                        "question_id": "BE-04",
+                        "option_index": 2
+                      },
+                      {
+                        "question_id": "BE-05",
+                        "option_index": 3
+                      },
+                      {
+                        "question_id": "BE-06",
+                        "option_index": 2
+                      },
+                      {
+                        "question_id": "BE-07",
+                        "option_index": 1
+                      },
+                      {
+                        "question_id": "BE-08",
+                        "option_index": 2
+                      },
+                      {
+                        "question_id": "BE-09",
                         "option_index": 0
                       },
                       {
-                        "question_id": "fastapi-1",
-                        "option_index": 2
-                      },
-                      {
-                        "question_id": "fastapi-2",
-                        "option_index": 2
-                      },
-                      {
-                        "question_id": "git-1",
-                        "option_index": 0
-                      },
-                      {
-                        "question_id": "http-1",
-                        "option_index": 1
-                      },
-                      {
-                        "question_id": "http-2",
-                        "option_index": 1
-                      },
-                      {
-                        "question_id": "oop-1",
-                        "option_index": 2
-                      },
-                      {
-                        "question_id": "problem-solving-1",
-                        "option_index": 2
-                      },
-                      {
-                        "question_id": "programming-1",
-                        "option_index": 1
-                      },
-                      {
-                        "question_id": "python-1",
-                        "option_index": 1
-                      },
-                      {
-                        "question_id": "python-2",
-                        "option_index": 2
-                      },
-                      {
-                        "question_id": "sql-1",
-                        "option_index": 0
-                      },
-                      {
-                        "question_id": "sql-2",
-                        "option_index": 0
-                      },
-                      {
-                        "question_id": "testing-1",
-                        "option_index": 1
-                      },
-                      {
-                        "question_id": "testing-2",
+                        "question_id": "BE-10",
                         "option_index": 2
                       }
                     ]
@@ -1490,18 +1478,17 @@
                     "value": {
                       "id": 1,
                       "career_id": "backend",
-                      "submitted_at": "2026-12-12T11:19:58.182649Z",
+                      "submitted_at": "2026-12-14T10:06:03.205519Z",
                       "skill_levels": {
-                        "deployment": 0,
-                        "fastapi": 0,
-                        "git": 0,
-                        "http": 0,
-                        "oop": 0,
-                        "problem-solving": 0,
-                        "programming": 0,
-                        "python": 0,
+                        "http_web": 0,
+                        "rest_api": 0,
                         "sql": 0,
-                        "testing": 0
+                        "git": 0,
+                        "db_design": 0,
+                        "auth_jwt": 0,
+                        "orm": 0,
+                        "fastapi": 0,
+                        "redis_caching": 0
                       }
                     }
                   }
@@ -1552,7 +1539,7 @@
                       "error": {
                         "code": "assessment_submitted",
                         "message": "This assessment is already submitted.",
-                        "details": null
+                        "details": {}
                       }
                     }
                   }
@@ -1602,18 +1589,17 @@
                     "value": {
                       "id": 1,
                       "career_id": "backend",
-                      "submitted_at": "2026-12-12T11:19:58.182649Z",
+                      "submitted_at": "2026-12-14T10:06:03.205519Z",
                       "skill_levels": {
-                        "deployment": 0,
-                        "fastapi": 0,
-                        "git": 0,
-                        "http": 0,
-                        "oop": 0,
-                        "problem-solving": 0,
-                        "programming": 0,
-                        "python": 0,
+                        "http_web": 0,
+                        "rest_api": 0,
                         "sql": 0,
-                        "testing": 0
+                        "git": 0,
+                        "db_design": 0,
+                        "auth_jwt": 0,
+                        "orm": 0,
+                        "fastapi": 0,
+                        "redis_caching": 0
                       }
                     }
                   }
@@ -1685,51 +1671,35 @@
                     "value": {
                       "career_id": "backend",
                       "mode": "career",
-                      "demand_source": "academic_demo_seed",
+                      "demand_source": null,
                       "items": [
-                        {
-                          "skill_id": "programming",
-                          "name": "Programming Basics",
-                          "current_level": 0,
-                          "required_level": 1,
-                          "gap": 1.0,
-                          "market_demand": 0.55,
-                          "dependency_importance": 1.0,
-                          "priority": 0.8425,
-                          "status": "missing"
-                        },
-                        {
-                          "skill_id": "oop",
-                          "name": "Object-Oriented Programming",
-                          "current_level": 0,
-                          "required_level": 1,
-                          "gap": 1.0,
-                          "market_demand": 0.85,
-                          "dependency_importance": 0.375,
-                          "priority": 0.8225,
-                          "status": "missing"
-                        },
                         {
                           "skill_id": "python",
                           "name": "Python",
                           "current_level": 0,
                           "required_level": 2,
                           "gap": 1.0,
-                          "market_demand": 0.9,
-                          "dependency_importance": 0.25,
-                          "priority": 0.815,
-                          "status": "missing"
+                          "market_demand": null,
+                          "dependency_importance": 1.0,
+                          "priority": 0.65,
+                          "status": "missing",
+                          "requirement_type": "must_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
                         },
                         {
-                          "skill_id": "http",
-                          "name": "HTTP and REST",
+                          "skill_id": "rest_api",
+                          "name": "REST APIs",
                           "current_level": 0,
-                          "required_level": 2,
+                          "required_level": 3,
                           "gap": 1.0,
-                          "market_demand": 0.75,
-                          "dependency_importance": 0.375,
-                          "priority": 0.7875,
-                          "status": "missing"
+                          "market_demand": null,
+                          "dependency_importance": 0.5556,
+                          "priority": 0.5611,
+                          "status": "missing",
+                          "requirement_type": "must_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
                         },
                         {
                           "skill_id": "sql",
@@ -1737,68 +1707,254 @@
                           "current_level": 0,
                           "required_level": 2,
                           "gap": 1.0,
-                          "market_demand": 0.8,
-                          "dependency_importance": 0.25,
-                          "priority": 0.78,
-                          "status": "missing"
+                          "market_demand": null,
+                          "dependency_importance": 0.4444,
+                          "priority": 0.5389,
+                          "status": "missing",
+                          "requirement_type": "must_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
                         },
                         {
-                          "skill_id": "testing",
-                          "name": "Software Testing",
+                          "skill_id": "http_web",
+                          "name": "HTTP & Web Fundamentals",
                           "current_level": 0,
                           "required_level": 2,
                           "gap": 1.0,
-                          "market_demand": 0.65,
-                          "dependency_importance": 0.125,
-                          "priority": 0.7025,
-                          "status": "missing"
+                          "market_demand": null,
+                          "dependency_importance": 0.4444,
+                          "priority": 0.5389,
+                          "status": "missing",
+                          "requirement_type": "must_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
                         },
                         {
-                          "skill_id": "fastapi",
-                          "name": "FastAPI",
+                          "skill_id": "oop",
+                          "name": "Object-Oriented Programming",
                           "current_level": 0,
                           "required_level": 2,
                           "gap": 1.0,
-                          "market_demand": 0.7,
-                          "dependency_importance": 0.0,
-                          "priority": 0.695,
-                          "status": "missing"
+                          "market_demand": null,
+                          "dependency_importance": 0.4444,
+                          "priority": 0.5389,
+                          "status": "missing",
+                          "requirement_type": "must_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "linux_cli",
+                          "name": "Linux & Command Line",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.4444,
+                          "priority": 0.5389,
+                          "status": "missing",
+                          "requirement_type": "should_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
                         },
                         {
                           "skill_id": "git",
-                          "name": "Git",
+                          "name": "Git & GitHub",
                           "current_level": 0,
-                          "required_level": 1,
+                          "required_level": 2,
                           "gap": 1.0,
-                          "market_demand": 0.5,
-                          "dependency_importance": 0.25,
-                          "priority": 0.675,
-                          "status": "missing"
+                          "market_demand": null,
+                          "dependency_importance": 0.3333,
+                          "priority": 0.5167,
+                          "status": "missing",
+                          "requirement_type": "must_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
                         },
                         {
-                          "skill_id": "deployment",
-                          "name": "Deployment",
+                          "skill_id": "db_design",
+                          "name": "Database Design",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.3333,
+                          "priority": 0.5167,
+                          "status": "missing",
+                          "requirement_type": "must_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "unit_testing",
+                          "name": "Unit Testing",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.2222,
+                          "priority": 0.4944,
+                          "status": "missing",
+                          "requirement_type": "should_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "web_security_basics",
+                          "name": "Web Security Basics",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.2222,
+                          "priority": 0.4944,
+                          "status": "missing",
+                          "requirement_type": "should_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "docker",
+                          "name": "Docker & Containers",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.2222,
+                          "priority": 0.4944,
+                          "status": "missing",
+                          "requirement_type": "should_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "redis_caching",
+                          "name": "Caching & Redis",
                           "current_level": 0,
                           "required_level": 1,
                           "gap": 1.0,
-                          "market_demand": 0.6,
+                          "market_demand": null,
+                          "dependency_importance": 0.1111,
+                          "priority": 0.4722,
+                          "status": "missing",
+                          "requirement_type": "nice_to_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "fastapi",
+                          "name": "FastAPI / Python Web Frameworks",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": null,
                           "dependency_importance": 0.0,
-                          "priority": 0.66,
-                          "status": "missing"
+                          "priority": 0.45,
+                          "status": "missing",
+                          "requirement_type": "must_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
                         },
                         {
-                          "skill_id": "problem-solving",
-                          "name": "Problem Solving",
+                          "skill_id": "auth_jwt",
+                          "name": "Authentication & JWT",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.0,
+                          "priority": 0.45,
+                          "status": "missing",
+                          "requirement_type": "must_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "dsa",
+                          "name": "Data Structures & Algorithms",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.0,
+                          "priority": 0.45,
+                          "status": "missing",
+                          "requirement_type": "should_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "orm",
+                          "name": "ORM (SQLAlchemy / Prisma)",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.0,
+                          "priority": 0.45,
+                          "status": "missing",
+                          "requirement_type": "should_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "nodejs_express",
+                          "name": "Node.js & Express",
+                          "current_level": 0,
+                          "required_level": 2,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.0,
+                          "priority": 0.45,
+                          "status": "missing",
+                          "requirement_type": "nice_to_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "ci_cd",
+                          "name": "CI/CD Pipelines",
                           "current_level": 0,
                           "required_level": 1,
                           "gap": 1.0,
-                          "market_demand": 0.45,
-                          "dependency_importance": 0.125,
-                          "priority": 0.6325,
-                          "status": "missing"
+                          "market_demand": null,
+                          "dependency_importance": 0.0,
+                          "priority": 0.45,
+                          "status": "missing",
+                          "requirement_type": "nice_to_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "system_design_basics",
+                          "name": "System Design Basics",
+                          "current_level": 0,
+                          "required_level": 1,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.0,
+                          "priority": 0.45,
+                          "status": "missing",
+                          "requirement_type": "nice_to_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
+                        },
+                        {
+                          "skill_id": "mongodb_nosql",
+                          "name": "NoSQL & MongoDB",
+                          "current_level": 0,
+                          "required_level": 1,
+                          "gap": 1.0,
+                          "market_demand": null,
+                          "dependency_importance": 0.0,
+                          "priority": 0.45,
+                          "status": "missing",
+                          "requirement_type": "nice_to_have",
+                          "alternative_group": null,
+                          "alternative_skill_ids": []
                         }
                       ],
-                      "next_action": "Start with a roadmap step toward Programming Basics."
+                      "next_action": "Start with a roadmap step toward Python."
                     }
                   }
                 }
@@ -1855,18 +2011,18 @@
                     "value": {
                       "id": 1,
                       "career_id": "backend",
-                      "total_steps": 12,
+                      "total_steps": 22,
                       "completed_steps": 0,
                       "progress_percent": 0,
                       "focus_step": {
                         "id": 1,
-                        "skill_id": "programming",
-                        "name": "Programming Basics",
+                        "skill_id": "python",
+                        "name": "Python",
                         "position": 1,
                         "status": "not_started",
-                        "priority": 0.8425,
-                        "required_level": 1,
-                        "target_date": "2026-12-18",
+                        "priority": 0.65,
+                        "required_level": 2,
+                        "target_date": "2026-12-26",
                         "prerequisite_ids": [],
                         "blocked_by": [],
                         "delay_reason": null
@@ -1875,199 +2031,367 @@
                       "steps": [
                         {
                           "id": 1,
-                          "skill_id": "programming",
-                          "name": "Programming Basics",
+                          "skill_id": "python",
+                          "name": "Python",
                           "position": 1,
                           "status": "not_started",
-                          "priority": 0.8425,
-                          "required_level": 1,
-                          "target_date": "2026-12-18",
+                          "priority": 0.65,
+                          "required_level": 2,
+                          "target_date": "2026-12-26",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 2,
-                          "skill_id": "oop",
-                          "name": "Object-Oriented Programming",
+                          "skill_id": "http_web",
+                          "name": "HTTP & Web Fundamentals",
                           "position": 2,
                           "status": "not_started",
-                          "priority": 0.8225,
-                          "required_level": 1,
-                          "target_date": "2026-12-24",
-                          "prerequisite_ids": [
-                            "programming"
-                          ],
-                          "blocked_by": [
-                            "programming"
-                          ],
+                          "priority": 0.5389,
+                          "required_level": 2,
+                          "target_date": "2027-01-06",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 3,
-                          "skill_id": "python",
-                          "name": "Python",
+                          "skill_id": "rest_api",
+                          "name": "REST APIs",
                           "position": 3,
                           "status": "not_started",
-                          "priority": 0.815,
-                          "required_level": 2,
-                          "target_date": "2027-01-04",
+                          "priority": 0.5611,
+                          "required_level": 3,
+                          "target_date": "2027-01-23",
                           "prerequisite_ids": [
-                            "programming"
+                            "http_web"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "http_web"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 4,
-                          "skill_id": "http",
-                          "name": "HTTP and REST",
+                          "skill_id": "linux_cli",
+                          "name": "Linux & Command Line",
                           "position": 4,
                           "status": "not_started",
-                          "priority": 0.7875,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-01-12",
+                          "target_date": "2027-02-03",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 5,
-                          "skill_id": "sql",
-                          "name": "SQL",
+                          "skill_id": "oop",
+                          "name": "Object-Oriented Programming",
                           "position": 5,
                           "status": "not_started",
-                          "priority": 0.78,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-01-23",
+                          "target_date": "2027-02-14",
                           "prerequisite_ids": [
-                            "programming"
+                            "python"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "python"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 6,
-                          "skill_id": "fastapi",
-                          "name": "FastAPI",
+                          "skill_id": "sql",
+                          "name": "SQL",
                           "position": 6,
                           "status": "not_started",
-                          "priority": 0.695,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-02-06",
-                          "prerequisite_ids": [
-                            "http",
-                            "oop",
-                            "python",
-                            "sql"
-                          ],
-                          "blocked_by": [
-                            "http",
-                            "oop",
-                            "python",
-                            "sql"
-                          ],
+                          "target_date": "2027-02-25",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 7,
-                          "skill_id": "git",
-                          "name": "Git",
+                          "skill_id": "db_design",
+                          "name": "Database Design",
                           "position": 7,
                           "status": "not_started",
-                          "priority": 0.675,
-                          "required_level": 1,
-                          "target_date": "2027-02-11",
+                          "priority": 0.5167,
+                          "required_level": 2,
+                          "target_date": "2027-03-08",
                           "prerequisite_ids": [
-                            "programming"
+                            "sql"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "sql"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 8,
-                          "skill_id": "problem-solving",
-                          "name": "Problem Solving",
+                          "skill_id": "git",
+                          "name": "Git & GitHub",
                           "position": 8,
                           "status": "not_started",
-                          "priority": 0.6325,
-                          "required_level": 1,
-                          "target_date": "2027-02-15",
+                          "priority": 0.5167,
+                          "required_level": 2,
+                          "target_date": "2027-03-17",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 9,
-                          "skill_id": "testing",
-                          "name": "Software Testing",
+                          "skill_id": "docker",
+                          "name": "Docker & Containers",
                           "position": 9,
                           "status": "not_started",
-                          "priority": 0.7025,
+                          "priority": 0.4944,
                           "required_level": 2,
-                          "target_date": "2027-02-26",
+                          "target_date": "2027-03-28",
                           "prerequisite_ids": [
-                            "problem-solving",
-                            "programming"
+                            "linux_cli"
                           ],
                           "blocked_by": [
-                            "problem-solving",
-                            "programming"
+                            "linux_cli"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 10,
-                          "skill_id": "linux",
-                          "name": "Linux Fundamentals",
+                          "skill_id": "html_css",
+                          "name": "HTML & CSS",
                           "position": 10,
                           "status": "not_started",
-                          "priority": 0.475,
+                          "priority": 0.4944,
                           "required_level": 1,
-                          "target_date": "2027-03-02",
+                          "target_date": "2027-04-03",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 11,
-                          "skill_id": "containers",
-                          "name": "Containers and Docker",
+                          "skill_id": "javascript",
+                          "name": "JavaScript",
                           "position": 11,
                           "status": "not_started",
-                          "priority": 0.5,
+                          "priority": 0.5167,
                           "required_level": 1,
-                          "target_date": "2027-03-08",
+                          "target_date": "2027-04-10",
                           "prerequisite_ids": [
-                            "linux"
+                            "html_css"
                           ],
                           "blocked_by": [
-                            "linux"
+                            "html_css"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 12,
-                          "skill_id": "deployment",
-                          "name": "Deployment",
+                          "skill_id": "unit_testing",
+                          "name": "Unit Testing",
                           "position": 12,
                           "status": "not_started",
-                          "priority": 0.66,
-                          "required_level": 1,
-                          "target_date": "2027-03-15",
+                          "priority": 0.4944,
+                          "required_level": 2,
+                          "target_date": "2027-04-21",
                           "prerequisite_ids": [
-                            "containers",
-                            "git"
+                            "python"
                           ],
                           "blocked_by": [
-                            "containers",
-                            "git"
+                            "python"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 13,
+                          "skill_id": "web_security_basics",
+                          "name": "Web Security Basics",
+                          "position": 13,
+                          "status": "not_started",
+                          "priority": 0.4944,
+                          "required_level": 2,
+                          "target_date": "2027-05-02",
+                          "prerequisite_ids": [
+                            "http_web"
+                          ],
+                          "blocked_by": [
+                            "http_web"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 14,
+                          "skill_id": "redis_caching",
+                          "name": "Caching & Redis",
+                          "position": 14,
+                          "status": "not_started",
+                          "priority": 0.4722,
+                          "required_level": 1,
+                          "target_date": "2027-05-08",
+                          "prerequisite_ids": [
+                            "db_design"
+                          ],
+                          "blocked_by": [
+                            "db_design"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 15,
+                          "skill_id": "auth_jwt",
+                          "name": "Authentication & JWT",
+                          "position": 15,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-05-19",
+                          "prerequisite_ids": [
+                            "rest_api",
+                            "web_security_basics"
+                          ],
+                          "blocked_by": [
+                            "rest_api",
+                            "web_security_basics"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 16,
+                          "skill_id": "ci_cd",
+                          "name": "CI/CD Pipelines",
+                          "position": 16,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-05-24",
+                          "prerequisite_ids": [
+                            "docker",
+                            "git",
+                            "unit_testing"
+                          ],
+                          "blocked_by": [
+                            "docker",
+                            "git",
+                            "unit_testing"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 17,
+                          "skill_id": "dsa",
+                          "name": "Data Structures & Algorithms",
+                          "position": 17,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-06-05",
+                          "prerequisite_ids": [
+                            "python"
+                          ],
+                          "blocked_by": [
+                            "python"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 18,
+                          "skill_id": "fastapi",
+                          "name": "FastAPI / Python Web Frameworks",
+                          "position": 18,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-06-19",
+                          "prerequisite_ids": [
+                            "python",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "python",
+                            "rest_api"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 19,
+                          "skill_id": "mongodb_nosql",
+                          "name": "NoSQL & MongoDB",
+                          "position": 19,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-06-24",
+                          "prerequisite_ids": [
+                            "db_design"
+                          ],
+                          "blocked_by": [
+                            "db_design"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 20,
+                          "skill_id": "nodejs_express",
+                          "name": "Node.js & Express",
+                          "position": 20,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-07-05",
+                          "prerequisite_ids": [
+                            "javascript",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "javascript",
+                            "rest_api"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 21,
+                          "skill_id": "orm",
+                          "name": "ORM (SQLAlchemy / Prisma)",
+                          "position": 21,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-07-17",
+                          "prerequisite_ids": [
+                            "oop",
+                            "sql"
+                          ],
+                          "blocked_by": [
+                            "oop",
+                            "sql"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 22,
+                          "skill_id": "system_design_basics",
+                          "name": "System Design Basics",
+                          "position": 22,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-07-22",
+                          "prerequisite_ids": [
+                            "db_design",
+                            "redis_caching",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "db_design",
+                            "redis_caching",
+                            "rest_api"
                           ],
                           "delay_reason": null
                         }
@@ -2136,18 +2460,18 @@
                     "value": {
                       "id": 1,
                       "career_id": "backend",
-                      "total_steps": 12,
+                      "total_steps": 22,
                       "completed_steps": 0,
                       "progress_percent": 0,
                       "focus_step": {
                         "id": 1,
-                        "skill_id": "programming",
-                        "name": "Programming Basics",
+                        "skill_id": "python",
+                        "name": "Python",
                         "position": 1,
                         "status": "not_started",
-                        "priority": 0.8425,
-                        "required_level": 1,
-                        "target_date": "2026-12-18",
+                        "priority": 0.65,
+                        "required_level": 2,
+                        "target_date": "2026-12-26",
                         "prerequisite_ids": [],
                         "blocked_by": [],
                         "delay_reason": null
@@ -2156,199 +2480,367 @@
                       "steps": [
                         {
                           "id": 1,
-                          "skill_id": "programming",
-                          "name": "Programming Basics",
+                          "skill_id": "python",
+                          "name": "Python",
                           "position": 1,
                           "status": "not_started",
-                          "priority": 0.8425,
-                          "required_level": 1,
-                          "target_date": "2026-12-18",
+                          "priority": 0.65,
+                          "required_level": 2,
+                          "target_date": "2026-12-26",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 2,
-                          "skill_id": "oop",
-                          "name": "Object-Oriented Programming",
+                          "skill_id": "http_web",
+                          "name": "HTTP & Web Fundamentals",
                           "position": 2,
                           "status": "not_started",
-                          "priority": 0.8225,
-                          "required_level": 1,
-                          "target_date": "2026-12-24",
-                          "prerequisite_ids": [
-                            "programming"
-                          ],
-                          "blocked_by": [
-                            "programming"
-                          ],
+                          "priority": 0.5389,
+                          "required_level": 2,
+                          "target_date": "2027-01-06",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 3,
-                          "skill_id": "python",
-                          "name": "Python",
+                          "skill_id": "rest_api",
+                          "name": "REST APIs",
                           "position": 3,
                           "status": "not_started",
-                          "priority": 0.815,
-                          "required_level": 2,
-                          "target_date": "2027-01-04",
+                          "priority": 0.5611,
+                          "required_level": 3,
+                          "target_date": "2027-01-23",
                           "prerequisite_ids": [
-                            "programming"
+                            "http_web"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "http_web"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 4,
-                          "skill_id": "http",
-                          "name": "HTTP and REST",
+                          "skill_id": "linux_cli",
+                          "name": "Linux & Command Line",
                           "position": 4,
                           "status": "not_started",
-                          "priority": 0.7875,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-01-12",
+                          "target_date": "2027-02-03",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 5,
-                          "skill_id": "sql",
-                          "name": "SQL",
+                          "skill_id": "oop",
+                          "name": "Object-Oriented Programming",
                           "position": 5,
                           "status": "not_started",
-                          "priority": 0.78,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-01-23",
+                          "target_date": "2027-02-14",
                           "prerequisite_ids": [
-                            "programming"
+                            "python"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "python"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 6,
-                          "skill_id": "fastapi",
-                          "name": "FastAPI",
+                          "skill_id": "sql",
+                          "name": "SQL",
                           "position": 6,
                           "status": "not_started",
-                          "priority": 0.695,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-02-06",
-                          "prerequisite_ids": [
-                            "http",
-                            "oop",
-                            "python",
-                            "sql"
-                          ],
-                          "blocked_by": [
-                            "http",
-                            "oop",
-                            "python",
-                            "sql"
-                          ],
+                          "target_date": "2027-02-25",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 7,
-                          "skill_id": "git",
-                          "name": "Git",
+                          "skill_id": "db_design",
+                          "name": "Database Design",
                           "position": 7,
                           "status": "not_started",
-                          "priority": 0.675,
-                          "required_level": 1,
-                          "target_date": "2027-02-11",
+                          "priority": 0.5167,
+                          "required_level": 2,
+                          "target_date": "2027-03-08",
                           "prerequisite_ids": [
-                            "programming"
+                            "sql"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "sql"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 8,
-                          "skill_id": "problem-solving",
-                          "name": "Problem Solving",
+                          "skill_id": "git",
+                          "name": "Git & GitHub",
                           "position": 8,
                           "status": "not_started",
-                          "priority": 0.6325,
-                          "required_level": 1,
-                          "target_date": "2027-02-15",
+                          "priority": 0.5167,
+                          "required_level": 2,
+                          "target_date": "2027-03-17",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 9,
-                          "skill_id": "testing",
-                          "name": "Software Testing",
+                          "skill_id": "docker",
+                          "name": "Docker & Containers",
                           "position": 9,
                           "status": "not_started",
-                          "priority": 0.7025,
+                          "priority": 0.4944,
                           "required_level": 2,
-                          "target_date": "2027-02-26",
+                          "target_date": "2027-03-28",
                           "prerequisite_ids": [
-                            "problem-solving",
-                            "programming"
+                            "linux_cli"
                           ],
                           "blocked_by": [
-                            "problem-solving",
-                            "programming"
+                            "linux_cli"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 10,
-                          "skill_id": "linux",
-                          "name": "Linux Fundamentals",
+                          "skill_id": "html_css",
+                          "name": "HTML & CSS",
                           "position": 10,
                           "status": "not_started",
-                          "priority": 0.475,
+                          "priority": 0.4944,
                           "required_level": 1,
-                          "target_date": "2027-03-02",
+                          "target_date": "2027-04-03",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 11,
-                          "skill_id": "containers",
-                          "name": "Containers and Docker",
+                          "skill_id": "javascript",
+                          "name": "JavaScript",
                           "position": 11,
                           "status": "not_started",
-                          "priority": 0.5,
+                          "priority": 0.5167,
                           "required_level": 1,
-                          "target_date": "2027-03-08",
+                          "target_date": "2027-04-10",
                           "prerequisite_ids": [
-                            "linux"
+                            "html_css"
                           ],
                           "blocked_by": [
-                            "linux"
+                            "html_css"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 12,
-                          "skill_id": "deployment",
-                          "name": "Deployment",
+                          "skill_id": "unit_testing",
+                          "name": "Unit Testing",
                           "position": 12,
                           "status": "not_started",
-                          "priority": 0.66,
-                          "required_level": 1,
-                          "target_date": "2027-03-15",
+                          "priority": 0.4944,
+                          "required_level": 2,
+                          "target_date": "2027-04-21",
                           "prerequisite_ids": [
-                            "containers",
-                            "git"
+                            "python"
                           ],
                           "blocked_by": [
-                            "containers",
-                            "git"
+                            "python"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 13,
+                          "skill_id": "web_security_basics",
+                          "name": "Web Security Basics",
+                          "position": 13,
+                          "status": "not_started",
+                          "priority": 0.4944,
+                          "required_level": 2,
+                          "target_date": "2027-05-02",
+                          "prerequisite_ids": [
+                            "http_web"
+                          ],
+                          "blocked_by": [
+                            "http_web"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 14,
+                          "skill_id": "redis_caching",
+                          "name": "Caching & Redis",
+                          "position": 14,
+                          "status": "not_started",
+                          "priority": 0.4722,
+                          "required_level": 1,
+                          "target_date": "2027-05-08",
+                          "prerequisite_ids": [
+                            "db_design"
+                          ],
+                          "blocked_by": [
+                            "db_design"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 15,
+                          "skill_id": "auth_jwt",
+                          "name": "Authentication & JWT",
+                          "position": 15,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-05-19",
+                          "prerequisite_ids": [
+                            "rest_api",
+                            "web_security_basics"
+                          ],
+                          "blocked_by": [
+                            "rest_api",
+                            "web_security_basics"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 16,
+                          "skill_id": "ci_cd",
+                          "name": "CI/CD Pipelines",
+                          "position": 16,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-05-24",
+                          "prerequisite_ids": [
+                            "docker",
+                            "git",
+                            "unit_testing"
+                          ],
+                          "blocked_by": [
+                            "docker",
+                            "git",
+                            "unit_testing"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 17,
+                          "skill_id": "dsa",
+                          "name": "Data Structures & Algorithms",
+                          "position": 17,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-06-05",
+                          "prerequisite_ids": [
+                            "python"
+                          ],
+                          "blocked_by": [
+                            "python"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 18,
+                          "skill_id": "fastapi",
+                          "name": "FastAPI / Python Web Frameworks",
+                          "position": 18,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-06-19",
+                          "prerequisite_ids": [
+                            "python",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "python",
+                            "rest_api"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 19,
+                          "skill_id": "mongodb_nosql",
+                          "name": "NoSQL & MongoDB",
+                          "position": 19,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-06-24",
+                          "prerequisite_ids": [
+                            "db_design"
+                          ],
+                          "blocked_by": [
+                            "db_design"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 20,
+                          "skill_id": "nodejs_express",
+                          "name": "Node.js & Express",
+                          "position": 20,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-07-05",
+                          "prerequisite_ids": [
+                            "javascript",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "javascript",
+                            "rest_api"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 21,
+                          "skill_id": "orm",
+                          "name": "ORM (SQLAlchemy / Prisma)",
+                          "position": 21,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-07-17",
+                          "prerequisite_ids": [
+                            "oop",
+                            "sql"
+                          ],
+                          "blocked_by": [
+                            "oop",
+                            "sql"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 22,
+                          "skill_id": "system_design_basics",
+                          "name": "System Design Basics",
+                          "position": 22,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-07-22",
+                          "prerequisite_ids": [
+                            "db_design",
+                            "redis_caching",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "db_design",
+                            "redis_caching",
+                            "rest_api"
                           ],
                           "delay_reason": null
                         }
@@ -2468,18 +2960,18 @@
                     "value": {
                       "id": 1,
                       "career_id": "backend",
-                      "total_steps": 12,
+                      "total_steps": 22,
                       "completed_steps": 0,
                       "progress_percent": 0,
                       "focus_step": {
                         "id": 1,
-                        "skill_id": "programming",
-                        "name": "Programming Basics",
+                        "skill_id": "python",
+                        "name": "Python",
                         "position": 1,
                         "status": "delayed",
-                        "priority": 0.8425,
-                        "required_level": 1,
-                        "target_date": "2026-12-18",
+                        "priority": 0.65,
+                        "required_level": 2,
+                        "target_date": "2026-12-26",
                         "prerequisite_ids": [],
                         "blocked_by": [],
                         "delay_reason": "time"
@@ -2488,199 +2980,367 @@
                       "steps": [
                         {
                           "id": 1,
-                          "skill_id": "programming",
-                          "name": "Programming Basics",
+                          "skill_id": "python",
+                          "name": "Python",
                           "position": 1,
                           "status": "delayed",
-                          "priority": 0.8425,
-                          "required_level": 1,
-                          "target_date": "2026-12-18",
+                          "priority": 0.65,
+                          "required_level": 2,
+                          "target_date": "2026-12-26",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": "time"
                         },
                         {
                           "id": 2,
-                          "skill_id": "oop",
-                          "name": "Object-Oriented Programming",
+                          "skill_id": "http_web",
+                          "name": "HTTP & Web Fundamentals",
                           "position": 2,
                           "status": "not_started",
-                          "priority": 0.8225,
-                          "required_level": 1,
-                          "target_date": "2026-12-24",
-                          "prerequisite_ids": [
-                            "programming"
-                          ],
-                          "blocked_by": [
-                            "programming"
-                          ],
+                          "priority": 0.5389,
+                          "required_level": 2,
+                          "target_date": "2027-01-06",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 3,
-                          "skill_id": "python",
-                          "name": "Python",
+                          "skill_id": "rest_api",
+                          "name": "REST APIs",
                           "position": 3,
                           "status": "not_started",
-                          "priority": 0.815,
-                          "required_level": 2,
-                          "target_date": "2027-01-04",
+                          "priority": 0.5611,
+                          "required_level": 3,
+                          "target_date": "2027-01-23",
                           "prerequisite_ids": [
-                            "programming"
+                            "http_web"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "http_web"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 4,
-                          "skill_id": "http",
-                          "name": "HTTP and REST",
+                          "skill_id": "linux_cli",
+                          "name": "Linux & Command Line",
                           "position": 4,
                           "status": "not_started",
-                          "priority": 0.7875,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-01-12",
+                          "target_date": "2027-02-03",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 5,
-                          "skill_id": "sql",
-                          "name": "SQL",
+                          "skill_id": "oop",
+                          "name": "Object-Oriented Programming",
                           "position": 5,
                           "status": "not_started",
-                          "priority": 0.78,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-01-23",
+                          "target_date": "2027-02-14",
                           "prerequisite_ids": [
-                            "programming"
+                            "python"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "python"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 6,
-                          "skill_id": "fastapi",
-                          "name": "FastAPI",
+                          "skill_id": "sql",
+                          "name": "SQL",
                           "position": 6,
                           "status": "not_started",
-                          "priority": 0.695,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-02-06",
-                          "prerequisite_ids": [
-                            "http",
-                            "oop",
-                            "python",
-                            "sql"
-                          ],
-                          "blocked_by": [
-                            "http",
-                            "oop",
-                            "python",
-                            "sql"
-                          ],
+                          "target_date": "2027-02-25",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 7,
-                          "skill_id": "git",
-                          "name": "Git",
+                          "skill_id": "db_design",
+                          "name": "Database Design",
                           "position": 7,
                           "status": "not_started",
-                          "priority": 0.675,
-                          "required_level": 1,
-                          "target_date": "2027-02-11",
+                          "priority": 0.5167,
+                          "required_level": 2,
+                          "target_date": "2027-03-08",
                           "prerequisite_ids": [
-                            "programming"
+                            "sql"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "sql"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 8,
-                          "skill_id": "problem-solving",
-                          "name": "Problem Solving",
+                          "skill_id": "git",
+                          "name": "Git & GitHub",
                           "position": 8,
                           "status": "not_started",
-                          "priority": 0.6325,
-                          "required_level": 1,
-                          "target_date": "2027-02-15",
+                          "priority": 0.5167,
+                          "required_level": 2,
+                          "target_date": "2027-03-17",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 9,
-                          "skill_id": "testing",
-                          "name": "Software Testing",
+                          "skill_id": "docker",
+                          "name": "Docker & Containers",
                           "position": 9,
                           "status": "not_started",
-                          "priority": 0.7025,
+                          "priority": 0.4944,
                           "required_level": 2,
-                          "target_date": "2027-02-26",
+                          "target_date": "2027-03-28",
                           "prerequisite_ids": [
-                            "problem-solving",
-                            "programming"
+                            "linux_cli"
                           ],
                           "blocked_by": [
-                            "problem-solving",
-                            "programming"
+                            "linux_cli"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 10,
-                          "skill_id": "linux",
-                          "name": "Linux Fundamentals",
+                          "skill_id": "html_css",
+                          "name": "HTML & CSS",
                           "position": 10,
                           "status": "not_started",
-                          "priority": 0.475,
+                          "priority": 0.4944,
                           "required_level": 1,
-                          "target_date": "2027-03-02",
+                          "target_date": "2027-04-03",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 11,
-                          "skill_id": "containers",
-                          "name": "Containers and Docker",
+                          "skill_id": "javascript",
+                          "name": "JavaScript",
                           "position": 11,
                           "status": "not_started",
-                          "priority": 0.5,
+                          "priority": 0.5167,
                           "required_level": 1,
-                          "target_date": "2027-03-08",
+                          "target_date": "2027-04-10",
                           "prerequisite_ids": [
-                            "linux"
+                            "html_css"
                           ],
                           "blocked_by": [
-                            "linux"
+                            "html_css"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 12,
-                          "skill_id": "deployment",
-                          "name": "Deployment",
+                          "skill_id": "unit_testing",
+                          "name": "Unit Testing",
                           "position": 12,
                           "status": "not_started",
-                          "priority": 0.66,
-                          "required_level": 1,
-                          "target_date": "2027-03-15",
+                          "priority": 0.4944,
+                          "required_level": 2,
+                          "target_date": "2027-04-21",
                           "prerequisite_ids": [
-                            "containers",
-                            "git"
+                            "python"
                           ],
                           "blocked_by": [
-                            "containers",
-                            "git"
+                            "python"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 13,
+                          "skill_id": "web_security_basics",
+                          "name": "Web Security Basics",
+                          "position": 13,
+                          "status": "not_started",
+                          "priority": 0.4944,
+                          "required_level": 2,
+                          "target_date": "2027-05-02",
+                          "prerequisite_ids": [
+                            "http_web"
+                          ],
+                          "blocked_by": [
+                            "http_web"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 14,
+                          "skill_id": "redis_caching",
+                          "name": "Caching & Redis",
+                          "position": 14,
+                          "status": "not_started",
+                          "priority": 0.4722,
+                          "required_level": 1,
+                          "target_date": "2027-05-08",
+                          "prerequisite_ids": [
+                            "db_design"
+                          ],
+                          "blocked_by": [
+                            "db_design"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 15,
+                          "skill_id": "auth_jwt",
+                          "name": "Authentication & JWT",
+                          "position": 15,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-05-19",
+                          "prerequisite_ids": [
+                            "rest_api",
+                            "web_security_basics"
+                          ],
+                          "blocked_by": [
+                            "rest_api",
+                            "web_security_basics"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 16,
+                          "skill_id": "ci_cd",
+                          "name": "CI/CD Pipelines",
+                          "position": 16,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-05-24",
+                          "prerequisite_ids": [
+                            "docker",
+                            "git",
+                            "unit_testing"
+                          ],
+                          "blocked_by": [
+                            "docker",
+                            "git",
+                            "unit_testing"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 17,
+                          "skill_id": "dsa",
+                          "name": "Data Structures & Algorithms",
+                          "position": 17,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-06-05",
+                          "prerequisite_ids": [
+                            "python"
+                          ],
+                          "blocked_by": [
+                            "python"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 18,
+                          "skill_id": "fastapi",
+                          "name": "FastAPI / Python Web Frameworks",
+                          "position": 18,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-06-19",
+                          "prerequisite_ids": [
+                            "python",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "python",
+                            "rest_api"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 19,
+                          "skill_id": "mongodb_nosql",
+                          "name": "NoSQL & MongoDB",
+                          "position": 19,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-06-24",
+                          "prerequisite_ids": [
+                            "db_design"
+                          ],
+                          "blocked_by": [
+                            "db_design"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 20,
+                          "skill_id": "nodejs_express",
+                          "name": "Node.js & Express",
+                          "position": 20,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-07-05",
+                          "prerequisite_ids": [
+                            "javascript",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "javascript",
+                            "rest_api"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 21,
+                          "skill_id": "orm",
+                          "name": "ORM (SQLAlchemy / Prisma)",
+                          "position": 21,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-07-17",
+                          "prerequisite_ids": [
+                            "oop",
+                            "sql"
+                          ],
+                          "blocked_by": [
+                            "oop",
+                            "sql"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 22,
+                          "skill_id": "system_design_basics",
+                          "name": "System Design Basics",
+                          "position": 22,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-07-22",
+                          "prerequisite_ids": [
+                            "db_design",
+                            "redis_caching",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "db_design",
+                            "redis_caching",
+                            "rest_api"
                           ],
                           "delay_reason": null
                         }
@@ -2753,7 +3413,7 @@
                   "value": {
                     "delay_reason": "time",
                     "hours_per_week": 7,
-                    "deadline": "2027-01-11"
+                    "deadline": "2027-01-13"
                   }
                 }
               }
@@ -2775,79 +3435,139 @@
                       "preview_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
                       "steps": [
                         {
-                          "skill_id": "programming",
-                          "required_level": 1,
-                          "priority": 0.8425,
-                          "target_date": "2026-12-16"
+                          "skill_id": "python",
+                          "required_level": 2,
+                          "priority": 0.65,
+                          "target_date": "2026-12-22"
+                        },
+                        {
+                          "skill_id": "http_web",
+                          "required_level": 2,
+                          "priority": 0.5389,
+                          "target_date": "2026-12-30"
+                        },
+                        {
+                          "skill_id": "rest_api",
+                          "required_level": 3,
+                          "priority": 0.5611,
+                          "target_date": "2027-01-11"
+                        },
+                        {
+                          "skill_id": "linux_cli",
+                          "required_level": 2,
+                          "priority": 0.5389,
+                          "target_date": "2027-01-19"
                         },
                         {
                           "skill_id": "oop",
-                          "required_level": 1,
-                          "priority": 0.8225,
-                          "target_date": "2026-12-20"
-                        },
-                        {
-                          "skill_id": "python",
                           "required_level": 2,
-                          "priority": 0.815,
-                          "target_date": "2026-12-28"
-                        },
-                        {
-                          "skill_id": "http",
-                          "required_level": 2,
-                          "priority": 0.7875,
-                          "target_date": "2027-01-03"
+                          "priority": 0.5389,
+                          "target_date": "2027-01-27"
                         },
                         {
                           "skill_id": "sql",
                           "required_level": 2,
-                          "priority": 0.78,
-                          "target_date": "2027-01-11"
+                          "priority": 0.5389,
+                          "target_date": "2027-02-04"
+                        },
+                        {
+                          "skill_id": "db_design",
+                          "required_level": 2,
+                          "priority": 0.5167,
+                          "target_date": "2027-02-12"
                         },
                         {
                           "skill_id": "git",
-                          "required_level": 1,
-                          "priority": 0.675,
-                          "target_date": "2027-01-14"
-                        },
-                        {
-                          "skill_id": "problem-solving",
-                          "required_level": 1,
-                          "priority": 0.6325,
-                          "target_date": "2027-01-17"
-                        },
-                        {
-                          "skill_id": "testing",
                           "required_level": 2,
-                          "priority": 0.7025,
-                          "target_date": "2027-01-25"
+                          "priority": 0.5167,
+                          "target_date": "2027-02-18"
                         },
                         {
-                          "skill_id": "linux",
-                          "required_level": 1,
-                          "priority": 0.475,
-                          "target_date": "2027-01-28"
+                          "skill_id": "docker",
+                          "required_level": 2,
+                          "priority": 0.4944,
+                          "target_date": "2027-02-26"
                         },
                         {
-                          "skill_id": "containers",
+                          "skill_id": "html_css",
                           "required_level": 1,
-                          "priority": 0.5,
-                          "target_date": "2027-02-01"
+                          "priority": 0.4944,
+                          "target_date": "2027-03-02"
                         },
                         {
-                          "skill_id": "deployment",
+                          "skill_id": "javascript",
                           "required_level": 1,
-                          "priority": 0.66,
-                          "target_date": "2027-02-06"
+                          "priority": 0.5167,
+                          "target_date": "2027-03-07"
+                        },
+                        {
+                          "skill_id": "unit_testing",
+                          "required_level": 2,
+                          "priority": 0.4944,
+                          "target_date": "2027-03-15"
+                        },
+                        {
+                          "skill_id": "web_security_basics",
+                          "required_level": 2,
+                          "priority": 0.4944,
+                          "target_date": "2027-03-23"
+                        },
+                        {
+                          "skill_id": "redis_caching",
+                          "required_level": 1,
+                          "priority": 0.4722,
+                          "target_date": "2027-03-27"
+                        },
+                        {
+                          "skill_id": "dsa",
+                          "required_level": 2,
+                          "priority": 0.45,
+                          "target_date": "2027-04-04"
+                        },
+                        {
+                          "skill_id": "mongodb_nosql",
+                          "required_level": 1,
+                          "priority": 0.45,
+                          "target_date": "2027-04-08"
+                        },
+                        {
+                          "skill_id": "auth_jwt",
+                          "required_level": 2,
+                          "priority": 0.45,
+                          "target_date": "2027-04-16"
+                        },
+                        {
+                          "skill_id": "ci_cd",
+                          "required_level": 1,
+                          "priority": 0.45,
+                          "target_date": "2027-04-20"
                         },
                         {
                           "skill_id": "fastapi",
                           "required_level": 2,
-                          "priority": 0.695,
-                          "target_date": "2027-02-16"
+                          "priority": 0.45,
+                          "target_date": "2027-04-30"
+                        },
+                        {
+                          "skill_id": "nodejs_express",
+                          "required_level": 2,
+                          "priority": 0.45,
+                          "target_date": "2027-05-08"
+                        },
+                        {
+                          "skill_id": "orm",
+                          "required_level": 2,
+                          "priority": 0.45,
+                          "target_date": "2027-05-16"
+                        },
+                        {
+                          "skill_id": "system_design_basics",
+                          "required_level": 1,
+                          "priority": 0.45,
+                          "target_date": "2027-05-20"
                         }
                       ],
-                      "steps_after_deadline": 7
+                      "steps_after_deadline": 19
                     }
                   }
                 }
@@ -2921,7 +3641,7 @@
                   "value": {
                     "delay_reason": "time",
                     "hours_per_week": 7,
-                    "deadline": "2027-01-11",
+                    "deadline": "2027-01-13",
                     "preview_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
                   }
                 }
@@ -2943,18 +3663,18 @@
                     "value": {
                       "id": 1,
                       "career_id": "backend",
-                      "total_steps": 12,
+                      "total_steps": 22,
                       "completed_steps": 0,
                       "progress_percent": 0,
                       "focus_step": {
                         "id": 1,
-                        "skill_id": "programming",
-                        "name": "Programming Basics",
+                        "skill_id": "python",
+                        "name": "Python",
                         "position": 1,
                         "status": "not_started",
-                        "priority": 0.8425,
-                        "required_level": 1,
-                        "target_date": "2026-12-16",
+                        "priority": 0.65,
+                        "required_level": 2,
+                        "target_date": "2026-12-22",
                         "prerequisite_ids": [],
                         "blocked_by": [],
                         "delay_reason": "time"
@@ -2963,199 +3683,367 @@
                       "steps": [
                         {
                           "id": 1,
-                          "skill_id": "programming",
-                          "name": "Programming Basics",
+                          "skill_id": "python",
+                          "name": "Python",
                           "position": 1,
                           "status": "not_started",
-                          "priority": 0.8425,
-                          "required_level": 1,
-                          "target_date": "2026-12-16",
+                          "priority": 0.65,
+                          "required_level": 2,
+                          "target_date": "2026-12-22",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": "time"
                         },
                         {
                           "id": 2,
-                          "skill_id": "oop",
-                          "name": "Object-Oriented Programming",
+                          "skill_id": "http_web",
+                          "name": "HTTP & Web Fundamentals",
                           "position": 2,
                           "status": "not_started",
-                          "priority": 0.8225,
-                          "required_level": 1,
-                          "target_date": "2026-12-20",
-                          "prerequisite_ids": [
-                            "programming"
-                          ],
-                          "blocked_by": [
-                            "programming"
-                          ],
+                          "priority": 0.5389,
+                          "required_level": 2,
+                          "target_date": "2026-12-30",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 3,
-                          "skill_id": "python",
-                          "name": "Python",
+                          "skill_id": "rest_api",
+                          "name": "REST APIs",
                           "position": 3,
                           "status": "not_started",
-                          "priority": 0.815,
-                          "required_level": 2,
-                          "target_date": "2026-12-28",
+                          "priority": 0.5611,
+                          "required_level": 3,
+                          "target_date": "2027-01-11",
                           "prerequisite_ids": [
-                            "programming"
+                            "http_web"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "http_web"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 4,
-                          "skill_id": "http",
-                          "name": "HTTP and REST",
+                          "skill_id": "linux_cli",
+                          "name": "Linux & Command Line",
                           "position": 4,
                           "status": "not_started",
-                          "priority": 0.7875,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-01-03",
+                          "target_date": "2027-01-19",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 5,
-                          "skill_id": "sql",
-                          "name": "SQL",
+                          "skill_id": "oop",
+                          "name": "Object-Oriented Programming",
                           "position": 5,
                           "status": "not_started",
-                          "priority": 0.78,
+                          "priority": 0.5389,
                           "required_level": 2,
-                          "target_date": "2027-01-11",
+                          "target_date": "2027-01-27",
                           "prerequisite_ids": [
-                            "programming"
+                            "python"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "python"
                           ],
                           "delay_reason": null
                         },
                         {
-                          "id": 7,
-                          "skill_id": "git",
-                          "name": "Git",
+                          "id": 6,
+                          "skill_id": "sql",
+                          "name": "SQL",
                           "position": 6,
                           "status": "not_started",
-                          "priority": 0.675,
-                          "required_level": 1,
-                          "target_date": "2027-01-14",
+                          "priority": 0.5389,
+                          "required_level": 2,
+                          "target_date": "2027-02-04",
+                          "prerequisite_ids": [],
+                          "blocked_by": [],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 7,
+                          "skill_id": "db_design",
+                          "name": "Database Design",
+                          "position": 7,
+                          "status": "not_started",
+                          "priority": 0.5167,
+                          "required_level": 2,
+                          "target_date": "2027-02-12",
                           "prerequisite_ids": [
-                            "programming"
+                            "sql"
                           ],
                           "blocked_by": [
-                            "programming"
+                            "sql"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 8,
-                          "skill_id": "problem-solving",
-                          "name": "Problem Solving",
-                          "position": 7,
+                          "skill_id": "git",
+                          "name": "Git & GitHub",
+                          "position": 8,
                           "status": "not_started",
-                          "priority": 0.6325,
-                          "required_level": 1,
-                          "target_date": "2027-01-17",
+                          "priority": 0.5167,
+                          "required_level": 2,
+                          "target_date": "2027-02-18",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 9,
-                          "skill_id": "testing",
-                          "name": "Software Testing",
-                          "position": 8,
+                          "skill_id": "docker",
+                          "name": "Docker & Containers",
+                          "position": 9,
                           "status": "not_started",
-                          "priority": 0.7025,
+                          "priority": 0.4944,
                           "required_level": 2,
-                          "target_date": "2027-01-25",
+                          "target_date": "2027-02-26",
                           "prerequisite_ids": [
-                            "problem-solving",
-                            "programming"
+                            "linux_cli"
                           ],
                           "blocked_by": [
-                            "problem-solving",
-                            "programming"
+                            "linux_cli"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 10,
-                          "skill_id": "linux",
-                          "name": "Linux Fundamentals",
-                          "position": 9,
+                          "skill_id": "html_css",
+                          "name": "HTML & CSS",
+                          "position": 10,
                           "status": "not_started",
-                          "priority": 0.475,
+                          "priority": 0.4944,
                           "required_level": 1,
-                          "target_date": "2027-01-28",
+                          "target_date": "2027-03-02",
                           "prerequisite_ids": [],
                           "blocked_by": [],
                           "delay_reason": null
                         },
                         {
                           "id": 11,
-                          "skill_id": "containers",
-                          "name": "Containers and Docker",
-                          "position": 10,
+                          "skill_id": "javascript",
+                          "name": "JavaScript",
+                          "position": 11,
                           "status": "not_started",
-                          "priority": 0.5,
+                          "priority": 0.5167,
                           "required_level": 1,
-                          "target_date": "2027-02-01",
+                          "target_date": "2027-03-07",
                           "prerequisite_ids": [
-                            "linux"
+                            "html_css"
                           ],
                           "blocked_by": [
-                            "linux"
+                            "html_css"
                           ],
                           "delay_reason": null
                         },
                         {
                           "id": 12,
-                          "skill_id": "deployment",
-                          "name": "Deployment",
-                          "position": 11,
+                          "skill_id": "unit_testing",
+                          "name": "Unit Testing",
+                          "position": 12,
                           "status": "not_started",
-                          "priority": 0.66,
-                          "required_level": 1,
-                          "target_date": "2027-02-06",
+                          "priority": 0.4944,
+                          "required_level": 2,
+                          "target_date": "2027-03-15",
                           "prerequisite_ids": [
-                            "containers",
-                            "git"
+                            "python"
                           ],
                           "blocked_by": [
-                            "containers",
-                            "git"
+                            "python"
                           ],
                           "delay_reason": null
                         },
                         {
-                          "id": 6,
-                          "skill_id": "fastapi",
-                          "name": "FastAPI",
-                          "position": 12,
+                          "id": 13,
+                          "skill_id": "web_security_basics",
+                          "name": "Web Security Basics",
+                          "position": 13,
                           "status": "not_started",
-                          "priority": 0.695,
+                          "priority": 0.4944,
                           "required_level": 2,
-                          "target_date": "2027-02-16",
+                          "target_date": "2027-03-23",
                           "prerequisite_ids": [
-                            "http",
-                            "oop",
+                            "http_web"
+                          ],
+                          "blocked_by": [
+                            "http_web"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 14,
+                          "skill_id": "redis_caching",
+                          "name": "Caching & Redis",
+                          "position": 14,
+                          "status": "not_started",
+                          "priority": 0.4722,
+                          "required_level": 1,
+                          "target_date": "2027-03-27",
+                          "prerequisite_ids": [
+                            "db_design"
+                          ],
+                          "blocked_by": [
+                            "db_design"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 17,
+                          "skill_id": "dsa",
+                          "name": "Data Structures & Algorithms",
+                          "position": 15,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-04-04",
+                          "prerequisite_ids": [
+                            "python"
+                          ],
+                          "blocked_by": [
+                            "python"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 19,
+                          "skill_id": "mongodb_nosql",
+                          "name": "NoSQL & MongoDB",
+                          "position": 16,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-04-08",
+                          "prerequisite_ids": [
+                            "db_design"
+                          ],
+                          "blocked_by": [
+                            "db_design"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 15,
+                          "skill_id": "auth_jwt",
+                          "name": "Authentication & JWT",
+                          "position": 17,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-04-16",
+                          "prerequisite_ids": [
+                            "rest_api",
+                            "web_security_basics"
+                          ],
+                          "blocked_by": [
+                            "rest_api",
+                            "web_security_basics"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 16,
+                          "skill_id": "ci_cd",
+                          "name": "CI/CD Pipelines",
+                          "position": 18,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-04-20",
+                          "prerequisite_ids": [
+                            "docker",
+                            "git",
+                            "unit_testing"
+                          ],
+                          "blocked_by": [
+                            "docker",
+                            "git",
+                            "unit_testing"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 18,
+                          "skill_id": "fastapi",
+                          "name": "FastAPI / Python Web Frameworks",
+                          "position": 19,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-04-30",
+                          "prerequisite_ids": [
                             "python",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "python",
+                            "rest_api"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 20,
+                          "skill_id": "nodejs_express",
+                          "name": "Node.js & Express",
+                          "position": 20,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-05-08",
+                          "prerequisite_ids": [
+                            "javascript",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "javascript",
+                            "rest_api"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 21,
+                          "skill_id": "orm",
+                          "name": "ORM (SQLAlchemy / Prisma)",
+                          "position": 21,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 2,
+                          "target_date": "2027-05-16",
+                          "prerequisite_ids": [
+                            "oop",
                             "sql"
                           ],
                           "blocked_by": [
-                            "http",
                             "oop",
-                            "python",
                             "sql"
+                          ],
+                          "delay_reason": null
+                        },
+                        {
+                          "id": 22,
+                          "skill_id": "system_design_basics",
+                          "name": "System Design Basics",
+                          "position": 22,
+                          "status": "not_started",
+                          "priority": 0.45,
+                          "required_level": 1,
+                          "target_date": "2027-05-20",
+                          "prerequisite_ids": [
+                            "db_design",
+                            "redis_caching",
+                            "rest_api"
+                          ],
+                          "blocked_by": [
+                            "db_design",
+                            "redis_caching",
+                            "rest_api"
                           ],
                           "delay_reason": null
                         }
@@ -3215,13 +4103,216 @@
         "description": "بعد الموافقة، ابعت نفس delay_reason وhours_per_week وdeadline اللي بعتّها في Preview. ضيف preview_id اللي رجع لك. لو التاريخ في المثال عدى، اختار تاريخ جديد واعمل Preview تاني."
       }
     },
+    "/api/v1/cv": {
+      "post": {
+        "tags": [
+          "CV"
+        ],
+        "summary": "Upload Cv",
+        "description": "Upload a CV (multipart field `file`, PDF or DOCX). Answers 202 with the job to poll.",
+        "operationId": "upload_cv_api_v1_cv_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_cv_api_v1_cv_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Content Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/cv/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "CV"
+        ],
+        "summary": "Get Job",
+        "operationId": "get_job_api_v1_cv_jobs__job_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/v1/cv/latest": {
+      "get": {
+        "tags": [
+          "CV"
+        ],
+        "summary": "Get Latest",
+        "description": "The student's latest successful (DONE) analysis, complete or partial.",
+        "operationId": "get_latest_api_v1_cv_latest_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Latest Api V1 Cv Latest Get"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/readiness": {
       "get": {
         "tags": [
           "Readiness"
         ],
         "summary": "Check readiness for the selected career",
-        "description": "Requires the student's access token. Omit trackId to use the onboarding career. The live endpoint checks persisted track and assessment evidence. A readiness score requires the CV analysis integration and readiness engine.",
+        "description": "Requires the student's access token. Omit trackId to use the onboarding career. Returns the Employability Score (rule-based, formula readiness-0.3) when the track, a completed assessment for that track and a CV score exist; otherwise 409 with next_step.",
         "operationId": "readiness_api_v1_readiness_get",
         "security": [
           {
@@ -3249,24 +4340,11 @@
           }
         ],
         "responses": {
-          "503": {
+          "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                },
-                "examples": {
-                  "unavailable": {
-                    "value": {
-                      "success": false,
-                      "error": {
-                        "code": "READINESS_UNAVAILABLE",
-                        "message": "Readiness calculation is temporarily unavailable."
-                      }
-                    }
-                  }
-                }
+                "schema": {}
               }
             }
           },
@@ -3280,6 +4358,30 @@
             },
             "description": "Unauthorized"
           },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unknown_track": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "TRACK_NOT_FOUND",
+                        "message": "This track doesn't exist.",
+                        "details": {
+                          "track_id": "game-dev"
+                        }
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
           "409": {
             "content": {
               "application/json": {
@@ -3288,13 +4390,26 @@
                     "value": {
                       "success": false,
                       "error": {
-                        "code": "READINESS_PREREQUISITES_MISSING",
-                        "message": "Choose or explore a career track first.",
+                        "code": "TRACK_SELECTION_REQUIRED",
+                        "message": "Pick a track first — or keep exploring. Your Employability Score is calculated for a specific track.",
                         "details": {
-                          "next_step": "choose_or_explore_track",
                           "missing_prerequisites": [
-                            "choose_or_explore_track"
-                          ]
+                            "track"
+                          ],
+                          "next_step": "choose_or_explore_track"
+                        }
+                      }
+                    }
+                  },
+                  "track_not_supported": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "TRACK_NOT_SUPPORTED",
+                        "message": "Employability Scores aren't available for this track yet. You can still use your roadmap and mentor.",
+                        "details": {
+                          "track_id": "backend",
+                          "next_step": "choose_or_explore_track"
                         }
                       }
                     }
@@ -3303,13 +4418,31 @@
                     "value": {
                       "success": false,
                       "error": {
-                        "code": "READINESS_PREREQUISITES_MISSING",
-                        "message": "Complete an assessment for this track.",
+                        "code": "NO_ASSESSMENT",
+                        "message": "Complete the diagnostic assessment for this track to see your Employability Score.",
                         "details": {
-                          "next_step": "start_assessment",
+                          "track_id": "backend",
                           "missing_prerequisites": [
-                            "start_assessment"
-                          ]
+                            "assessment",
+                            "cv"
+                          ],
+                          "next_step": "start_assessment"
+                        }
+                      }
+                    }
+                  },
+                  "upload_cv": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "NO_CV_SCORE",
+                        "message": "Upload your CV so we can analyze it — your Employability Score appears after that.",
+                        "details": {
+                          "track_id": "backend",
+                          "missing_prerequisites": [
+                            "cv"
+                          ],
+                          "next_step": "upload_cv"
                         }
                       }
                     }
@@ -3331,6 +4464,38 @@
               }
             },
             "description": "Unprocessable Content"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "unavailable": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "code": "READINESS_UNAVAILABLE",
+                        "message": "We couldn't calculate your score right now. Please try again in a few minutes.",
+                        "details": {}
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
           }
         }
       }
@@ -3443,6 +4608,21 @@
         ],
         "title": "AssessmentResult"
       },
+      "Body_upload_cv_api_v1_cv_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_cv_api_v1_cv_post"
+      },
       "CareerOut": {
         "properties": {
           "id": {
@@ -3543,7 +4723,14 @@
             "title": "Gap"
           },
           "market_demand": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Market Demand"
           },
           "dependency_importance": {
@@ -3562,6 +4749,35 @@
               "met"
             ],
             "title": "Status"
+          },
+          "requirement_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requirement Type"
+          },
+          "alternative_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternative Group"
+          },
+          "alternative_skill_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Alternative Skill Ids"
           }
         },
         "type": "object",
@@ -3577,6 +4793,80 @@
           "status"
         ],
         "title": "GapItem"
+      },
+      "JobOut": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PROCESSING",
+              "DONE",
+              "FAILED"
+            ],
+            "title": "Status"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step"
+          },
+          "cv_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cv Id"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "title": "JobOut"
+      },
+      "JobResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "data": {
+            "$ref": "#/components/schemas/JobOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "title": "JobResponse"
       },
       "LoginInput": {
         "properties": {
@@ -4125,10 +5415,15 @@
             "title": "Mode"
           },
           "demand_source": {
-            "type": "string",
-            "const": "academic_demo_seed",
-            "title": "Demand Source",
-            "default": "academic_demo_seed"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demand Source"
           },
           "items": {
             "items": {

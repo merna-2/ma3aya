@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import platform
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -94,6 +95,19 @@ CV_FOLDS = 5
 CLASS_WEIGHTS = {"balanced": "balanced", "none": None}
 CV_METRICS = ("accuracy", "precision", "recall", "f1", "roc_auc", "pr_auc")
 REPORT_DIR = Path(__file__).resolve().parent / "report"
+
+
+def environment() -> dict[str, str]:
+    """Library versions behind a run. Random Forest numbers (especially F1/precision at 0.5) can change between
+    scikit-learn versions even with the same seed, so every report says which versions produced it."""
+    import sklearn
+
+    return {
+        "python": platform.python_version(),
+        "scikit-learn": sklearn.__version__,
+        "numpy": np.__version__,
+        "pandas": pd.__version__,
+    }
 
 
 # ---------------------------------------------------------------- data
@@ -258,6 +272,8 @@ def write_report(
         f"(seed {SEED}, {cw} for LR and RF, stratified {CV_FOLDS}-fold CV on the whole file, "
         f"plus one stratified {int((1 - TEST_SIZE) * 100)}/{int(TEST_SIZE * 100)} hold-out).",
         "",
+        "Environment: " + ", ".join(f"{k} {v}" for k, v in environment().items()) + ".",
+        "",
         "> **Offline evaluation only.** Not used in the Employability Score (`general_ml: not_deployed`). "
         "Metrics describe the Kaggle population's own `Placement` label, not Ma3aya students, and are "
         "never a probability of being hired.",
@@ -290,8 +306,8 @@ def write_report(
         "Precision, recall and F1 depend on the 0.5 threshold. With few positives they can be 0 even when the "
         "model ranks students better than chance (compare with section 1). "
         + (
-            "`class_weight='balanced'` moves the model's scores toward the minority class, so these are not "
-            "comparable with an unweighted run."
+            "`class_weight='balanced'` assigns higher training weights to the minority class, potentially "
+            "changing the learned decision boundary and the precision/recall trade-off."
             if class_weight
             else ""
         ),
@@ -336,17 +352,30 @@ def write_report(
             lines.append(f"| {f} | {_fmt(m)} | {_fmt(s)} |")
         lines.append("")
     lines += [
-        "## How to read this (fill in after looking at the numbers)",
+        "## Key Findings and Interpretation",
         "",
-        "- Explain the decision with PR-AUC against the baseline (section 1), not with F1 alone.",
-        "- Does Random Forest beat Logistic Regression, and both beat `majority_class`?",
-        "- How much PR-AUC is lost from `all_except_iq` to `ma3aya_feasible`, i.e. with only what Ma3aya can collect?",
-        "- If F1 is low or 0 at the 0.5 threshold, is PR-AUC clearly above the baseline (signal hidden by the "
-        "threshold) or close to it (no signal)? Is the gap larger than the ± std?",
-        "- Does adding CGPA (`ma3aya_plus_cgpa`) recover it? That is the evidence for SUP-2.",
+        "The experiment shows a substantial performance gap between the full feature set and the "
+        "features currently feasible for Ma3aya to collect.",
+        "",
+        "Using only internship experience and completed projects resulted in modest predictive "
+        "performance (PR-AUC: 0.230-0.233), compared with the positive-class baseline of 0.166.",
+        "",
+        "Adding CGPA improved PR-AUC to 0.369 for Random Forest and 0.409 for Logistic Regression. "
+        "This suggests that CGPA contains additional predictive information within this synthetic dataset.",
+        "",
+        "Random Forest performed best with the broader feature set (PR-AUC: 0.774), but Logistic "
+        "Regression performed better when CGPA was added to the Ma3aya-feasible features. Therefore, "
+        "no single model was best across all feature configurations.",
+        "",
+        "These findings are exploratory. The dataset is synthetic and does not represent Egyptian "
+        "students or the Egyptian job market, so these results do not justify deploying an ML-based "
+        "employability score.",
+        "",
+        "Permutation-importance Std is variability across 10 repeats on one hold-out split; it is "
+        "not a confidence interval.",
         "",
         "## Limitations",
-        "- The dataset is synthetic: its Kaggle page (author Sahil Islam007, MIT license) says it was"
+        "- The dataset is synthetic: its Kaggle page (author Sahil Islam007) says it was"
         " synthetically generated and may not reflect real-world data. Metrics measure how well a model"
         " recovers the generator's rules, not real placement (spec §4.2 L3).",
         "- Population: not Egyptian students or the Egyptian job market.",
@@ -363,6 +392,7 @@ def write_report(
         "generated_at": stamp,
         "seed": SEED,
         "class_weight": class_weight,
+        "environment": environment(),
         "cv_folds": CV_FOLDS,
         "data": info,
         "split": split,

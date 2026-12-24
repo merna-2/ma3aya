@@ -6,7 +6,8 @@ from fastapi import FastAPI
 
 def install_api_examples(app: FastAPI):
     """Use the same tested examples in Swagger and the exported OpenAPI files."""
-    examples = json.loads(Path(__file__).with_suffix(".json").read_text(encoding="utf-8"))
+    filename = "api_examples.json" if app.state.settings.release >= 3 else "api_examples_v2.json"
+    examples = json.loads(Path(__file__).with_name(filename).read_text(encoding="utf-8"))
     original_openapi = app.openapi
 
     def openapi_with_examples():

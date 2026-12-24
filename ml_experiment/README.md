@@ -7,7 +7,7 @@
 ## التشغيل على جهازك
 1. نزّلي الـ dataset من Kaggle، واسمه **College Student Placement Factors Dataset**. هتلاقي فيه ملف CSV واحد.
 2. حطي الـ CSV في أي مكان، مثلًا جوه `ml_experiment\data\`.
-3. من فولدر `ma3aya-readiness`، شغّلي:
+3. من فولدر `ma3aya`، شغّلي:
    ```powershell
    pip install pandas scikit-learn
    python ml_experiment\rf_experiment.py ml_experiment\data\<اسم الملف>.csv
@@ -41,3 +41,14 @@
 - الأرقام بتوصف الـ dataset ده بس، مش طلاب مصريين.
 - اكتبي الأرقام **زي ما طلعت بالظبط** من `rf_report.md`.
 - الـ test اللي في `tests/test_rf_experiment.py` بيستخدم **بيانات عشوائية** عشان يتأكد إن الكود شغال بس. ماتاخديش منه أي رقم.
+
+## Colab
+`Ma3aya_RF_Experiment_Colab.ipynb` بيعمل نفس التجربة (نفس الـ seed والـ CV والـ metrics) على Google Colab: ارفعي الـ CSV في الخلية 6 وشغّلي `Run all`. بيطلّع الجداول والرسومات (PR-AUC مقابل الـ baseline، وPR curves، وأهمية الـ features) ويحمّل `rf_outputs.zip` فيه `rf_results.json` والـ CSV والـ PNG. الأرقام لازم تطابق `report/rf_results.json`.
+
+## Reproducibility
+- The report and JSON record the Python, scikit-learn, numpy, and pandas versions. PR-AUC does not depend on a fixed classification threshold, so it is more suitable for comparing ranking performance than precision, recall, and F1 at threshold 0.5. However, results may still vary across library versions and environments.
+- الأرقام اللي في `report/` اتحسبت بـ scikit-learn الحديث، واتأكدنا إنها بتطلع **نفس الأرقام** (الفرق أقل من 0.00001) على جهاز تاني بـ scikit-learn 1.9.1، والـ notebook كمان بيطلّع نفس الأرقام في نفس البيئة. الـ notebook فيه خلية بتثبّت 1.9.1 عشان Colab يطلّع نفس الرقم.
+- `requirements.txt` هنا لتجربة الـ ML بس، ومش جزء من الـ backend.
+
+## Dataset
+ملف الـ CSV موجود في `data/` عشان أي حد يقدر يعيد التجربة. المصدر: College Student Placement Factors Dataset على Kaggle (Sahil Islam007، MIT License). الـ dataset synthetic حسب صفحته، فالأرقام بتقيس قواعد التوليد، مش توظيف حقيقي.

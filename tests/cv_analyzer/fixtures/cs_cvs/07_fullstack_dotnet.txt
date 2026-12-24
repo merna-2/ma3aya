@@ -1,0 +1,30 @@
+Ahmed Gamal Hussein
+Full-Stack Developer (.NET and Angular) | Computer Science Graduate
+Assiut, Egypt | +20 115 207 3381 | ahmed.gamal.dotnet@example.com | linkedin.com/in/ahmed-gamal-dotnet | github.com/ahmedgamal-dotnet
+Summary
+Full-stack developer with 6 months of professional experience building business web applications with ASP.NET Core, C#, SQL Server and Angular. Computer Science graduate with a strong foundation in object-oriented design, clean architecture and relational databases.
+Education
+Bachelor of Science in Computer Science — Faculty of Computers and Information, Assiut University Graduated: Jun 2026 | GPA: 3.33 / 4.00
+Experience
+Junior Full-Stack Developer — Bridge Tech Solutions, Assiut, Egypt Jul 2026 – Present
+Develop features for an ERP system used by 30+ client companies using ASP.NET Core Web API and Angular
+Built an invoicing module with PDF export and role-based permissions, used daily by about 400 users
+Optimized slow SQL Server stored procedures, reducing report generation time from 12 seconds to 3 seconds
+Participate in code reviews and two-week Agile (Scrum) sprints using Azure DevOps
+Full-Stack .NET Trainee — Information Technology Institute (ITI), 9-Month Professional Training Program Oct 2025 – Jun 2026 (part-time)
+Completed training in C#, ASP.NET Core MVC, Entity Framework Core, Angular and SQL Server
+Projects
+Graduation Project: Hospital Management System — ASP.NET Core, Entity Framework Core, Angular, SQL Server, SignalR
+Led a team of 5 to build patient records, appointment scheduling and real-time doctor notifications
+Applied Clean Architecture and the Repository pattern; wrote unit tests with xUnit
+Skills
+Programming Languages: C#, TypeScript, JavaScript, SQL
+Backend: ASP.NET Core, ASP.NET Core Web API, Entity Framework Core, LINQ, SignalR
+Frontend: Angular, HTML5, CSS3, Bootstrap, RxJS
+Databases: Microsoft SQL Server, stored procedures, query optimization
+Practices: Object-Oriented Programming (OOP), SOLID principles, Clean Architecture, Design patterns, Unit testing (xUnit)
+Tools: Git, Azure DevOps, Visual Studio, Postman, Swagger
+Certifications
+Microsoft Certified: Azure Fundamentals (AZ-900), 2026
+Languages
+Arabic (Native), English (Very good)

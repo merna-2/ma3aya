@@ -3,14 +3,16 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException
 
 
 class ErrorDetail(BaseModel):
     code: str
     message: str
-    details: Any = None
+    # U-3: always an object ({} when empty) so every endpoint has the same shape;
+    # request validation errors (422) put their field errors under details.fields.
+    details: Any = Field(default_factory=dict)
 
 
 class ErrorResponse(BaseModel):
@@ -24,7 +26,8 @@ def errors(*codes):
 
 class APIError(HTTPException):
     def __init__(self, status, code, message, details=None, headers=None):
-        super().__init__(status, ErrorDetail(code=code, message=message, details=details), headers)
+        detail = ErrorDetail(code=code, message=message, details={} if details is None else details)
+        super().__init__(status, detail, headers)
 
 
 def install_handlers(app: FastAPI):
@@ -38,10 +41,11 @@ def install_handlers(app: FastAPI):
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(_request: Request, exc: RequestValidationError):
-        details = [
+        fields = [
             {"location": error["loc"], "message": error["msg"]}
             for error in exc.errors()
         ]
+        details = {"fields": fields}  # U-3: details is always an object, 422 included
         return JSONResponse(
             ErrorResponse(
                 error=ErrorDetail(code="validation_error", message="Check the request fields.", details=details)

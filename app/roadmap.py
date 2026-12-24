@@ -10,9 +10,9 @@ from sqlalchemy import select
 from app.auth import CurrentStudent, lock_student
 from app.database import DB
 from app.errors import APIError, errors
-from app.gap import load_skill_data
+from app.gap import load_skill_data, prerequisite_edges, uses_current_catalog
 from app.journey import require_profile
-from app.models import Roadmap, RoadmapItem, RoadmapSnapshot, Skill, SkillPrerequisite, StudentSkill
+from app.models import Roadmap, RoadmapItem, RoadmapSnapshot, Skill, StudentSkill
 from app.prerequisite_graph import CycleError
 from app.roadmap_generator import RoadmapGenerator
 
@@ -103,8 +103,8 @@ def describe_roadmap(db: DB, roadmap: Roadmap):
         StudentSkill.student_id == roadmap.student_id, StudentSkill.level >= 1
     )))
     parents = {}
-    for edge in db.scalars(select(SkillPrerequisite)):
-        parents.setdefault(edge.skill_id, set()).add(edge.prerequisite_id)
+    for parent, skill_id in prerequisite_edges(db, not roadmap.uses_legacy_taxonomy):
+        parents.setdefault(skill_id, set()).add(parent)
 
     day = today()
     steps = []
@@ -187,6 +187,7 @@ def create_roadmap(db: DB, student: CurrentStudent) -> RoadmapOut:
         db.flush()
     else:
         roadmap.career_id = profile.career_id
+    roadmap.uses_legacy_taxonomy = not uses_current_catalog(db, profile.career_id)
     replace_open_items(db, roadmap, plan, preserve_progress=False)
     view = save_snapshot(db, roadmap)
     db.commit()
@@ -277,6 +278,7 @@ def apply(data: ReplanApply, db: DB, student: CurrentStudent) -> RoadmapOut:
         raise APIError(409, "stale_preview", "Generate a fresh preview before applying.")
     profile = require_profile(db, student.id)
     profile.hours_per_week = data.hours_per_week
+    roadmap.uses_legacy_taxonomy = not uses_current_catalog(db, roadmap.career_id)
     replace_open_items(db, roadmap, plan, delay_reason=data.delay_reason)
     view = save_snapshot(db, roadmap)
     db.commit()

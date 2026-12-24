@@ -1,0 +1,33 @@
+Omar Tarek Fathy
+Data Science and Machine Learning | Final-Year Computer Science Student
+Alexandria, Egypt | +20 122 674 0513 | omar.tarek.ml@example.com | linkedin.com/in/omar-tarek-ml | github.com/omartarek-ml | kaggle.com/omartarekml
+Summary
+Final-year Computer Science student specializing in machine learning and data analysis. Experienced with Python, scikit-learn and PyTorch through undergraduate research and Kaggle competitions. Seeking a Junior Data Scientist or Machine Learning Engineer role.
+Education
+Bachelor of Science in Computer Science — Faculty of Computers and Data Science, Alexandria University Expected graduation: Jun 2027 | GPA: 3.71 / 4.00 Relevant coursework: Machine Learning, Probability and Statistics, Linear Algebra, Data Mining, Deep Learning
+Experience
+Undergraduate Research Assistant — Data Science Lab, Alexandria University Oct 2025 – Present
+Built a crop yield prediction model using XGBoost on 8 years of regional agricultural data, reaching an R2 of 0.87
+Cleaned and merged 5 public datasets (over 1.2M rows) using pandas and documented the pipeline for the lab
+Co-authored a poster presented at the faculty's annual research day, 2026
+Data Analyst Intern — Delta Retail Analytics, Alexandria, Egypt Jul 2025 – Aug 2025
+Built Power BI dashboards tracking weekly sales across 23 branches, used by regional managers
+Wrote SQL queries to automate a monthly report, saving about 6 hours of manual work per month
+Projects
+Customer Churn Prediction — Python, scikit-learn, pandas, SHAP
+Trained and compared Logistic Regression, Random Forest and LightGBM models; best model reached 0.89 ROC-AUC
+Used SHAP values to explain the top churn drivers to non-technical readers
+Arabic Handwritten Digit Recognition — PyTorch, CNN
+Built a convolutional neural network reaching 98.6% test accuracy
+Skills
+Programming Languages: Python, SQL, R
+Machine Learning: scikit-learn, PyTorch, XGBoost, LightGBM, Feature engineering, Model evaluation
+Data: pandas, NumPy, Matplotlib, Seaborn, Power BI
+Tools: Jupyter, Git, Google Colab, Docker (basic)
+Achievements
+Kaggle Competitions: top 8% in a tabular playground competition, 2026
+Certifications
+IBM Data Science Professional Certificate (Coursera), 2025
+DeepLearning.AI Machine Learning Specialization (Coursera), 2025
+Languages
+Arabic (Native), English (Fluent)

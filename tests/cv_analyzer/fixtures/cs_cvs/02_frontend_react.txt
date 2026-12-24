@@ -1,0 +1,30 @@
+Mariam Khaled Abdelrahman
+Frontend Developer (React) | Final-Year Computer Science Student
+Giza, Egypt | +20 111 905 3268 | mariam.khaled.fe@example.com | linkedin.com/in/mariam-khaled-fe | github.com/mariamkhaled-fe | mariamkhaled.dev
+Summary
+Frontend developer and final-year Computer Science student with 1.5 years of freelance experience building responsive web applications with React, TypeScript and Tailwind CSS. Focused on accessibility, performance and clean component architecture.
+Education
+Bachelor of Science in Computer Science — Faculty of Computer and Information Sciences, Ain Shams University Expected graduation: Jun 2027 | GPA: 3.65 / 4.00
+Experience
+Freelance Frontend Developer — Self-employed (Upwork and direct clients) May 2025 – Present
+Delivered 9 web projects for small businesses, including e-commerce storefronts and booking dashboards
+Built reusable component libraries in React and TypeScript, cutting development time on repeat clients by about 30%
+Improved Lighthouse performance scores from an average of 58 to 92 through code splitting, image optimization and lazy loading
+Maintained a 5.0 client rating across 14 reviews
+Frontend Trainee — Digital Egypt Pioneers Initiative (DEPI), Web Development Track Jan 2025 – Jun 2025
+Completed 200+ hours of training in HTML, CSS, JavaScript and React; graduation project ranked top 3 in cohort
+Projects
+Clinic Booking Dashboard — React, TypeScript, Redux Toolkit, Tailwind CSS, Firebase
+Built an appointment management dashboard with calendar views, role-based screens and Arabic/English (RTL) support
+Movie Discovery App — Next.js, TMDB API, React Query
+Implemented server-side rendering, infinite scroll and search with debouncing
+Skills
+Languages: JavaScript (ES6+), TypeScript, HTML5, CSS3
+Frameworks and Libraries: React, Next.js, Redux Toolkit, React Query, Tailwind CSS, Material UI
+Testing: Jest, React Testing Library
+Tools: Git, GitHub, Figma, Vite, Webpack, Vercel
+Concepts: Responsive design, Web accessibility (WCAG), RTL layouts, REST APIs
+Certifications
+Meta Front-End Developer Professional Certificate (Coursera), 2025
+Languages
+Arabic (Native), English (Fluent)
