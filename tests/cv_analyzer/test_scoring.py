@@ -230,7 +230,7 @@ def test_misspelled_heading_counts_as_a_typo():        # E4: "EDUCTION" is still
     assert _typos("Ali\n\nEDUCTION\nB.Sc. Computer Science\n\nPROJECTS\n- Built an app.\n") == ["eduction"]
 
 
-def test_first_word_of_a_bullet_is_checked():          # E4: "- Compleated training…"
+def test_first_word_of_a_bullet_is_checked():          # E4: "- Compleated training…" (M11 approved)
     text = "Ali\n\nEXPERIENCE\n- Compleated training in machine learning.\n- Recieved a certificate.\n"
     assert _typos(text) == ["compleated", "recieved"]
 
@@ -239,6 +239,7 @@ def test_a_name_at_the_start_of_a_bullet_is_not_a_typo():
     text = ("Ali\n\nSKILLS\nPython, Zeplin\n\nPROJECTS\n- Zeplin handoff files for a mobile app.\n"
             "- Benha University robotics club.\n- Built 3 dashboards.\n")
     assert "zeplin" not in _typos(text)
+    assert "benha" not in _typos(text)                      # M11: next word capitalised -> a name
 
 
 def test_accented_words_are_not_split_into_typos():    # E4: "Université Française d'Égypte"

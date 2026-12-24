@@ -35,6 +35,7 @@
 | D27 (R1) | **معيار الـ GitHub بقى "public code profile":** لينك profile أو repo على GitHub أو GitLab أو Bitbucket بياخد الـ 20. اسم المعيار في الـ contract فضل `github_link`. صفحات المواقع العامة (`gitlab.com/explore`، `bitbucket.org/product`…) مش بتتحسب. ⚠️ Merna هتحدّث master spec §4.1 | Merna · 2026-12-23 | `scoring.py`: `_CODE_PROFILE` و`_CODE_HOST_RESERVED` |
 | D28 (R2–R4) | **الـ rubric اتعتمد:** Quantified: سطر = 10، سطرين = 20، 3 أو أكتر = 30 (R2). الـ Spelling بـ `pyspellchecker==0.9.1` (MIT، offline) (R3). الـ Summary section إجباري (R4). كلهم كانوا متطبقين، فمفيش تغيير في الكود | Merna · 2026-12-23 | `scoring.py` · `requirements.txt` |
 | D29 (N2–N7) | **النصوص والحالات:** من غير `queued`، والـ job يبدأ `PROCESSING` + `file_received` (N4، وده المتطبق). Merna بتكتب العربي وبتعتمده، وNada بتراجع شكله، بقواعد D-C16: فصحى وصيغة محايدة (N6). نص الـ Spelling (N3) ونص المهارات المش متقيّمة (N7) وأسباب رفض الملف (N2) في `output_schema.md`. الـ fallback بتاع الـ Spelling في الكود بقى نص N3 | Merna · 2026-12-23 | `scoring.py`: `_FEEDBACK` · `output_schema.md` |
+| D30 (M11–M13) | **ثوابت الـ OCR النهائية للـ release ده، وتتراجع على عينة أكبر الترم الجاي:** `OCR_MIN_CONFIDENCE = 80`، وده بيلغي الـ 85 (D20)، لأنه بيمسك 17 غلطة حقيقية بدل 15 من غير ولا غلطة غلط زيادة. `OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE = 0.30` و`OCR_BLANK_PAGE_MAX_WORDS = 5` و`OCR_LOW_QUALITY_MIN_WORDS = 30`. وقاعدتين الـ Spelling (F-08 وF-09) اتوافق عليهم، بشرط إن أول كلمة في الـ bullet ماتتفحصش لو الكلمة اللي بعدها capital ("Benha University") | Merna · 2026-12-24 | `config.py` · `scoring.py`: `misspelled_words` |
 
 ## ⚠️ تعارض مستني Merna
 
@@ -53,13 +54,13 @@
 | F-05 | "screenshots" كانت بتتحسب غلطة إملائية | eval week 4 · 2026-12-23 | `data/tech_vocabulary.txt` |
 | F-06 | صفحة template فاضية في PDF نصي كانت بتخلي الـ CV كله `ocr_low_quality`. الصفحة اللي الـ OCR يلاقي فيها أقل من 5 كلمات بتعتبر فاضية. ثابت مؤقت `OCR_BLANK_PAGE_MAX_WORDS = 5`، ✅ Merna وافقت (M10، 2026-12-23) | eval week 4 · 2026-12-23 | `config.py` · `extraction.py`: `_extract_pdf` |
 | F-07 | الـ OCR ماكانش بيقرا العناوين الملوّنة، ولا النص الأبيض على خلفية ملوّنة، في صور الـ templates. الصورة بتتحوّل grayscale قبل Tesseract (`ocr_eval.md` §4) | E4 · 2026-12-24 | `extraction.py`: `_ocr_image` |
-| F-08 | ⚠️ **بيغيّر الـ rubric، ومحتاج موافقة Merna (M11):** العنوان المكتوب capital واللي فيه غلطة صغيرة ("EDUCTION") بيتقرا كعنوان، والغلطة بتتحسب في الـ Spelling | E4 · 2026-12-24 | `sections.py`: `fuzzy_heading` · `scoring.py`: `misspelled_words` |
-| F-09 | ⚠️ **بيغيّر الـ rubric، ومحتاج موافقة Merna (M11):** أول كلمة في الـ bullet بتتفحص حتى لو capital، إلا لو نفس الكلمة مكتوبة capital في مكان تاني في الـ CV | E4 · 2026-12-24 | `scoring.py`: `misspelled_words` |
+| F-08 | ✅ **Merna وافقت (M11، D30):** العنوان المكتوب capital واللي فيه غلطة صغيرة ("EDUCTION") بيتقرا كعنوان، والغلطة بتتحسب في الـ Spelling | E4 · 2026-12-24 | `sections.py`: `fuzzy_heading` · `scoring.py`: `misspelled_words` |
+| F-09 | ✅ **Merna وافقت (M11، D30):** أول كلمة في الـ bullet بتتفحص حتى لو capital، إلا لو نفس الكلمة مكتوبة capital في مكان تاني في الـ CV، أو الكلمة اللي بعدها capital ("Benha University") | E4 · 2026-12-24 | `scoring.py`: `misspelled_words` |
 | F-10 | الكلمات اللي فيها حروف accented ("Française") كانت بتتقسم أجزاء وتطلع أخطاء | E4 · 2026-12-24 | `scoring.py`: `_NON_ENGLISH_WORD` |
 | F-11 | باقي link اتكسر على سطرين كان بيتحسب غلطة إملائية | E4 · 2026-12-24 | `scoring.py`: `misspelled_words` |
 | F-12 | Summary من غير عنوان في الـ header مكانش بيتفحص. سطر الـ header اللي فيه 8 كلمات أو أكتر، ومفيهوش أرقام ولا "\|" ولا "@"، بيتفحص (`ocr_eval.md` §5) | E5 · 2026-12-24 | `scoring.py`: `HEADER_PROSE_MIN_WORDS` |
 | F-13 | كلمة اتقسمت بـ "-" في آخر السطر بتتجمع قبل الفحص، والـ compound ("decision-making") مش غلطة | E5 · 2026-12-24 | `scoring.py`: `misspelled_words` |
-| F-14 | ⚠️ **ثابت جديد مؤقت، ومحتاج موافقة Merna (M13):** الـ CV اللي اتقرا بـ OCR وطلع منه أقل من 30 كلمة يعتبر low quality (`OCR_LOW_QUALITY_MIN_WORDS = 30`) | E5 · 2026-12-24 | `config.py` · `extraction.py`: `_ocr_quality` |
+| F-14 | ✅ **Merna وافقت (M13، D30):** الـ CV اللي اتقرا بـ OCR وطلع منه أقل من 30 كلمة يعتبر low quality (`OCR_LOW_QUALITY_MIN_WORDS = 30`) | E5 · 2026-12-24 | `config.py` · `extraction.py`: `_ocr_quality` |
 
 ## ⏸️ متأجل
 

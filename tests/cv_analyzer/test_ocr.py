@@ -16,8 +16,11 @@ needs_tesseract = pytest.mark.skipif(shutil.which("tesseract") is None, reason="
 
 
 def test_constants_are_the_agreed_ones():
-    assert C.OCR_MIN_CONFIDENCE == 85                       # D20, provisional until the week-4 evaluation
-    assert C.OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE == 0.30    # D21, provisional until the week-4 evaluation
+    # Final for this release (Merna, M12/M13, 2026-12-24), re-checked on a larger sample next term
+    assert C.OCR_MIN_CONFIDENCE == 80                       # D20 (was 85 before E5)
+    assert C.OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE == 0.30    # D21
+    assert C.OCR_BLANK_PAGE_MAX_WORDS == 5                  # F-06 / M10
+    assert C.OCR_LOW_QUALITY_MIN_WORDS == 30                # F-14 / M13
     assert {".png", ".jpg", ".jpeg"} <= set(C.SUPPORTED_EXTENSIONS)
     assert C.DEFAULT_CONFIG.max_file_bytes == 5 * 1024 * 1024   # same limit for images (D22)
 
@@ -25,10 +28,10 @@ def test_constants_are_the_agreed_ones():
 # ------------------------------------------------------------------ quality summary (no Tesseract needed)
 
 def test_quality_summary_and_uncertain_words():
-    words = [("Python,", 96), ("writting", 91), ("jin", 50), ("acommitted", 75), ("Docker", 84), ("docker", 90),
+    words = [("Python,", 96), ("writting", 91), ("jin", 50), ("acommitted", 75), ("Docker", 78), ("docker", 90),
              ("2027", 40)]                                   # numbers are not words
     quality, uncertain = _ocr_quality(words)
-    assert quality == {"words": 6, "mean_confidence": 81.0, "uncertain_share": 0.5, "low_quality": True}
+    assert quality == {"words": 6, "mean_confidence": 80.0, "uncertain_share": 0.5, "low_quality": True}
     assert uncertain == ["acommitted", "jin"]                # "docker" was also read clearly once
 
 

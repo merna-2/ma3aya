@@ -281,6 +281,7 @@ def misspelled_words(sections: list[Section], skip: Iterable[str] = ()) -> list[
                 if (i == 0 and starts_bullet and len(token) >= 4 and token[0].isupper() and token[1:].islower()
                         and token.lower() not in skip and not known(token.lower())
                         and names_elsewhere[token] == 0
+                        and not (i + 1 < len(tokens) and tokens[i + 1][:1].isupper())   # "Benha University" (M11)
                         and speller.correction(token.lower()) not in (None, token.lower())):
                     typos.append(token.lower())       # "- Compleated training…": the first word of a bullet
                     continue                          # is a verb more than a name (eval week 4, E4)
