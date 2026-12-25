@@ -69,7 +69,7 @@ def test_result_is_deterministic(cv_docx):
 
 # ------------------------------------------------------------------ file validation
 
-@pytest.mark.parametrize("name", ["cv.doc", "cv.txt", "cv.png", "cv", "cv.pdf.exe"])
+@pytest.mark.parametrize("name", ["cv.doc", "cv.txt", "cv.heic", "cv", "cv.pdf.exe"])
 def test_unsupported_extensions(text_pdf, name):
     assert error_code(text_pdf, name) == E.UNSUPPORTED_FILE_TYPE
 
@@ -122,30 +122,30 @@ def test_blank_pdf_has_no_text(blank_pdf):
     assert error_code(blank_pdf, "cv.pdf", no_ocr) == E.NO_TEXT_FOUND
 
 
-def test_ocr_is_off_by_default():
-    assert DEFAULT_CONFIG.enable_ocr is False      # P1 (Merna): PDF/DOCX text only in this build
+def test_ocr_is_on_by_default():
+    assert DEFAULT_CONFIG.enable_ocr is True       # SUP-5 (supervisor 2026-12-21, D22)
 
 
-def test_scanned_pdf_asks_for_a_text_pdf(scanned_pdf):
+def test_scanned_pdf_asks_for_a_text_pdf_when_ocr_is_off(scanned_pdf):
     with pytest.raises(CVProcessingError) as info:
-        extract_text(scanned_pdf, "cv.pdf")
+        extract_text(scanned_pdf, "cv.pdf", replace(DEFAULT_CONFIG, enable_ocr=False))
     assert info.value.code == E.NO_TEXT_FOUND
     assert info.value.details["reason"] == "scanned_pdf"
     assert "text-based PDF" in info.value.message
 
 
-@pytest.mark.parametrize("name", ["cv.png", "CV.JPG", "cv.jpeg", "cv.heic"])
-def test_image_cv_asks_to_export_pdf(text_pdf, name):
+@pytest.mark.parametrize("name", ["cv.heic", "CV.WEBP", "cv.gif", "cv.tiff"])
+def test_other_image_formats_are_rejected(text_pdf, name):
     with pytest.raises(CVProcessingError) as info:
         extract_text(text_pdf, name)
     assert info.value.code == E.UNSUPPORTED_FILE_TYPE
     assert info.value.details["reason"] == "image_file"
-    assert "export your CV as a PDF" in info.value.message
+    assert ".png" in info.value.details["allowed"] and ".jpg" in info.value.details["allowed"]
 
 
 @needs_tesseract
-def test_scanned_pdf_is_read_with_ocr_when_enabled(scanned_pdf):
-    result = extract_text(scanned_pdf, "cv.pdf", replace(DEFAULT_CONFIG, enable_ocr=True))
+def test_scanned_pdf_is_read_with_ocr(scanned_pdf):
+    result = extract_text(scanned_pdf, "cv.pdf")
     assert result.method == "ocr"
     assert result.ocr_pages == [1]
     assert WARN_OCR_USED in result.warnings

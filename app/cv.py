@@ -3,8 +3,9 @@
 POST /cv checks the file (type, empty, size: errors.UPLOAD_TIME_ERRORS) and answers 202 with
 a job_id; a background task runs the analysis and stores each step, so GET /cv/jobs/{job_id}
 can show the four steps of design B-06. Errors found inside the job (corrupted, password,
-scanned, not English) end the job as FAILED. Nothing about the file is stored but the
-result, without the CV text. Success bodies use {success, data}, as readiness does.
+no readable text, not English) end the job as FAILED. PNG/JPG CVs and scanned PDFs are read
+with OCR (SUP-5, D22). Nothing about the file is stored but the result, without the CV text
+(the OCR's uncertain words are CV text too, so they are dropped). Success bodies use {success, data}, as readiness does.
 
 Background jobs (S10 / D17, Mayada 2026-12-18): FastAPI BackgroundTasks in the API process,
 for this stage only, until the team agrees on the final job system. A job that was running
@@ -59,7 +60,7 @@ def job_out(row: CvAnalysis) -> JobResponse:
 
 @router.post("", status_code=202, response_model=JobResponse, responses=errors(413, 415))
 def upload_cv(file: UploadFile, request: Request, background: BackgroundTasks, db: DB, student: CurrentStudent):
-    """Upload a CV (multipart field `file`, PDF or DOCX). Answers 202 with the job to poll."""
+    """Upload a CV (multipart field `file`: PDF, DOCX, PNG or JPG, at most 5 MB). Answers 202 with the job to poll."""
     # Read one byte past the limit: enough to reject a large file without loading all of it.
     data = file.file.read(DEFAULT_CONFIG.max_file_bytes + 1)
     filename = file.filename or ""
@@ -73,7 +74,7 @@ def upload_cv(file: UploadFile, request: Request, background: BackgroundTasks, d
 
     row = CvAnalysis(
         job_id=str(uuid4()), student_id=student.id, filename=filename[-255:],
-        file_type=filename.rsplit(".", 1)[-1].lower(), size_bytes=len(data),
+        file_type=file_type_of(filename), size_bytes=len(data),
         status=PROCESSING, step="file_received",
     )
     db.add(row)
@@ -116,6 +117,11 @@ def latest_done(db: Session, student_id: int) -> CvAnalysis | None:
     )
 
 
+def file_type_of(filename: str) -> str:
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    return "jpg" if ext == "jpeg" else ext
+
+
 def as_utc(value: datetime | None) -> datetime | None:
     """SQLite gives naive datetimes back; they were stored in UTC."""
     if value is None or value.tzinfo is not None:
@@ -127,7 +133,7 @@ def stored_result(analysis: dict[str, Any]) -> dict[str, Any]:
     """The analysis as the API returns it, without the CV text and without fields
     that have their own columns (status, evaluation)."""
     extraction = dict(analysis.get("extraction") or {})
-    for key in ("text", "links", "char_count"):
+    for key in ("text", "links", "char_count", "ocr_uncertain_words"):
         extraction.pop(key, None)
     return {
         "analyzer_version": analysis["analyzer_version"],

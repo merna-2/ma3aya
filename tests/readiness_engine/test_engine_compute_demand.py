@@ -105,6 +105,20 @@ def test_company_cap_keeps_three_most_recent_per_track() -> None:
     assert len(cd.filter_postings(rows, max_per_company=0)) == 6
 
 
+def test_posting_without_skills_is_dropped_before_the_company_cap() -> None:   # D-C18
+    rows = [_row(f"p{i}", "mid", "Integrant", f"2026-0{i}-01") for i in range(1, 5)]
+    rows[3]["required_skills"] = " ; "            # the newest posting has no skills
+    kept = cd.filter_postings(rows)
+    assert [r["posting_id"] for r in kept] == ["p1", "p2", "p3"]   # it does not take a company slot
+
+
+def test_postings_without_skills_do_not_count_toward_the_threshold(tmp_path: Path) -> None:   # D-C18
+    out = tmp_path / "demand.csv"
+    rows = [("backend", "python")] * 29 + [("backend", "")] * 5
+    assert cd.main([str(_postings(tmp_path, rows)), str(TAXONOMY), "--out", str(out)]) == 0
+    assert all(r["demand_score"] == "" for r in _read(out) if r["career_code"] == "backend")  # 29 < 30
+
+
 def test_threshold_counts_after_the_filters(tmp_path: Path) -> None:
     out = tmp_path / "demand.csv"
     senior = _postings(tmp_path, [("backend", "python")] * 40, level="senior")

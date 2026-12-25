@@ -1,8 +1,8 @@
 # Ma3aya — CV Analyzer (NLP & CV)
 
-**Owner:** Nayera · **Stages done:** 1 (Text Extraction) + 2 (Sections & Skills) + 3 (CV Score — draft) من 5 · **Versions:** `extract-0.2` · `cv-0.2` · `cv-score-0.2-draft` · Taxonomy v2
+**Owner:** Nayera · **Stages done:** 1 (Text Extraction) + 2 (Sections & Skills) + 3 (CV Score — draft) من 5 · **Versions:** `extract-0.5` · `cv-0.5` · `cv-score-0.5-draft` · Taxonomy v2
 
-الـ module ده بياخد ملف CV (PDF أو DOCX)، ويطلّع منه النص، ويقسّمه لأقسام، ويستخرج المهارات كـ **Canonical Skill IDs** من الـ Taxonomy بتاعة Aya، ويطلّع كمان قايمة بالمصطلحات اللي مالقاش ليها مقابل (`unmatched_terms`). الـ extraction (Stage 1) مكتوب كجزء من الـ **Central Document Processing Service** (master spec §9)، فمابيعرفش حاجة عن المهارات، وينفع يتستخدم بعد كده في رفع الـ curriculum.
+الـ module ده بياخد ملف CV (PDF أو DOCX أو صورة PNG/JPG)، ويطلّع منه النص، ويقسّمه لأقسام، ويستخرج المهارات كـ **Canonical Skill IDs** من الـ Taxonomy بتاعة Aya، ويطلّع كمان قايمة بالمصطلحات اللي مالقاش ليها مقابل (`unmatched_terms`). الـ extraction (Stage 1) مكتوب كجزء من الـ **Central Document Processing Service** (master spec §9)، فمابيعرفش حاجة عن المهارات، وينفع يتستخدم بعد كده في رفع الـ curriculum.
 
 ## التشغيل
 
@@ -14,7 +14,7 @@ python -m pytest -q                    # المفروض: 141 passed, 1 skipped (
 python scripts/evaluate_skills.py      # precision/recall على الـ 8 CVs
 ```
 
-**OCR: مقفول في الـ build ده** (قرار Merna، D3 في `docs/decisions.md`). الـ PDF المتصوّر scan بيرجع `NO_TEXT_FOUND` مع `reason: scanned_pdf`، والرسالة بتطلب PDF نصي، والصور بترجع رسالة تطلب export لـ PDF. كود الـ OCR (Tesseract) موجود ومتختبر، ولو المشرف طلبه (SUP-5) بيتفعّل بـ `enable_ocr=True` في `config.py`.
+**OCR (SUP-5، D20–D22):** الـ PDF المتصوّر scan وصور PNG/JPG بيتقروا بـ **Tesseract (English)**، والـ Docker image فيه `tesseract-ocr`. ولو بتشغّلي من غير Docker، لازم تسطّبي Tesseract (على Windows من صفحة UB Mannheim، وتضيفيه للـ PATH)، ومن غيره الـ tests بتاعة الـ OCR بيتعملها skip. الكلمات اللي الـ OCR مش متأكد منها (confidence أقل من 85) مابتتحسبش غلط إملاء، والملف اللي أكتر من 30% من كلماته كده بيتعلّم low quality. التفاصيل والأرقام في `ocr_eval.md`.
 
 ## تجربيه على CV حقيقي
 
@@ -78,8 +78,10 @@ analyze_file(data, name, on_step=print)   # file_received → text_extracted →
 | أكبر من 5 MB (مؤقت) | `FILE_TOO_LARGE` |
 | محتوى مش PDF أو DOCX فعلًا، أو ملف مقطوع | `FILE_CORRUPTED` |
 | PDF أو DOCX عليه password | `FILE_PASSWORD_PROTECTED` |
-| PDF متصوّر scan | `NO_TEXT_FOUND` (`reason: scanned_pdf`)، والرسالة بتطلب PDF نصي. ولو الـ OCR اتفعّل، بيتقرا بـ Tesseract صفحة صفحة |
-| صورة (PNG/JPG/...) | `UNSUPPORTED_FILE_TYPE` (`reason: image_file`)، والرسالة بتطلب export لـ PDF |
+| PDF متصوّر scan | بيتقرا بـ Tesseract صفحة صفحة (`method: "ocr"` أو `"mixed"`)، ومعاه `ocr_quality`. ولو الـ OCR مقفول (`enable_ocr=False`): `NO_TEXT_FOUND` (`reason: scanned_pdf`) |
+| صورة PNG أو JPG | بتتقرا بالـ OCR (D22)، بعد ما تتعدل حسب EXIF. وصورة بايظة أو امتدادها مش مطابق: `FILE_CORRUPTED` |
+| صور تانية (HEIC وWEBP وGIF…) | `UNSUPPORTED_FILE_TYPE` (`reason: image_file`) |
+| OCR مقروء وحش (> 30% كلمات مش متأكد منها) | `DONE` + `partial`، و`cv_score_error.reason = "ocr_low_quality"` (D21) |
 | PDF معمول عمودين (sidebar) | بيتقرا عمود عمود، مش سطر بسطر |
 | مفيش نص كفاية حتى بعد الـ OCR | `NO_TEXT_FOUND` |
 | أكتر من 30% من الحروف عربي (مؤقت) | `CV_NOT_ENGLISH` (master spec §4.1) |

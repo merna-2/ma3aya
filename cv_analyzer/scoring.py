@@ -13,14 +13,16 @@ Whether such an analysis counts as FAILED (D2) or DONE/partial (RC3-a) is decide
 from __future__ import annotations
 
 import re
+from collections import Counter
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from cv_analyzer.sections import HEADER, Section, split_sections
+from cv_analyzer.sections import HEADER, Section, fuzzy_heading, split_sections
 from cv_analyzer.taxonomy import Taxonomy
 
-SCORING_VERSION = "cv-score-0.2-draft"
+SCORING_VERSION = "cv-score-0.5-draft"
 
 WEIGHTS = {  # master spec §4.1 — fixed
     "github_link": 20,
@@ -35,14 +37,25 @@ QUANTIFIED_POINTS = {0: 0, 1: 10, 2: 20}            # 3 or more quantified lines
 QUANTIFIED_SECTIONS = ("experience", "projects", "achievements", "activities", "training", "publications")
 SPELLING_POINTS = {0: 20, 1: 15, 2: 10, 3: 5}       # 4 or more distinct misspelled words -> 0
 SECTION_ITEMS = ("contact", "summary", "education", "skills", "experience_or_projects")   # 6 points each
-# P2 — DECIDED (Merna, 2026-12-15): if OCR is ever turned on, Spelling on OCR text is not computable,
-# so there is no score and the analysis fails (option b). OCR itself is off in this build (P1).
-#   "unavailable" -> no score (OCR invents typos)   |   "apply" -> score it like any other text
-OCR_SPELLING_POLICY = "unavailable"
+# Spelling on OCR text (SUP-5, Merna 2026-12-22; replaces P2/D4):
+#   D20 — only words the OCR read with confidence >= config.OCR_MIN_CONFIDENCE can count as typos,
+#         so OCR misreads are not held against the student. No rescaling of the other criteria.
+#   D21 — a low-quality OCR file (config.OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE): Spelling is
+#         not_evaluated, reason "ocr_low_quality" -> no overall score, analysis DONE + partial (D18).
+REASON_OCR_LOW_QUALITY = "ocr_low_quality"
 
 _DATA = Path(__file__).parent / "data"
-_GITHUB = re.compile(r"(?:https?://)?(?:www\.)?github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))(?:/[\w.-]+)?", re.I)
-_GITHUB_RESERVED = {"features", "about", "pricing", "login", "join", "topics", "explore", "settings", "orgs"}
+# R1 (Merna, 2026-12-23): a public code profile on GitHub, GitLab or Bitbucket counts.
+# The criterion keeps its contract name `github_link`.
+_CODE_PROFILE = re.compile(
+    r"(?:https?://)?(?:www\.)?(github\.com|gitlab\.com|bitbucket\.org)/([A-Za-z0-9](?:[A-Za-z0-9_.-]{0,38}))(?:/[\w.-]+)?",
+    re.I)
+_CODE_HOST_RESERVED = {
+    "github.com": {"features", "about", "pricing", "login", "join", "topics", "explore", "settings", "orgs",
+                   "marketplace", "enterprise", "sponsors"},
+    "gitlab.com": {"explore", "users", "help", "dashboard", "-", "projects", "groups", "search", "admin"},
+    "bitbucket.org": {"product", "account", "dashboard", "site", "repo", "workspace"},
+}
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PHONE = re.compile(r"(?:\+?\d[\d\s().-]{7,}\d)")
 _URLISH = re.compile(r"\S+@\S+|(?:https?://|www\.)\S+|\b[\w.-]+\.(?:com|io|dev|net|org|co|ai)(?![A-Za-z])(?:/\S*)?"
@@ -60,6 +73,11 @@ _RANK_BEFORE = re.compile(r"\b(?:ranked|placed|finished|won|came|winning)\s*$", 
 _WORD = re.compile(r"[A-Za-z]+(?:'[a-z]+)?")
 _PREFIXES = {"multi", "non", "pre", "self", "cross", "inter", "semi", "anti", "sub", "post", "mid"}
 _TOKEN = re.compile(r"[A-Za-z]+(?:[-'][A-Za-z]+)*")
+# A word with an accented letter ("Française", "d'Égypte") is not English: drop it whole, so its
+# ASCII pieces ("aise", "gypte") are not read as typos (eval week 4, E4).
+_NON_ENGLISH_WORD = re.compile(r"[\w'’]*[\u00C0-\u024F][\w'’]*")
+HEADER_PROSE_MIN_WORDS = 8          # a header line this long is prose (a summary), not a name or contacts
+_BULLET_START = re.compile(r"^\s*(?:[-•*▪➢►●◦‣–]\s*)+")
 
 
 class CVScoreError(Exception):
@@ -71,9 +89,18 @@ class CVScoreError(Exception):
         super().__init__(f"{self.code}: {criterion} — {reason}")
 
     def to_dict(self) -> dict:
-        return {"code": self.code,
-                "message": "We couldn't calculate your CV Score for this file.",
+        # `reason` is also at the top level so the UI can pick the right next step, e.g.
+        # ocr_low_quality -> "upload a clearer copy" (Merna, 2026-12-22). `message` is a fallback (D11).
+        message = _ERROR_MESSAGES.get(self.reason, "We couldn't calculate your CV Score for this file.")
+        return {"code": self.code, "reason": self.reason, "message": message,
                 "details": {"criterion": self.criterion, "reason": self.reason}}
+
+
+_ERROR_MESSAGES = {
+    # Approved by Merna (N9, 2026-12-22). Arabic: docs/cv_analyzer/output_schema.md.
+    REASON_OCR_LOW_QUALITY: "We couldn't read this file clearly enough to score it. "
+                            "Please upload a clearer copy of your CV — a text-based PDF works best.",
+}
 
 
 @dataclass
@@ -114,13 +141,15 @@ class CVScore:
 
 
 def score_cv(text: str, links: list[str] | None = None, extraction_method: str = "text",
-             sections: list[Section] | None = None) -> CVScore:
+             sections: list[Section] | None = None, ocr_uncertain_words: Iterable[str] = (),
+             ocr_low_quality: bool = False) -> CVScore:
+    """`ocr_uncertain_words` / `ocr_low_quality` come from the extraction when OCR was used."""
     sections = sections if sections is not None else split_sections(text)
     by_name = {s.name: s for s in sections}
     criteria = [
         ("github_link", lambda: _github(text, links or [])),
         ("quantified_achievements", lambda: _quantified(by_name)),
-        ("spelling", lambda: _spelling(sections, extraction_method)),
+        ("spelling", lambda: _spelling(sections, extraction_method, ocr_uncertain_words, ocr_low_quality)),
         ("section_completeness", lambda: _completeness(text, by_name)),
     ]
     breakdown = []
@@ -134,12 +163,12 @@ def score_cv(text: str, links: list[str] | None = None, extraction_method: str =
     return CVScore(value=value, breakdown=breakdown, feedback=_feedback(breakdown))
 
 
-# ------------------------------------------------------------------ 1. GitHub link (20)
+# ------------------------------------------------------------------ 1. GitHub / GitLab / Bitbucket link (20)
 
 def _github(text: str, links: list[str]) -> CriterionResult:
     for candidate in [*links, text]:
-        for m in _GITHUB.finditer(candidate):
-            if m.group(1).lower() not in _GITHUB_RESERVED:
+        for m in _CODE_PROFILE.finditer(candidate):
+            if m.group(2).lower() not in _CODE_HOST_RESERVED[m.group(1).lower()]:
                 url = m.group(0)
                 return CriterionResult("github_link", WEIGHTS["github_link"], WEIGHTS["github_link"], {"url": url})
     return CriterionResult("github_link", 0, WEIGHTS["github_link"], {"url": None})
@@ -186,13 +215,14 @@ def _speller():
     return speller
 
 
-def misspelled_words(sections: list[Section]) -> list[str]:
+def misspelled_words(sections: list[Section], skip: Iterable[str] = ()) -> list[str]:
     """Distinct misspelled words. Only all-lowercase words of 3+ letters are checked: capitalised
     words are mostly names (people, companies, universities, tools) that no dictionary knows.
     "co-ordinated" / "multi-skilled" count as correct when the joined word or every part is known.
     Two neighbouring fragments that form a known word ("nati onal") are an extraction artefact,
     not the student's mistake, and are skipped. A lowercase word that the same CV also writes
-    capitalised ("benha" next to "Benha University") is a name, not a typo."""
+    capitalised ("benha" next to "Benha University") is a name, not a typo. Words in `skip` (the
+    OCR's uncertain words, D20) are never counted."""
     speller = _speller()
     if speller is None:
         raise CVScoreError("spelling", "spell_checker_not_installed")
@@ -200,20 +230,67 @@ def misspelled_words(sections: list[Section]) -> list[str]:
     def known(word: str) -> bool:
         return not speller.unknown([word])
 
+    skip = {w.lower() for w in skip}
     names = {t.lower() for s in sections for line in s.lines
              for t in _TOKEN.findall(_URLISH.sub(" ", line)) if not t.islower()}
 
+    # How often each capitalised word appears anywhere but as the first word of a bullet: a word
+    # that the CV also writes elsewhere ("Figma" in Skills) is a name, not a misspelled verb.
+    names_elsewhere: Counter[str] = Counter()
+    for section in sections:
+        for line in section.lines:
+            tokens = _TOKEN.findall(_NON_ENGLISH_WORD.sub(" ", _URLISH.sub(" ", line)))
+            first = 1 if _BULLET_START.match(line) else 0
+            names_elsewhere.update(t for t in tokens[first:] if not t.islower())
+
     typos: list[str] = []
     for section in sections:
-        if section.name in (HEADER, "contact"):
+        if section.heading:                           # "EDUCTION" was read as Education: its typo counts
+            fuzzy = fuzzy_heading(section.heading)
+            if fuzzy:
+                typos.extend(fuzzy[1])
+        if section.name == "contact":
             continue
-        for line in section.lines:
-            tokens = _TOKEN.findall(_URLISH.sub(" ", line))
+        lines = section.lines
+        if section.name == HEADER:                    # a summary with no heading sits in the header:
+            lines = [l for l in lines if len(_URLISH.sub(" ", l).split()) >= HEADER_PROSE_MIN_WORDS
+                     and not re.search(r"[\d|@]", l)]           # contact lines have numbers, "|" or "@"
+        previous = ""
+        carry = ""                                    # "manage-" at the end of a line + "ment" on the next
+        for line in lines:
+            clean = _NON_ENGLISH_WORD.sub(" ", _URLISH.sub(" ", line))
+            if _URLISH.search(previous) and previous.rstrip().endswith("/"):
+                clean = re.sub(r"^\s*\S+", " ", clean)     # rest of a link broken over two lines (E4)
+            if carry:
+                m = re.match(r"\s*([a-z]+)", clean)
+                if m:
+                    joined = carry + m.group(1)
+                    compound = known(carry) and known(m.group(1))    # "decision-" + "making"
+                    if not (known(joined) or compound) and joined not in skip and joined not in names:
+                        typos.append(joined)
+                    clean = clean[m.end():]
+                carry = ""
+            m = re.search(r"([A-Za-z]+)-\s*$", clean)
+            if m:
+                carry = m.group(1).lower()
+                clean = clean[:m.start()]
+            previous = line
+            tokens = _TOKEN.findall(clean)
+            starts_bullet = bool(_BULLET_START.match(line))
             for i, token in enumerate(tokens):
+                if (i == 0 and starts_bullet and len(token) >= 4 and token[0].isupper() and token[1:].islower()
+                        and token.lower() not in skip and not known(token.lower())
+                        and names_elsewhere[token] == 0
+                        and not (i + 1 < len(tokens) and tokens[i + 1][:1].isupper())   # "Benha University" (M11)
+                        and speller.correction(token.lower()) not in (None, token.lower())):
+                    typos.append(token.lower())       # "- Compleated training…": the first word of a bullet
+                    continue                          # is a verb more than a name (eval week 4, E4)
                 if not token.islower():
                     continue
+                parts = [p for p in token.split("-") if p]
+                if token in skip or any(p in skip for p in parts):
+                    continue
                 if "-" in token:
-                    parts = [p for p in token.split("-") if p]
                     if known(token.replace("-", "")) or all(
                             known(p) or len(p) < 3 or p in _PREFIXES for p in parts):
                         continue
@@ -229,10 +306,12 @@ def misspelled_words(sections: list[Section]) -> list[str]:
     return list(dict.fromkeys(typos))
 
 
-def _spelling(sections: list[Section], extraction_method: str) -> CriterionResult:
-    if extraction_method in ("ocr", "mixed") and OCR_SPELLING_POLICY == "unavailable":
-        raise CVScoreError("spelling", "text_from_ocr")
-    typos = misspelled_words(sections)
+def _spelling(sections: list[Section], extraction_method: str, uncertain: Iterable[str] = (),
+              low_quality: bool = False) -> CriterionResult:
+    ocr = extraction_method in ("ocr", "mixed")
+    if ocr and low_quality:
+        raise CVScoreError("spelling", REASON_OCR_LOW_QUALITY)
+    typos = misspelled_words(sections, skip=uncertain if ocr else ())
     points = SPELLING_POINTS.get(len(typos), 0)
     return CriterionResult("spelling", points, WEIGHTS["spelling"], {"misspelled": typos[:10]})
 
@@ -260,10 +339,10 @@ def _completeness(text: str, by_name: dict[str, Section]) -> CriterionResult:
 # ------------------------------------------------------------------ feedback (fixed text)
 
 _FEEDBACK = {
-    "github_link": "Add a link to your GitHub profile so reviewers can see your code.",
+    "github_link": "Add a link to your GitHub, GitLab or Bitbucket profile so reviewers can see your code.",   # N10, Merna 2026-12-24
     "quantified_achievements": "Add numbers to your achievements — how many users, how much faster, "
                                "what percentage, how many features.",
-    "spelling": "Fix the spelling mistakes we found: {words}.",
+    "spelling": "Check these words — they may be misspelled: {words}",   # N3, Merna 2026-12-23
     "section_completeness": "Add the missing CV sections: {missing}.",
 }
 _SECTION_LABELS = {"contact": "contact details", "summary": "Summary", "education": "Education",

@@ -17,3 +17,6 @@ rf_outputs.zip
 # Local backup files
 *.bak
 *.bak[0-9]
+# AI Mentor embedding model (download_model.py)
+models/
+*.db

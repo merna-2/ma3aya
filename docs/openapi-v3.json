@@ -4109,7 +4109,7 @@
           "CV"
         ],
         "summary": "Upload Cv",
-        "description": "Upload a CV (multipart field `file`, PDF or DOCX). Answers 202 with the job to poll.",
+        "description": "Upload a CV (multipart field `file`: PDF, DOCX, PNG or JPG, at most 5 MB). Answers 202 with the job to poll.",
         "operationId": "upload_cv_api_v1_cv_post",
         "requestBody": {
           "content": {

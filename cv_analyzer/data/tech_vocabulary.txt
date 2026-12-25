@@ -80,3 +80,13 @@ timestamps
 impactful
 cyber
 cybersecurity
+screenshot
+screenshots
+hyperparameters
+gameplay
+immersive
+datacamp
+figma
+canva
+dev
+platformer

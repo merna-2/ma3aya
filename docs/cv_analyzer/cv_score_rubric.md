@@ -1,6 +1,6 @@
 # CV Score — Rubric (DRAFT للمراجعة)
 
-**Owner:** Nayera · **Version:** `cv-score-0.2-draft` · **Code:** `cv_analyzer/scoring.py`
+**Owner:** Nayera · **Version:** `cv-score-0.3-draft` · **Code:** `cv_analyzer/scoring.py`
 **Status:** ⏳ مستني موافقة الفريق. الكود متنفّذ وعليه tests، بس كل القيم المكتوب جنبها 🟡 **مقترحة** وتتغير بسهولة.
 
 ## الثابت من الـ master spec (§4.1)
@@ -19,19 +19,19 @@
 
 ---
 
-## 1. GitHub Link — 20 🟡
+## 1. GitHub Link (public code profile) — 20 ✅ (D27)
 
 | الحالة | النقط |
 |---|---|
-| فيه لينك لـ GitHub profile أو repo (`github.com/<user>`)، سواء مكتوب في النص أو hyperlink مستخبي ورا كلمة | 20 |
+| فيه لينك لـ profile أو repo على GitHub أو GitLab أو Bitbucket (`github.com/<user>`، `gitlab.com/<user>`، `bitbucket.org/<user>`)، سواء مكتوب في النص أو hyperlink مستخبي ورا كلمة | 20 |
 | مفيش لينك | 0 |
 
 - **معيار وجود بس (presence)** زي ما الـ spec بيسميه، فمفيش نص درجة.
-- صفحات GitHub العامة زي `github.com/features` مش بتتحسب، وكلمة "GitHub" من غير لينك مش بتتحسب.
+- صفحات المواقع العامة زي `github.com/features` و`gitlab.com/explore` و`bitbucket.org/product` مش بتتحسب، وكلمة "GitHub" من غير لينك مش بتتحسب.
 - ⚠️ **مابنتأكدش إن اللينك شغال**، لأن ده محتاج إنترنت وقت التحليل. ولو اتضاف بعدين، ده قرار جديد.
-- ❓ **سؤال R1:** GitLab وBitbucket يتحسبوا؟ الـ spec بيقول GitHub، فدلوقتي **لأ**.
+- ✅ **R1 (Merna، 2026-12-23):** GitLab وBitbucket بيتحسبوا، واسم المعيار في الـ contract فضل `github_link`.
 
-## 2. Quantified Achievements — 30 🟡
+## 2. Quantified Achievements — 30 ✅ (R2)
 
 بنعدّ **السطور** اللي فيها رقم بيقيس نتيجة، في أقسام: Experience وProjects وAchievements وActivities وTraining وPublications.
 
@@ -54,7 +54,7 @@
 
 ❓ **سؤال R2:** الحد ده (3 سطور للدرجة الكاملة) مناسب؟
 
-## 3. Spelling — 20 🟡
+## 3. Spelling — 20 ✅ (R3، `pyspellchecker==0.9.1`)
 
 | عدد الكلمات الغلط (المختلفة) | النقط |
 |---|---|
@@ -78,13 +78,14 @@
 - اسم مكتوب small، زي "benha" أو "capcut"، بيتحسب غلطة **لو مش مكتوب capital في أي مكان تاني في نفس الـ CV**. من v0.6: لو "Benha University" موجودة في Education، "benha" مابتتحسبش غلطة.
 - الكلمة الغلط اللي بتطلع كلمة صحيحة تانية مش بتتمسك. مثلًا "collage" بدل "college".
 
-### ✅ P2 (Merna قررت): الـ CVs اللي اتقرت بالـ OCR
+### ✅ الـ CVs اللي اتقرت بالـ OCR (SUP-5، D20 وD21، Merna 2026-12-22)
 
-الـ OCR **مقفول** في الـ build ده (D3)، فالسؤال ده مش هيحصل دلوقتي. لو اتفعّل بعدين: الـ OCR بيعمل أخطاء مش موجودة في الأصل. في التجربة اتطلّعت كلمات زي `acommitted` (أصلها "a committed") و`jin` (أيقونة اتقرت كحروف). الخيارات:
-- **(ب) — ✅ اتقرر (D4):** المعيار مايتحسبش، وبالتالي **مفيش score** والـ error بيقول السبب (`reason: text_from_ocr`).
-- **(أ):** نطبّقه عادي. ده متنفّذ وبيتفعّل بسطر واحد (`OCR_SPELLING_POLICY = "apply"`).
+بيحل محل P2/D4. التفاصيل والأرقام في `ocr_eval.md`.
+- **D20:** الـ Spelling بيتحسب عادي، بس الكلمة اللي الـ OCR قراها بـ confidence أقل من **85** (`config.OCR_MIN_CONFIDENCE`) مابتتحسبش غلطة. في التجربة اتشالت أخطاء الـ OCR (`jin` بثقة 50، و`acommitted` بثقة 75)، وفضلت أخطاء الطالبة الحقيقية (`technal` و`writting` و`thef`، بثقة من 90 لـ 92). **مفيش rescale** للمعايير التانية، لأن الـ rescale اتجرب وكان بيظلم الـ CV النضيف.
+- **D21:** لو أكتر من **30%** من كلمات الـ OCR ثقتها أقل من 85 (`config.OCR_LOW_QUALITY_MAX_UNCERTAIN_SHARE`)، الـ Spelling بيبقى `not_evaluated` بسبب `ocr_low_quality`، ومفيش overall score، والـ analysis `DONE` + `partial`.
+- الرقمين **مؤقتين لحد تقييم الأسبوع 4**.
 
-## 4. Section Completeness — 30 🟡
+## 4. Section Completeness — 30 ✅ (R4: الـ Summary إجباري)
 
 5 عناصر، **كل عنصر بـ 6 نقط:**
 
@@ -106,9 +107,9 @@
 
 | المعيار | الرسالة |
 |---|---|
-| github_link | Add a link to your GitHub profile so reviewers can see your code. |
+| github_link | Add a link to your GitHub, GitLab or Bitbucket profile so reviewers can see your code. (N10) |
 | quantified_achievements | Add numbers to your achievements — how many users, how much faster, what percentage, how many features. |
-| spelling | Fix the spelling mistakes we found: *{الكلمات}*. |
+| spelling | Check these words — they may be misspelled: *{words}* (N3) |
 | section_completeness | Add the missing CV sections: *{الأقسام}*. |
 
 ❓ **سؤال R5 (Salma/Nada):** محتاجين نسخة عربي من الرسايل دي؟
@@ -121,7 +122,7 @@
 |---|---|
 | 8 CVs لطلاب CS (ATS، ببيانات وهمية) | 100 · 100 · 100 · 100 · **90** · 100 · 100 · 100. الـ 90 بسبب إن فيه سطرين بس فيهم أرقام |
 | 7 CVs حقيقية نصها اتقرا مباشرة (طب وأسنان وهندسة) | 80 · 64 · 80 · 50 · 44 · 44 · 34. مفيش ولا واحد فيهم GitHub، وأغلبهم من غير أرقام |
-| 3 CVs كانت محتاجة OCR | الـ OCR **مقفول** في الـ build ده (D3)، فبيرجعوا رسالة تطلب PDF نصي |
+| 3 CVs محتاجة OCR (scan وPNG وJPG) | 44 · 29 · 44، نفس اللي كانوا هياخدوه لو اترفعوا PDF نصي (D20، `ocr_eval.md`) |
 
 لما جربت الـ spelling على الـ CVs الحقيقية، الـ checker مسك أخطاء حقيقية زي `technal` و`writting` و`thef`. وفي نفس الوقت اتصلحت false positives كانت بتطلع زي `nati onal` و`co-ordinated` و`impactful`، وكلمات من لينكات مكسورة على سطرين.
 

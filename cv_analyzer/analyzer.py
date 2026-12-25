@@ -21,7 +21,7 @@ from cv_analyzer.scoring import score_cv
 from cv_analyzer.sections import HEADER, Section, split_sections
 from cv_analyzer.taxonomy import Taxonomy
 
-ANALYZER_VERSION = "cv-0.2"
+ANALYZER_VERSION = "cv-0.5"
 
 # Status names follow the approved sequence diagram (SEQ 2) and design B-06: PROCESSING -> DONE | FAILED.
 STATUS_DONE = "DONE"
@@ -56,6 +56,10 @@ SKIPPED_SECTIONS = frozenset({"languages", "contact"})
 
 _STACK_SEPARATORS = (" — ", " – ", " | ", " - ")
 _URL_OR_EMAIL = re.compile(r"\S+@\S+|(?:https?://|www\.)\S+|\b[\w.-]+\.(?:com|io|dev|net|org|co)/\S*", re.I)
+# A label right before a link ("GitHub: github.com/x") names the link, it is not a skill (eval week 4).
+_LINK_LABEL = re.compile(
+    r"\b(?:github|gitlab|bitbucket|linkedin|kaggle|portfolio|website)\s*[:\-–|]?\s*"
+    r"(?=(?:https?://|www\.)\S|[\w.-]+\.(?:com|io|dev|net|org|co)/)", re.I)
 _QUALIFIERS = {"basic", "basics", "beginner", "intermediate", "advanced", "expert", "proficient", "good",
                "very good", "fluent", "native", "professional", "familiar", "working knowledge"}
 _SPOKEN_LANGUAGES = {"arabic", "english", "french", "german", "spanish", "italian", "turkish", "chinese",
@@ -134,7 +138,7 @@ def analyze_text(text: str, normalizer: SkillNormalizer | None = None,
         if section.name in SKIPPED_SECTIONS:
             continue
         for line in section.lines:
-            line = _URL_OR_EMAIL.sub(" ", line)
+            line = _URL_OR_EMAIL.sub(" ", _LINK_LABEL.sub(" ", line))
             title, items = _list_items(line, section, normalizer)
             if items is None:
                 for m in normalizer.find(line):
@@ -171,7 +175,10 @@ def analyze_text(text: str, normalizer: SkillNormalizer | None = None,
 
     links = list(extraction.links) if extraction else []
     step("evaluating_criteria")
-    score = score_cv(text, links, extraction.method if extraction else "text", sections)
+    quality = (extraction.ocr_quality or {}) if extraction else {}
+    score = score_cv(text, links, extraction.method if extraction else "text", sections,
+                     ocr_uncertain_words=extraction.ocr_uncertain_words if extraction else (),
+                     ocr_low_quality=bool(quality.get("low_quality")))
     error = score.error()
     status = STATUS_FAILED if error and PARTIAL_POLICY == "failed" else STATUS_DONE
 

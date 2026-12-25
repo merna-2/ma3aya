@@ -1,389 +1,442 @@
-skill_code,alias
-python,python3
-python,py
-python,python 3
-python,python programming
-git,github
-git,gitlab
-git,git version control
-git,version control
-git,pull requests
-sql,postgresql
-sql,postgres
-sql,mysql
-sql,sqlite
-sql,t-sql
-sql,pl/sql
-sql,relational databases
-sql,rdbms
-rest_api,restful
-rest_api,restful api
-rest_api,restful apis
-rest_api,rest
-rest_api,rest api
-rest_api,api development
-rest_api,web apis
-linux_cli,linux
-linux_cli,bash
-linux_cli,shell scripting
-linux_cli,unix
-linux_cli,command line
-linux_cli,terminal
-linux_cli,ubuntu
-dsa,data structures
-dsa,algorithms
-dsa,data structures and algorithms
-dsa,competitive programming
-dsa,leetcode
-oop,object oriented programming
-oop,object-oriented
-oop,object oriented design
-oop,oop concepts
-oop,design patterns
-http_web,http
-http_web,https
-http_web,web fundamentals
-http_web,web basics
-unit_testing,pytest
-unit_testing,unittest
-unit_testing,junit
-unit_testing,tdd
-unit_testing,test driven development
-unit_testing,unit tests
-unit_testing,mocking
-web_security_basics,owasp
-web_security_basics,web security
-web_security_basics,application security
-web_security_basics,xss
-web_security_basics,csrf
-web_security_basics,sql injection
-web_security_basics,secure coding
-fastapi,fast api
-fastapi,flask
-fastapi,django
-fastapi,django rest framework
-fastapi,drf
-fastapi,python backend
-nodejs_express,node
-nodejs_express,node.js
-nodejs_express,nodejs
-nodejs_express,express
-nodejs_express,express.js
-nodejs_express,expressjs
-nodejs_express,nestjs
-db_design,database design
-db_design,schema design
-db_design,database modeling
-db_design,normalization
-db_design,erd
-db_design,data modeling
-orm,sqlalchemy
-orm,django orm
-orm,hibernate
-orm,prisma
-orm,sequelize
-orm,typeorm
-orm,alembic
-auth_jwt,jwt
-auth_jwt,json web token
-auth_jwt,authentication
-auth_jwt,authorization
-auth_jwt,oauth
-auth_jwt,oauth2
-auth_jwt,session management
-docker,docker compose
-docker,containers
-docker,containerization
-docker,dockerfile
-redis_caching,redis
-redis_caching,caching
-redis_caching,cache
-redis_caching,memcached
-ci_cd,cicd
-ci_cd,ci/cd
-ci_cd,github actions
-ci_cd,gitlab ci
-ci_cd,jenkins
-ci_cd,continuous integration
-ci_cd,continuous deployment
-ci_cd,devops pipelines
-system_design_basics,system design
-system_design_basics,software architecture
-system_design_basics,scalability
-system_design_basics,microservices
-system_design_basics,distributed systems basics
-mongodb_nosql,mongodb
-mongodb_nosql,mongo
-mongodb_nosql,nosql
-mongodb_nosql,document database
-mongodb_nosql,dynamodb
-mongodb_nosql,firebase firestore
-html_css,html
-html_css,css
-html_css,html5
-html_css,css3
-html_css,html/css
-html_css,sass
-html_css,scss
-html_css,flexbox
-html_css,css grid
-javascript,js
-javascript,es6
-javascript,ecmascript
-javascript,vanilla javascript
-javascript,vanilla js
-javascript,es2015
-javascript,ajax
-typescript,ts
-typescript,typed javascript
-react,reactjs
-react,react.js
-react,react js
-react,react hooks
-react,next.js
-react,nextjs
-react,redux toolkit query
-state_management,redux
-state_management,zustand
-state_management,context api
-state_management,react query
-state_management,tanstack query
-state_management,mobx
-state_management,state management
-responsive_design,responsive web design
-responsive_design,mobile first
-responsive_design,mobile-first
-responsive_design,media queries
-responsive_design,adaptive design
-css_frameworks,tailwind
-css_frameworks,tailwindcss
-css_frameworks,tailwind css
-css_frameworks,bootstrap
-css_frameworks,material ui
-css_frameworks,mui
-css_frameworks,chakra ui
-css_frameworks,shadcn
-frontend_testing,jest
-frontend_testing,vitest
-frontend_testing,react testing library
-frontend_testing,cypress
-frontend_testing,playwright
-frontend_testing,selenium
-frontend_testing,e2e testing
-frontend_testing,end to end testing
-web_performance,frontend performance
-web_performance,core web vitals
-web_performance,lighthouse
-web_performance,lazy loading
-web_performance,code splitting
-statistics,stats
-statistics,probability
-statistics,statistical analysis
-statistics,hypothesis testing
-statistics,probability and statistics
-pandas_numpy,pandas
-pandas_numpy,numpy
-pandas_numpy,dataframes
-pandas_numpy,data manipulation
-pandas_numpy,data wrangling
-pandas_numpy,scipy
-data_cleaning,data preprocessing
-data_cleaning,data preparation
-data_cleaning,preprocessing
-data_cleaning,data cleansing
-data_cleaning,etl
-data_cleaning,data munging
-data_viz,data visualisation
-data_viz,matplotlib
-data_viz,seaborn
-data_viz,plotly
-data_viz,visualization
-dashboards_bi,power bi
-dashboards_bi,powerbi
-dashboards_bi,tableau
-dashboards_bi,streamlit
-dashboards_bi,looker
-dashboards_bi,business intelligence
-dashboards_bi,excel dashboards
-dashboards_bi,data analysis tools
-feature_engineering,feature selection
-feature_engineering,feature extraction
-feature_engineering,one-hot encoding
-feature_engineering,encoding categorical variables
-feature_engineering,feature scaling
-ml_fundamentals,machine learning
-ml_fundamentals,ml
-ml_fundamentals,supervised learning
-ml_fundamentals,unsupervised learning
-ml_fundamentals,classification
-ml_fundamentals,regression
-ml_fundamentals,clustering
-ml_fundamentals,data science
-scikit_learn,sklearn
-scikit_learn,scikit-learn
-scikit_learn,scikit learn
-scikit_learn,random forest
-scikit_learn,xgboost
-scikit_learn,ml pipelines
-model_evaluation,model validation
-model_evaluation,cross validation
-model_evaluation,cross-validation
-model_evaluation,precision and recall
-model_evaluation,f1 score
-model_evaluation,roc auc
-model_evaluation,confusion matrix
-model_evaluation,hyperparameter tuning
-deep_learning,dl
-deep_learning,neural networks
-deep_learning,pytorch
-deep_learning,tensorflow
-deep_learning,keras
-deep_learning,cnn
-deep_learning,rnn
-deep_learning,lstm
-deep_learning,computer vision
-deep_learning,deep neural networks
-nlp_basics,nlp
-nlp_basics,natural language processing
-nlp_basics,spacy
-nlp_basics,nltk
-nlp_basics,text mining
-nlp_basics,word embeddings
-nlp_basics,transformers
-nlp_basics,hugging face
-nlp_basics,llm
-nlp_basics,sentence transformers
-mobile_fundamentals,mobile development
-mobile_fundamentals,mobile app development
-mobile_fundamentals,mobile apps
-mobile_fundamentals,app development
-mobile_fundamentals,ios development
-mobile_fundamentals,swift
-mobile_fundamentals,swiftui
-mobile_fundamentals,android development basics
-android_kotlin,android
-android_kotlin,kotlin
-android_kotlin,jetpack compose
-android_kotlin,android studio
-android_kotlin,java android
-flutter_dart,flutter
-flutter_dart,dart
-flutter_dart,flutter widgets
-react_native,react native
-react_native,react-native
-react_native,expo
-react_native,expo go
-mobile_ui_guidelines,material design
-mobile_ui_guidelines,human interface guidelines
-mobile_ui_guidelines,hig
-mobile_ui_guidelines,mobile ui
-mobile_ui_guidelines,mobile ux
-mobile_state_nav,bloc
-mobile_state_nav,riverpod
-mobile_state_nav,getx
-mobile_state_nav,viewmodel
-mobile_state_nav,mvvm
-mobile_state_nav,navigation
-mobile_state_nav,app navigation
-local_storage_offline,shared preferences
-local_storage_offline,async storage
-local_storage_offline,room database
-local_storage_offline,core data
-local_storage_offline,offline first
-local_storage_offline,local storage
-local_storage_offline,secure storage
-push_notifications,firebase cloud messaging
-push_notifications,fcm
-push_notifications,apns
-push_notifications,notifications
-push_notifications,firebase messaging
-app_release,google play
-app_release,play store
-app_release,app store
-app_release,app publishing
-app_release,testflight
-app_release,apk
-app_release,aab
-app_release,app signing
-networking_basics,tcp/ip
-networking_basics,tcp ip
-networking_basics,dns
-networking_basics,networking
-networking_basics,subnetting
-networking_basics,firewalls
-networking_basics,load balancing
-cloud_basics,aws
-cloud_basics,amazon web services
-cloud_basics,azure
-cloud_basics,gcp
-cloud_basics,google cloud
-cloud_basics,cloud computing
-cloud_basics,ec2
-cloud_basics,s3
-kubernetes,k8s
-kubernetes,kubectl
-kubernetes,helm
-kubernetes,container orchestration
-iac_terraform,terraform
-iac_terraform,infrastructure as code
-iac_terraform,iac
-iac_terraform,ansible
-iac_terraform,cloudformation
-iac_terraform,pulumi
-monitoring_logging,prometheus
-monitoring_logging,grafana
-monitoring_logging,logging
-monitoring_logging,monitoring
-monitoring_logging,observability
-monitoring_logging,elk
-monitoring_logging,elk stack
-monitoring_logging,datadog
-scripting_automation,automation scripts
-scripting_automation,python scripting
-scripting_automation,powershell
-scripting_automation,task automation
-scripting_automation,cron jobs
-scripting_automation,automation
-cloud_security_iam,iam
-cloud_security_iam,cloud security
-cloud_security_iam,devsecops
-cloud_security_iam,secrets management
-cloud_security_iam,identity and access management
-git,git
-docker,docker
-oop,oop
-oop,object oriented
-statistics,statistics
-fastapi,fastapi
-push_notifications,push notification
-push_notifications,push notifications
-local_storage_offline,hive database
-local_storage_offline,flutter hive
-web_performance,web performance optimization
-web_performance,page speed
-orm,entity framework
-orm,entity framework core
-orm,ef core
-scripting_automation,bash scripting
-networking_basics,computer networks
-networking_basics,computer networking
-mobile_state_nav,flutter state management
-mobile_state_nav,mobile state management
-nlp_basics,langchain
-nlp_basics,rag
-nlp_basics,retrieval augmented generation
-nlp_basics,vector database
-nlp_basics,vector databases
-rest_api,postman
-scripting_automation,bash script
-scripting_automation,bash scripts
-cloud_basics,rds
-cloud_basics,vpc
-kubernetes,eks
-monitoring_logging,cloudwatch
-nlp_basics,faiss
-nlp_basics,chromadb
-nlp_basics,prompt engineering
-mobile_state_nav,provider package
-mobile_state_nav,flutter provider
-nodejs_express,node js
+skill_code,alias,list_only
+python,python3,0
+python,py,1
+python,python 3,0
+python,python programming,0
+git,github,0
+git,gitlab,0
+git,git version control,0
+git,version control,0
+git,pull requests,0
+sql,postgresql,0
+sql,postgres,0
+sql,mysql,0
+sql,sqlite,0
+sql,t-sql,0
+sql,pl/sql,0
+sql,relational databases,0
+sql,rdbms,0
+rest_api,restful,0
+rest_api,restful api,0
+rest_api,restful apis,0
+rest_api,rest,1
+rest_api,rest api,0
+rest_api,api development,0
+rest_api,web apis,0
+linux_cli,linux,0
+linux_cli,bash,0
+scripting_automation,shell scripting,0
+linux_cli,unix,0
+linux_cli,command line,1
+linux_cli,terminal,1
+linux_cli,ubuntu,0
+dsa,data structures,0
+dsa,algorithms,1
+dsa,data structures and algorithms,0
+dsa,competitive programming,0
+dsa,leetcode,0
+oop,object oriented programming,0
+oop,object-oriented,0
+oop,object oriented design,0
+oop,oop concepts,0
+oop,design patterns,0
+http_web,http,0
+http_web,https,0
+http_web,web fundamentals,0
+http_web,web basics,1
+unit_testing,pytest,0
+unit_testing,unittest,0
+unit_testing,junit,0
+unit_testing,tdd,0
+unit_testing,test driven development,0
+unit_testing,unit tests,0
+unit_testing,mocking,1
+web_security_basics,owasp,0
+web_security_basics,web security,0
+web_security_basics,application security,0
+web_security_basics,xss,0
+web_security_basics,csrf,0
+web_security_basics,sql injection,0
+web_security_basics,secure coding,0
+fastapi,fast api,0
+fastapi,flask,0
+fastapi,django,0
+fastapi,django rest framework,0
+fastapi,drf,0
+fastapi,python backend,0
+nodejs_express,node,1
+nodejs_express,node.js,0
+nodejs_express,nodejs,0
+nodejs_express,express,1
+nodejs_express,express.js,0
+nodejs_express,expressjs,0
+nodejs_express,nestjs,0
+db_design,database design,0
+db_design,schema design,0
+db_design,database modeling,0
+db_design,normalization,1
+db_design,erd,0
+db_design,data modeling,1
+orm,sqlalchemy,0
+orm,django orm,0
+orm,hibernate,0
+orm,prisma,0
+orm,sequelize,0
+orm,typeorm,0
+orm,alembic,0
+auth_jwt,jwt,0
+auth_jwt,json web token,0
+auth_jwt,authentication,1
+auth_jwt,authorization,1
+auth_jwt,oauth,0
+auth_jwt,oauth2,0
+auth_jwt,session management,0
+docker,docker compose,0
+docker,containers,1
+docker,containerization,0
+docker,dockerfile,0
+redis_caching,redis,0
+redis_caching,caching,1
+redis_caching,cache,1
+redis_caching,memcached,0
+ci_cd,cicd,0
+ci_cd,ci/cd,0
+ci_cd,github actions,0
+ci_cd,gitlab ci,0
+ci_cd,jenkins,0
+ci_cd,continuous integration,0
+ci_cd,continuous deployment,0
+ci_cd,devops pipelines,0
+system_design_basics,system design,0
+system_design_basics,software architecture,0
+system_design_basics,scalability,1
+system_design_basics,microservices,0
+system_design_basics,distributed systems basics,0
+mongodb_nosql,mongodb,0
+mongodb_nosql,mongo,0
+mongodb_nosql,nosql,0
+mongodb_nosql,document database,0
+mongodb_nosql,dynamodb,0
+mongodb_nosql,firebase firestore,0
+html_css,html,0
+html_css,css,0
+html_css,html5,0
+html_css,css3,0
+html_css,html/css,0
+html_css,sass,0
+html_css,scss,0
+html_css,flexbox,0
+html_css,css grid,0
+javascript,js,1
+javascript,es6,0
+javascript,ecmascript,0
+javascript,vanilla javascript,0
+javascript,vanilla js,0
+javascript,es2015,0
+javascript,ajax,0
+typescript,ts,1
+typescript,typed javascript,0
+react,reactjs,0
+react,react.js,0
+react,react js,0
+react,react hooks,0
+react,next.js,0
+react,nextjs,0
+react,redux toolkit query,0
+state_management,redux,0
+state_management,zustand,0
+state_management,context api,0
+state_management,react query,0
+state_management,tanstack query,0
+state_management,mobx,0
+state_management,state management,0
+responsive_design,responsive web design,0
+responsive_design,mobile first,0
+responsive_design,mobile-first,0
+responsive_design,media queries,0
+responsive_design,adaptive design,0
+css_frameworks,tailwind,0
+css_frameworks,tailwindcss,0
+css_frameworks,tailwind css,0
+css_frameworks,bootstrap,0
+css_frameworks,material ui,0
+css_frameworks,mui,1
+css_frameworks,chakra ui,0
+css_frameworks,shadcn,0
+frontend_testing,jest,0
+frontend_testing,vitest,0
+frontend_testing,react testing library,0
+frontend_testing,cypress,0
+frontend_testing,playwright,0
+frontend_testing,selenium,0
+frontend_testing,e2e testing,0
+frontend_testing,end to end testing,0
+web_performance,frontend performance,0
+web_performance,core web vitals,0
+web_performance,lighthouse,0
+web_performance,lazy loading,0
+web_performance,code splitting,0
+statistics,stats,1
+statistics,probability,1
+statistics,statistical analysis,0
+statistics,hypothesis testing,0
+statistics,probability and statistics,0
+pandas_numpy,pandas,0
+pandas_numpy,numpy,0
+pandas_numpy,dataframes,0
+pandas_numpy,data manipulation,0
+pandas_numpy,data wrangling,0
+pandas_numpy,scipy,0
+data_cleaning,data preprocessing,0
+data_cleaning,data preparation,1
+data_cleaning,preprocessing,1
+data_cleaning,data cleansing,0
+data_cleaning,etl,0
+data_cleaning,data munging,0
+data_viz,data visualisation,0
+data_viz,matplotlib,0
+data_viz,seaborn,0
+data_viz,plotly,0
+data_viz,visualization,1
+dashboards_bi,power bi,0
+dashboards_bi,powerbi,0
+dashboards_bi,tableau,0
+dashboards_bi,streamlit,0
+dashboards_bi,looker,0
+dashboards_bi,business intelligence,0
+dashboards_bi,excel dashboards,0
+dashboards_bi,data analysis tools,0
+feature_engineering,feature selection,0
+feature_engineering,feature extraction,0
+feature_engineering,one-hot encoding,0
+feature_engineering,encoding categorical variables,0
+feature_engineering,feature scaling,0
+ml_fundamentals,machine learning,0
+ml_fundamentals,ml,1
+ml_fundamentals,supervised learning,0
+ml_fundamentals,unsupervised learning,0
+ml_fundamentals,classification,1
+ml_fundamentals,regression,1
+ml_fundamentals,clustering,1
+ml_fundamentals,data science,1
+scikit_learn,sklearn,0
+scikit_learn,scikit-learn,0
+scikit_learn,scikit learn,0
+scikit_learn,random forest,0
+scikit_learn,xgboost,0
+scikit_learn,ml pipelines,0
+model_evaluation,model validation,0
+model_evaluation,cross validation,0
+model_evaluation,cross-validation,0
+model_evaluation,precision and recall,0
+model_evaluation,f1 score,0
+model_evaluation,roc auc,0
+model_evaluation,confusion matrix,0
+model_evaluation,hyperparameter tuning,0
+deep_learning,dl,1
+deep_learning,neural networks,0
+deep_learning,pytorch,0
+deep_learning,tensorflow,0
+deep_learning,keras,0
+deep_learning,cnn,1
+deep_learning,rnn,0
+deep_learning,lstm,0
+deep_learning,computer vision,0
+deep_learning,deep neural networks,0
+nlp_basics,nlp,0
+nlp_basics,natural language processing,0
+nlp_basics,spacy,0
+nlp_basics,nltk,0
+nlp_basics,text mining,0
+nlp_basics,word embeddings,0
+nlp_basics,transformers,1
+nlp_basics,hugging face,0
+nlp_basics,llm,0
+nlp_basics,sentence transformers,0
+mobile_fundamentals,mobile development,0
+mobile_fundamentals,mobile app development,0
+mobile_fundamentals,mobile apps,1
+mobile_fundamentals,app development,1
+mobile_fundamentals,ios development,0
+mobile_fundamentals,swift,1
+mobile_fundamentals,swiftui,0
+mobile_fundamentals,android development basics,0
+android_kotlin,android,0
+android_kotlin,kotlin,0
+android_kotlin,jetpack compose,0
+android_kotlin,android studio,0
+android_kotlin,java android,0
+flutter_dart,flutter,0
+flutter_dart,dart,0
+flutter_dart,flutter widgets,0
+react_native,react native,0
+react_native,react-native,0
+react_native,expo,1
+react_native,expo go,0
+mobile_ui_guidelines,material design,0
+mobile_ui_guidelines,human interface guidelines,0
+mobile_ui_guidelines,hig,1
+mobile_ui_guidelines,mobile ui,1
+mobile_ui_guidelines,mobile ux,1
+mobile_state_nav,bloc,0
+mobile_state_nav,riverpod,0
+mobile_state_nav,getx,0
+mobile_state_nav,viewmodel,0
+mobile_state_nav,mvvm,0
+mobile_state_nav,navigation,1
+mobile_state_nav,app navigation,0
+local_storage_offline,shared preferences,0
+local_storage_offline,async storage,0
+local_storage_offline,room database,0
+local_storage_offline,core data,0
+local_storage_offline,offline first,0
+local_storage_offline,local storage,1
+local_storage_offline,secure storage,1
+push_notifications,firebase cloud messaging,0
+push_notifications,fcm,0
+push_notifications,apns,0
+push_notifications,notifications,1
+push_notifications,firebase messaging,0
+app_release,google play,0
+app_release,play store,0
+app_release,app store,0
+app_release,app publishing,0
+app_release,testflight,0
+app_release,apk,0
+app_release,aab,0
+app_release,app signing,0
+networking_basics,tcp/ip,0
+networking_basics,tcp ip,0
+networking_basics,dns,0
+networking_basics,networking,1
+networking_basics,subnetting,0
+networking_basics,firewalls,0
+networking_basics,load balancing,0
+cloud_basics,aws,0
+cloud_basics,amazon web services,0
+cloud_basics,azure,0
+cloud_basics,gcp,0
+cloud_basics,google cloud,0
+cloud_basics,cloud computing,0
+cloud_basics,ec2,0
+cloud_basics,s3,0
+kubernetes,k8s,0
+kubernetes,kubectl,0
+kubernetes,helm,1
+kubernetes,container orchestration,0
+iac_terraform,terraform,0
+iac_terraform,infrastructure as code,0
+iac_terraform,iac,1
+iac_terraform,ansible,0
+iac_terraform,cloudformation,0
+iac_terraform,pulumi,0
+monitoring_logging,prometheus,0
+monitoring_logging,grafana,0
+monitoring_logging,logging,1
+monitoring_logging,monitoring,1
+monitoring_logging,observability,1
+monitoring_logging,elk,1
+monitoring_logging,elk stack,0
+monitoring_logging,datadog,0
+scripting_automation,automation scripts,0
+scripting_automation,python scripting,0
+scripting_automation,powershell,0
+scripting_automation,task automation,0
+scripting_automation,cron jobs,0
+scripting_automation,automation,1
+cloud_security_iam,iam,0
+cloud_security_iam,cloud security,0
+cloud_security_iam,devsecops,0
+cloud_security_iam,secrets management,0
+cloud_security_iam,identity and access management,0
+git,git,0
+docker,docker,0
+oop,oop,0
+oop,object oriented,0
+statistics,statistics,1
+fastapi,fastapi,0
+push_notifications,push notification,0
+push_notifications,push notifications,0
+local_storage_offline,hive database,0
+local_storage_offline,flutter hive,0
+web_performance,web performance optimization,0
+web_performance,page speed,0
+orm,entity framework,0
+orm,entity framework core,0
+orm,ef core,0
+scripting_automation,bash scripting,0
+networking_basics,computer networks,0
+networking_basics,computer networking,0
+mobile_state_nav,flutter state management,0
+mobile_state_nav,mobile state management,0
+nlp_basics,langchain,0
+nlp_basics,rag,1
+nlp_basics,retrieval augmented generation,0
+nlp_basics,vector database,0
+nlp_basics,vector databases,0
+rest_api,postman,0
+scripting_automation,bash script,0
+scripting_automation,bash scripts,0
+cloud_basics,rds,0
+cloud_basics,vpc,0
+kubernetes,eks,0
+monitoring_logging,cloudwatch,0
+nlp_basics,faiss,0
+nlp_basics,chromadb,0
+nlp_basics,prompt engineering,0
+mobile_state_nav,provider package,0
+mobile_state_nav,flutter provider,0
+nodejs_express,node js,0
+responsive_design,responsive layout,0
+responsive_design,responsive layouts,0
+responsive_design,responsive styling,0
+local_storage_offline,offline support,0
+scripting_automation,scripts for automation,0
+frontend_testing,frontend tests,0
+frontend_testing,front end tests,0
+frontend_testing,front-end tests,0
+statistics,statistics and probability,0
+nodejs_express,express api,0
+nodejs_express,express app,0
+nodejs_express,express server,0
+nodejs_express,express backend,0
+nodejs_express,node api,0
+nodejs_express,node backend,0
+nodejs_express,node server,0
+responsive_design,responsive pages,0
+responsive_design,mobile responsive,0
+responsive_design,responsive on phones,0
+responsive_design,responsive on mobile,0
+statistics,using statistics,0
+statistics,applied statistics,0
+local_storage_offline,works offline,0
+local_storage_offline,work offline,0
+local_storage_offline,offline mode,0
+mobile_state_nav,screen navigation,0
+mobile_state_nav,tab navigation,0
+mobile_state_nav,bottom navigation,0
+mobile_state_nav,tab layout,0
+monitoring_logging,collected logs,0
+monitoring_logging,log collection,0
+monitoring_logging,log aggregation,0
+monitoring_logging,centralized logging,0
+monitoring_logging,server monitoring,0
+db_design,database tables,0
+db_design,postgresql tables,0
+db_design,mysql tables,0
+db_design,sql tables,0
+db_design,table design,0
+data_cleaning,cleaned data,0
+data_cleaning,cleaned dataset,0
+data_cleaning,cleaned datasets,0
+data_cleaning,cleaned a dataset,0
+data_cleaning,preprocessed data,0
+data_cleaning,preprocessed dataset,0
+data_cleaning,preprocessed a dataset,0
+data_cleaning,cleaned and preprocessed,0
+data_viz,created visualizations,0
+data_viz,built visualizations,0
+data_viz,interactive visualizations,0
+data_viz,visualizations of,0
+model_evaluation,evaluated models,0
+model_evaluation,evaluating models,0
