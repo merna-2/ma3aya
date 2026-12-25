@@ -31,9 +31,9 @@
 - ⚠️ **مابنتأكدش إن اللينك شغال**، لأن ده محتاج إنترنت وقت التحليل. ولو اتضاف بعدين، ده قرار جديد.
 - ✅ **R1 (Merna، 2026-12-23):** GitLab وBitbucket بيتحسبوا، واسم المعيار في الـ contract فضل `github_link`.
 
-## 2. Quantified Achievements — 30 ✅ (R2)
+## 2. Quantified Achievements — 30 ✅ (R2، R5)
 
-بنعدّ **السطور** اللي فيها رقم بيقيس نتيجة، في أقسام: Experience وProjects وAchievements وActivities وTraining وPublications.
+بنعدّ **السطور** اللي فيها رقم بيقيس **الشغل أو نتيجته** (R5، Merna 2026-12-25)، زي "Reduced load time by 40%" و"12 endpoints" و"5,000 records"، في أقسام: Experience وProjects وAchievements وActivities وTraining وPublications.
 
 | عدد السطور | النقط |
 |---|---|
