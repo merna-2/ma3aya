@@ -10,7 +10,7 @@ from evaluate_week4 import FIXTURES, evaluate_set  # noqa: E402
 
 @pytest.mark.parametrize("name, precision, recall, levels", [("set_a", 1.0, 0.994, 0.994),
                                                              ("set_b", 1.0, 1.0, 1.0),
-                                                             ("heldout", 1.0, 1.0, 0.842)])   # heldout uses the adjudicated key; the OFFICIAL heldout numbers are the raw ones (§10)
+                                                             ("heldout", 1.0, 1.0, 0.947)])   # heldout uses the adjudicated key; the OFFICIAL heldout numbers are the raw ones (§10)
 def test_week4_does_not_regress(name, precision, recall, levels):
     totals = evaluate_set(FIXTURES / name)["totals"]
     assert totals["result_correct"] == totals["cvs"]

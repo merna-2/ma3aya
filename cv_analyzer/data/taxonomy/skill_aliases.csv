@@ -440,3 +440,13 @@ data_viz,interactive visualizations,0
 data_viz,visualizations of,0
 model_evaluation,evaluated models,0
 model_evaluation,evaluating models,0
+local_storage_offline,offline storage,0
+local_storage_offline,offline functionality,0
+networking_basics,network traffic,0
+networking_basics,network protocols,0
+networking_basics,network protocol,0
+ml_fundamentals,linear regression,0
+ml_fundamentals,decision tree,0
+ml_fundamentals,decision trees,0
+ml_fundamentals,clustering techniques,0
+ml_fundamentals,clustering algorithms,0
