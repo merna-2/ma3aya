@@ -229,7 +229,7 @@ Amina قرت نص الـ CVين والـ taxonomy بس، ومن غير ما تش
 | CV-11: Pandas & NumPy | level 1 | level 1: مفيش pandas ولا numpy ولا alias ليهم في Projects | ✅ متفقين |
 | CV-19: HTTP & Web Fundamentals | level 1 | level 1: Skills وTraining بس | ✅ متفقين |
 | CV-19: SQL | level 1 | level 1: "SQL injection" alias لـ `web_security_basics`، والأطول يكسب | ✅ متفقين. والـ analyzer طلّع `sql` = 1 و`web_security_basics` = 2، فمفيش الـ bug اللي هي حذّرت منه |
-| CV-19: Postman | `rest_api` level 1 | `rest_api` level 1: alias و`list_only = 0` | ✅ متفقين، وهي سألت سؤال للـ taxonomy (A12) |
+| CV-19: Postman | `rest_api` level 1 | `rest_api` level 1: alias و`list_only = 0` | ✅ متفقين. وسؤالها للـ taxonomy (A12) اتحسم: Aya خلّت postman alias لـ `rest_api` |
 | CV-11: سطور الأرقام | 3 | **3 لو "أي رقم"، و1 لو "رقم بيقيس نتيجة"** | ⚠️ اختلاف في تفسير الـ rubric (R5) |
 
 **الخلاصة:**
